@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Download, Play, Menu, X, Sun, Moon } from 'lucide-react';
 import dropifyLogo from '../assets/brand/dropify_logo.png';
 import useTheme from './useTheme';
+import WindowsTitleBarButtons from '../components/WindowsTitleBarButtons';
 
 export default function Navbar({ onLaunchWebPlayer, theme: propTheme, toggleTheme: propToggleTheme }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -53,6 +54,7 @@ export default function Navbar({ onLaunchWebPlayer, theme: propTheme, toggleThem
             <Download size={14} />
             <span>Download</span>
           </a>
+          <WindowsTitleBarButtons style={{ marginLeft: '12px' }} />
         </div>
 
         {/* Mobile Right Controls: Direct Theme Toggle + Hamburger Menu */}

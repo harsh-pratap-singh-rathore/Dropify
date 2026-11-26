@@ -11,34 +11,34 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
     formatCount: (n) => `${n}+`
   };
 
-  const screens = {
+    const screens = {
     bento: {
       image: screenshotHome,
-      title: "Remapped Bento Home",
-      alt: "Dropify Remapped Home Screen with 2x3 Bento Stations",
-      badge1: "⚡ 2x3 Bento Fast-Resume",
-      badge2: "💿 Vinyl Spotlight Billboard"
+      title: "Atelier Swiping Hero Home",
+      alt: "Dropify v3.0 Atelier Slate Home Screen with Swiping Hero Cards",
+      badge1: "Swiping Hero Cards",
+      badge2: "Liquid Glass 4-Tab Dock"
     },
     turntable: {
       image: screenshotTurntable,
-      title: "Turntable Vinyl & 1:1 Video",
-      alt: "Dropify Turntable Vinyl and In-Card Video Screen",
-      badge1: "🎵 320k Opus Stream",
-      badge2: "🎥 1:1 In-Card Video & Glow"
+      title: "360° Rotary Dial & Blurred Art",
+      alt: "Dropify v3.0 Blurred Album Art Player and 360° Dial",
+      badge1: "Blurred Art Wallpaper",
+      badge2: "Luminous Seekbar Glow"
     },
     artists: {
       image: screenshotHome,
-      title: "Artist Hub & Discographies",
-      alt: "Dropify Dedicated Artist Discographies Screen",
-      badge1: "🌟 Pure Discographies",
-      badge2: "💊 Song-to-Artist Pills"
+      title: "Dynamic Artists & Official Catalog",
+      alt: "Dropify v3.0 Dynamic India & Global Artists",
+      badge1: "Official Music Catalog",
+      badge2: "Top India + Global"
     },
     lyrics: {
       image: screenshotLyrics,
-      title: "Notebook Synced Lyrics",
-      alt: "Dropify Real-time Synced Lyrics and Same-Vibe Radio",
-      badge1: "📝 Paper-Ruled Stationery",
-      badge2: "📻 Same-Vibe Radio Engine"
+      title: "Live Draggable Queue & Lyrics",
+      alt: "Dropify v3.0 Draggable Queue and Synced Lyrics",
+      badge1: "Drag-to-Reorder Queue",
+      badge2: "Synced Lyrics + Radio"
     }
   };
 
@@ -52,28 +52,28 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
           <div className="hero-content">
             <div className="hero-pill-badge">
               <span className="hero-dot"></span>
-              <span>DROPIFY V2.0.3.1 // REMAPPED ARCHITECTURE</span>
+              <span>DROPIFY V3.0 // ATELIER SLATE & LIQUID GLASS</span>
             </div>
 
             <h1 className="hero-heading">
               Your music. <br />
-              <span className="hero-highlight">Remapped & pure.</span>
+              <span className="hero-highlight">Atelier & pure.</span>
             </h1>
 
             <div className="hero-quote-card">
               <p className="hero-quote-text">
-                “Tactile 2D neobrutalism meets audiophile streaming. No ads, no paywalls, zero corporate clutter—just your music, your artist discographies, and your rules.”
+                “Smoked Titanium Slate meets refractive Liquid Glass. No ads, no paywalls, zero clutter—just official studio tracks, dynamic artists, and tactile 360° playback.”
               </p>
             </div>
 
             <p className="hero-description">
-              Dropify v2.0.3.1 delivers a completely remapped Home Screen with 2x3 Bento Quick-Play stations, an interactive physical Vinyl Billboard showcase, dedicated Artist Discographies, smart song-to-artist recommendations, and 1:1 in-card video with dynamic ambient aura.
+              Dropify v3.0 introduces a redesigned Home Screen with tall swiping Hero Cards, a refractive Liquid Glass Dock, Mini-Player &amp; Fullscreen Player over blurred album-art wallpaper, a luminous tip-glow seekbar, official YouTube Music catalog search, and a live drag-to-reorder queue.
             </p>
 
             <div className="hero-actions">
               <a href="#downloads" className="neo-btn neo-btn-primary">
                 <Download size={18} />
-                <span>Download Dropify (v2.0.3.1)</span>
+                <span>Download Dropify (v3.0)</span>
               </a>
 
               {onLaunchWebPlayer && (

@@ -10,8 +10,8 @@ export default function FaqSection() {
       a: "Dropify is a crafted, ad-free music player available as a native Android app, a Windows desktop app, and an interactive web player. It combines high-definition streaming with a 2D tactile design system, rotating vinyl turntable, synchronized lyrics, and a 10-band graphic equalizer."
     },
     {
-      q: "What is new in Dropify v2.0.3.1?",
-      a: "Dropify v2.0.3.1 introduces a completely Remapped Home Screen with a 2x3 Bento Quick-Play Station Grid (Liked vault, Circadian daily mix, instant 10-track shuffle, and notebooks), a physical Radar Spotlight Vinyl Billboard, dedicated Artist Discographies (pure artist catalog isolation), smart Song-to-Artist recommendation pills, 1:1 in-card video with ambient glow, Same-Vibe continuous radio, and a 4-mode tactile Theme Hub."
+      q: "What is new in Dropify v3.0?",
+      a: "Dropify v3.0 delivers the Atelier Slate & Liquid Glass overhaul: a redesigned Home Screen with tall swiping Hero Cards, Echo-inspired Liquid Glass across the 4-tab dock, Mini-Player & Fullscreen Player, full-screen blurred album art wallpaper, luminous tip-glow seekbar, official YouTube Music catalog search, dynamic User + Top India + Global artists, and a live drag-to-reorder queue."
     },
     {
       q: "Is Dropify truly 100% free with no ads?",
@@ -23,7 +23,7 @@ export default function FaqSection() {
     },
     {
       q: "How do I install the Android APK?",
-      a: "Download the dropify-v2.0.3.1.apk file directly onto your Android device. When you tap to open it, Android may ask permission to 'Install unknown apps' from your browser or file manager. Enable this one-time permission, confirm the install prompt, and Dropify will be installed on your home screen."
+      a: "Download the dropify-v3.0.apk file directly onto your Android device. When you tap to open it, Android may ask permission to 'Install unknown apps' from your browser or file manager. Enable this one-time permission, confirm the install prompt, and Dropify will be installed on your home screen."
     },
     {
       q: "How do I install the Windows desktop application?",

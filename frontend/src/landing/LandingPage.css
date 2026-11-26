@@ -1,60 +1,59 @@
 /* ==========================================================================
-   DROPIFY — OFFICIAL 2D NEO-BRUTALIST DESIGN SYSTEM & LANDING PAGE STYLES
-   Authentic to the Dropify Android & Windows Ecosystem
+   DROPIFY V3.0 — ATELIER SLATE & LIQUID GLASS DESIGN SYSTEM
+   Smoked Titanium, Platinum Mist, Hairline Rims & Subtle Ambient Glow
    ========================================================================== */
 
 :root {
-  --color-canvas: #FAF8F4;
-  --color-canvas-alt: #F3EFE8;
-  --color-card: #FFFFFF;
-  --color-card-muted: #F8F5EE;
-  --color-black: #0E0E10;
-  --color-text-main: #141416;
-  --color-text-secondary: #52525A;
-  --color-text-muted: #7E7E8A;
-  --color-pink: #FF2D55;
-  --color-pink-hover: #E01E44;
-  --color-pink-light: #FFE8ED;
-  --color-sunset: linear-gradient(135deg, #FF2E63 0%, #FF5E62 100%);
-  --color-yellow: #FFE500;
-  --color-yellow-light: #FFF9D2;
-  --color-cyan: #00C2FF;
-  --color-cyan-light: #E1F8FF;
+  --color-canvas: #ECEEF2;
+  --color-canvas-alt: #E2E5EC;
+  --color-card: #F7F8FA;
+  --color-card-muted: #EBEEF4;
+  --color-black: #14161D;
+  --color-text-main: #14161D;
+  --color-text-secondary: #4B5162;
+  --color-text-muted: #767D92;
+  --color-pink: #2D3242;
+  --color-pink-hover: #1D212E;
+  --color-pink-light: rgba(45, 50, 66, 0.10);
+  --color-sunset: linear-gradient(135deg, #2B3040 0%, #4A5268 100%);
+  --color-yellow: #CFD4EA;
+  --color-yellow-light: rgba(207, 212, 234, 0.25);
+  --color-cyan: #52A9FF;
+  --color-cyan-light: rgba(82, 169, 255, 0.14);
   --color-green: #10B981;
-  --color-green-light: #DCFCE7;
-  
-  --border-thick: 2.5px solid var(--color-black);
-  --border-medium: 2px solid var(--color-black);
-  --border-thin: 1.5px solid var(--color-black);
-  
-  --shadow-sm: 2.5px 2.5px 0px var(--color-black);
-  --shadow-md: 4px 4px 0px var(--color-black);
-  --shadow-lg: 6px 6px 0px var(--color-black);
-  --shadow-xl: 9px 9px 0px var(--color-black);
-  
+  --color-green-light: rgba(16, 185, 129, 0.14);
+
+  --border-thick: 1px solid rgba(20, 22, 29, 0.14);
+  --border-medium: 1px solid rgba(20, 22, 29, 0.11);
+  --border-thin: 1px solid rgba(20, 22, 29, 0.08);
+
+  --shadow-sm: 0 4px 14px rgba(20, 22, 29, 0.06);
+  --shadow-md: 0 10px 26px rgba(20, 22, 29, 0.09);
+  --shadow-lg: 0 16px 38px rgba(20, 22, 29, 0.12);
+  --shadow-xl: 0 24px 52px rgba(20, 22, 29, 0.15);
+
   --radius-card: 22px;
   --radius-btn: 9999px;
   --radius-pill: 9999px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  
+  --radius-sm: 12px;
+  --radius-md: 16px;
+
   --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Space Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @media (max-width: 640px) {
   :root {
-    --shadow-sm: 2px 2px 0px var(--color-black);
-    --shadow-md: 3px 3px 0px var(--color-black);
-    --shadow-lg: 4px 4px 0px var(--color-black);
-    --shadow-xl: 5px 5px 0px var(--color-black);
+    --shadow-sm: 0 4px 12px rgba(20, 22, 29, 0.06);
+    --shadow-md: 0 8px 20px rgba(20, 22, 29, 0.09);
+    --shadow-lg: 0 12px 28px rgba(20, 22, 29, 0.12);
+    --shadow-xl: 0 18px 36px rgba(20, 22, 29, 0.14);
     --radius-card: 18px;
   }
 }
 
 /* ==========================================================================
-   AMOLED DARK MODE TOKENS (TRUE #000000 PITCH BLACK)
-   High-contrast readable typography, vivid neon accents, tactile neobrutalism
+   SMOKED TITANIUM DARK MODE (DROPIFY V3.0 SIGNATURE)
    ========================================================================== */
 
 :root[data-theme="dark"],
@@ -62,43 +61,47 @@
 .dark,
 .dropify-landing[data-theme="dark"],
 .dropify-landing.dark {
-  --color-canvas: #000000;
-  --color-canvas-alt: #08080C;
-  --color-card: #0D0D12;
-  --color-card-muted: #14141B;
-  --color-black: #FFFFFF;
-  --color-text-main: #F4F4F6;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: #71717A;
-  --color-pink: #FF3366;
-  --color-pink-hover: #FF1C55;
-  --color-pink-light: rgba(255, 51, 102, 0.16);
-  --color-sunset: linear-gradient(135deg, #FF3366 0%, #FF5E62 100%);
-  --color-yellow: #FFD600;
-  --color-yellow-light: rgba(255, 214, 0, 0.14);
-  --color-cyan: #00E5FF;
-  --color-cyan-light: rgba(0, 229, 255, 0.14);
-  --color-green: #00E676;
-  --color-green-light: rgba(0, 230, 118, 0.14);
-  
-  --border-thick: 2.5px solid #2B2B38;
-  --border-medium: 2px solid #2B2B38;
-  --border-thin: 1.5px solid #1E1E2A;
-  
-  --shadow-sm: 2px 2px 0px rgba(0, 0, 0, 0.9);
-  --shadow-md: 4px 4px 0px rgba(0, 0, 0, 0.95);
-  --shadow-lg: 6px 6px 0px rgba(0, 0, 0, 0.98);
-  --shadow-xl: 8px 8px 0px #000000;
+  --color-canvas: #0B0B0D;
+  --color-canvas-alt: #111216;
+  --color-card: #18191F;
+  --color-card-muted: #22242C;
+  --color-black: #F2F2F5;
+  --color-text-main: #F2F2F5;
+  --color-text-secondary: #B4B8C8;
+  --color-text-muted: #7C8296;
+  --color-pink: #CFD4EA;
+  --color-pink-hover: #E5E8F5;
+  --color-pink-light: rgba(207, 212, 234, 0.14);
+  --color-sunset: linear-gradient(135deg, #CFD4EA 0%, #98A2C4 100%);
+  --color-yellow: #CFD4EA;
+  --color-yellow-light: rgba(207, 212, 234, 0.12);
+  --color-cyan: #CFD4EA;
+  --color-cyan-light: rgba(207, 212, 234, 0.12);
+  --color-green: #34D399;
+  --color-green-light: rgba(52, 211, 153, 0.14);
+
+  --border-thick: 1px solid rgba(255, 255, 255, 0.12);
+  --border-medium: 1px solid rgba(255, 255, 255, 0.10);
+  --border-thin: 1px solid rgba(255, 255, 255, 0.07);
+
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.42), 0 0 16px rgba(207, 212, 234, 0.05);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(207, 212, 234, 0.07);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 32px rgba(207, 212, 234, 0.09);
+  --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 40px rgba(207, 212, 234, 0.11);
+}
+
+.washi-tape {
+  display: none !important;
 }
 
 @media (max-width: 640px) {
   :root[data-theme="dark"],
   [data-theme="dark"],
   .dark {
-    --shadow-sm: 1.5px 1.5px 0px rgba(0, 0, 0, 0.9);
-    --shadow-md: 3px 3px 0px rgba(0, 0, 0, 0.95);
-    --shadow-lg: 4px 4px 0px rgba(0, 0, 0, 0.98);
-    --shadow-xl: 5px 5px 0px #000000;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.40), 0 0 12px rgba(207, 212, 234, 0.05);
+    --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.50), 0 0 18px rgba(207, 212, 234, 0.07);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.60), 0 0 24px rgba(207, 212, 234, 0.09);
+    --shadow-xl: 0 16px 36px rgba(0, 0, 0, 0.68), 0 0 30px rgba(207, 212, 234, 0.11);
   }
 }
 

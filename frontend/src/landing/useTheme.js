@@ -35,7 +35,7 @@ export function getStoredTheme() {
 export function getInitialTheme() {
   const stored = getStoredTheme();
   if (stored === 'dark' || stored === 'light') return stored;
-  return 'light';
+  return 'dark';
 }
 
 /**

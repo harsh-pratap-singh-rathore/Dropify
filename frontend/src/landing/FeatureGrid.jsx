@@ -4,28 +4,28 @@ import { Sliders, Bell, Disc, Bookmark, Monitor, Radio, LayoutGrid, User, Sparkl
 export default function FeatureGrid() {
   const features = [
     {
-      title: "Remapped 2x3 Bento Station Grid",
+      title: "Swiping Hero Cards & Grey-Tone Atelier",
       badge: "Android & Windows",
       badgeClass: "badge-both",
       icon: <LayoutGrid size={24} />,
-      desc: "Fast-resume home hub. Jump into Liked Songs, Circadian Daily Mix, Instant 10-Track Shuffle, Sound Notebooks, and latest listening sessions in a single tap.",
-      specs: ["2x3 Bento Grid", "Instant Shuffle", "Liked Vault"]
+      desc: "Redesigned Home centerpiece with tall full-bleed swiping Hero Cards, subtle ambient glow card shadows across all themes, and compact quick-action pills.",
+      specs: ["Swiping Hero", "Ambient Glow", "Grey-Tone Studio"]
     },
     {
-      title: "Radar Spotlight Vinyl Billboard",
+      title: "Liquid Glass Dock & Blurred Art Player",
       badge: "Android & Windows",
       badgeClass: "badge-both",
       icon: <Disc size={24} />,
-      desc: "Daily featured track presented on a physical 2D record card with concentric vinyl groove rings, real-time rotating stylus, interactive genre badges, and playlist actions.",
-      specs: ["33⅓ RPM Physics", "Grooved Rings", "Genre Pills"]
+      desc: "Echo-inspired Liquid Glass refraction across the 4-tab sliding dock, floating Mini-Player, and Fullscreen Player over live blurred album-art wallpaper.",
+      specs: ["Liquid Glass", "Blurred Art BG", "Seekbar Glow"]
     },
     {
-      title: "Dedicated Artist Discographies",
+      title: "Official Music Catalog & Dynamic Artists",
       badge: "Android & Windows",
       badgeClass: "badge-both",
       icon: <User size={24} />,
-      desc: "Search any artist (AUR, Arijit Singh, Coldplay, Diljit Dosanjh) to open an authentic 2D profile with verified badge, subscriber count, and pure artist catalog.",
-      specs: ["Pure Isolation", "Play All & Shuffle", "Artist Radio"]
+      desc: "Queries official YouTube Music Songs & Artists first, refreshing Spotlight Artists from your listening rotation alongside Top India and Global charts.",
+      specs: ["Official Catalog", "Top India + Global", "Artist Radio"]
     },
     {
       title: "Smart Song-to-Artist Recommendation",
