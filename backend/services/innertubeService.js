@@ -72,8 +72,8 @@ class BoundedLRUCache {
 const infoCache = new BoundedLRUCache(500, 5 * 3600 * 1000);
 const streamUrlCache = new BoundedLRUCache(500, 5 * 3600 * 1000);
 
-// Strict Song Filter: YouTube Music Songs Only, zero non-music, zero podcasts/episodes
-const NON_SONG_REGEX = /\b(podcast|episode|interview|gameplay|walkthrough|vlog|livestream|live\s*stream|reaction|review|audiobook|documentary|compilation|1\s*hour|10\s*hours|tutorial|unboxing|standup|stand-up|comedy\s*special|full\s*movie|trailer|news|lecture)\b/i;
+// Strict Song Filter: YouTube Music Official Songs Only — zero mashups, jukeboxes, slowed/reverb, videos, or podcasts
+const NON_SONG_REGEX = /\b(podcast|episode|interview|gameplay|walkthrough|vlog|livestream|live\s*stream|reaction|review|audiobook|documentary|compilation|1\s*hour|10\s*hours|tutorial|unboxing|standup|stand-up|comedy\s*special|full\s*movie|trailer|news|lecture|mashup|jukebox|nonstop|non-stop|medley|slowed|reverb|lofi|lo-fi|8d\s*audio|cover\s*by|whatsapp\s*status|status\s*video|shorts|lyrical\s*video|full\s*video\s*song|audio\s*jukebox|best\s*of\b|top\s*10|top\s*20|top\s*50|playlist|megamix|dj\s*mix|party\s*mix)\b/i;
 
 function isValidSong(title, artist, durationSeconds, durationPartsCount) {
   if (!title || typeof title !== 'string') return false;
@@ -100,7 +100,7 @@ async function searchWithInnerTube(query) {
           clientName: 'WEB_REMIX',
           clientVersion: '1.20240101.01.00',
           hl: 'en',
-          gl: 'US'
+          gl: 'IN'
         }
       }
     }, {
@@ -399,62 +399,46 @@ try {
   console.warn('Using default home feed cache:', e.message);
 }
 
-// 24+ Dynamic Curated Categories (Randomly Juggled - Zero Fixed Shelves)
+// Spotify & YT Music India + Global Top Chart Famous Artists (Official Songs Only — zero mashups)
 const DYNAMIC_CATEGORY_POOL = [
-  { title: 'Global Hit Chartbusters', query: 'global top hits pop songs' },
-  { title: 'Acoustic Soul & Unplugged', query: 'acoustic soul guitar live unplugged songs' },
-  { title: 'Bollywood & Desi Melodies', query: 'bollywood romantic acoustic melodies songs' },
-  { title: 'Midnight Lo-Fi & Chill', query: 'lofi chill beats midnight sleep study' },
-  { title: 'Indie Pop Sketches', query: 'indie pop alternative bedroom pop songs' },
-  { title: 'High-Energy Anthems', query: 'upbeat workout energetic dance songs' },
-  { title: 'Golden Hour Sunset Grooves', query: 'golden hour sunset acoustic pop songs' },
-  { title: 'Retro Synthwave Drive', query: 'synthwave 80s retrowave electronic songs' },
-  { title: 'Punjabi Heatwave Hits', query: 'punjabi pop hit songs' },
-  { title: 'Chillhop Coffee Lounge', query: 'chillhop jazz beats lofi study songs' },
-  { title: 'Smooth Late Night R&B', query: 'smooth rnb late night chill songs' },
-  { title: 'Heartfelt Ballads & Melancholy', query: 'sad emotional piano acoustic ballads' },
-  { title: 'Deep Focus & Zen Instrumentals', query: 'deep focus instrumental calm songs' },
-  { title: 'Coke Studio & Sufi Melodies', query: 'coke studio sufi acoustic songs' },
-  { title: 'Feel-Good Roadtrip Beats', query: 'feel good sunny roadtrip acoustic songs' },
-  { title: 'Dark Ambient Chill', query: 'dark ambient acoustic soul songs' },
-  { title: 'Afrobeats Rhythm Pulse', query: 'afrobeats dance songs' },
-  { title: '90s & 2000s Nostalgia Mix', query: '2000s pop rock classic hits' },
-  { title: 'Dream Pop & Ethereal Waves', query: 'dream pop indie reverb songs' },
-  { title: 'Electropop & Club Heat', query: 'electropop dance electronic songs' },
-  { title: 'Acoustic Morning Sunshine', query: 'acoustic morning guitar sunny folk' },
-  { title: 'Rainy Day Cafe Notes', query: 'rainy day acoustic jazz piano songs' },
-  { title: 'Bolly Chill & Lo-Fi Rewind', query: 'bollywood lofi chill remake songs' },
-  { title: 'Viral Global Radio Wave', query: 'viral hits global top 50 songs' }
+  { title: 'India Top 50 • Arijit Singh & Pritam', query: 'Arijit Singh Pritam official song' },
+  { title: 'YT Music India • Diljit Dosanjh & Karan Aujla', query: 'Diljit Dosanjh Karan Aujla official song' },
+  { title: 'Spotify Top Charts • AP Dhillon & Shubh', query: 'AP Dhillon Shubh official audio' },
+  { title: 'Bollywood Blockbuster Hits • Anirudh & Vishal', query: 'Anirudh Ravichander Arijit Singh hit song' },
+  { title: 'Global Top Artists • The Weeknd & Taylor Swift', query: 'The Weeknd Taylor Swift official song' },
+  { title: 'Desi Pop & Punjabi Chartbusters', query: 'Badshah King Harrdy Sandhu official song' },
+  { title: 'Soulful Bollywood • Shreya Ghoshal & Atif Aslam', query: 'Shreya Ghoshal Atif Aslam hit song' },
+  { title: 'Romantic India Charts • Darshan Raval & Jubin', query: 'Darshan Raval Jubin Nautiyal official song' },
+  { title: 'Global Pop Icons • Ed Sheeran & Dua Lipa', query: 'Ed Sheeran Dua Lipa Bruno Mars official song' },
+  { title: 'Indian Indie & Coke Studio Gems', query: 'Anuv Jain Prateek Kuhad official song' },
+  { title: 'Pop & Synth Icons • Billie Eilish & Coldplay', query: 'Billie Eilish Coldplay Justin Bieber official song' },
+  { title: 'Tollywood & Pan-India Anthems', query: 'Anirudh Ravichander Devi Sri Prasad hit song' }
 ];
 
 const MOOD_SPECIFIC_POOLS = {
   morning: [
-    { title: 'Morning Acoustic Coffee', query: 'acoustic morning coffee indie songs' },
-    { title: 'Upbeat Morning Energy', query: 'upbeat positive morning pop hits' },
-    { title: 'Fresh Daily Discoveries', query: 'fresh hits discover songs' },
-    { title: 'Bollywood Morning Melodies', query: 'bollywood acoustic soul unplugged' },
-    { title: 'Feel-Good Indie Folk', query: 'indie folk acoustic sunshine songs' }
+    { title: 'Morning Bollywood • Arijit & Shreya', query: 'Arijit Singh Shreya Ghoshal romantic song' },
+    { title: 'Fresh India Charts • Anuv Jain & Pritam', query: 'Anuv Jain Pritam official song' },
+    { title: 'Global Morning Pop • Taylor Swift & Coldplay', query: 'Taylor Swift Coldplay official song' },
+    { title: 'Feel-Good Punjabi • Diljit Dosanjh', query: 'Diljit Dosanjh hit official song' }
   ],
   afternoon: [
-    { title: 'Deep Work Beats', query: 'lo-fi beats to study relax' },
-    { title: 'Instrumental Concentration', query: 'chill instrumental electronic beats' },
-    { title: 'Indie Afternoon Chill', query: 'indie afternoon acoustic pop songs' },
-    { title: 'Synthwave Velocity', query: 'retrowave synthwave 80s chill' },
-    { title: 'Global Radio Top Hits', query: 'global top 50 hits songs' }
+    { title: 'Top Chart Focus • Pritam & Vishal-Shekhar', query: 'Pritam Vishal Shekhar official song' },
+    { title: 'Global Pop Charts • The Weeknd & Dua Lipa', query: 'The Weeknd Dua Lipa official song' },
+    { title: 'Punjabi Top Charts • Karan Aujla & AP Dhillon', query: 'Karan Aujla AP Dhillon official song' },
+    { title: 'Acoustic Bollywood • Atif Aslam & Mohit', query: 'Atif Aslam Mohit Chauhan official song' }
   ],
   evening: [
-    { title: 'Golden Hour Anthems', query: 'sunset golden hour acoustic hits' },
-    { title: 'Trending Global Vibes', query: 'trending music viral hit songs' },
-    { title: 'Desi Pop & Punjabi Energy', query: 'punjabi pop hits arijit diljit' },
-    { title: 'Electronic Sunset Chill', query: 'future bass electronic sunset vibes' },
-    { title: 'Evening Wind-Down Acoustic', query: 'acoustic guitar chill evening unplugged' }
+    { title: 'India Drive • Diljit, Shubh & King', query: 'Shubh King Diljit Dosanjh official song' },
+    { title: 'Golden Hour Bollywood • Arijit & Darshan', query: 'Arijit Singh Darshan Raval official song' },
+    { title: 'Global Chartbusters • Bruno Mars & Ed Sheeran', query: 'Bruno Mars Ed Sheeran official song' },
+    { title: 'Pan-India Chart Hits • Anirudh Ravichander', query: 'Anirudh Ravichander official song' }
   ],
   night: [
-    { title: 'Midnight Lo-Fi Doodles', query: 'midnight lofi chill beats sleep' },
-    { title: 'Late Night Neon Drives', query: 'synthwave night drive retro' },
-    { title: 'Dark Ambient Chill', query: 'dark ambient acoustic soul' },
-    { title: 'Smooth Midnight R&B', query: 'smooth rnb late night vibes' },
-    { title: 'Peaceful Piano & Sleep', query: 'peaceful piano acoustic calm songs' }
+    { title: 'Late Night Arijit Singh & Atif Aslam', query: 'Arijit Singh Atif Aslam sad romantic song' },
+    { title: 'Midnight R&B • The Weeknd & Billie Eilish', query: 'The Weeknd Billie Eilish official song' },
+    { title: 'Acoustic Nights • Anuv Jain & Prateek Kuhad', query: 'Anuv Jain Prateek Kuhad official song' },
+    { title: 'Soulful Melodies • Shreya Ghoshal & KK', query: 'KK Shreya Ghoshal official song' }
   ]
 };
 

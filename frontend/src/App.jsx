@@ -18,6 +18,8 @@ import LibraryScreen from './screens/LibraryScreen';
 import TasteMixScreen from './screens/TasteMixScreen';
 import MobileBottomNav from './components/MobileBottomNav';
 import LandingPage from './landing/LandingPage';
+import DynamicIsland from './components/DynamicIsland';
+import WindowsTitleBarButtons from './components/WindowsTitleBarButtons';
 import './App.css';
 
 function MainApp({ onBackToLanding }) {
@@ -240,24 +242,37 @@ function MainApp({ onBackToLanding }) {
     audioManager
   ]);
 
+  const isElectron = typeof window !== 'undefined' && Boolean(window.electronAPI);
+
   return (
     <div className="app-layout">
-      {/* Notebook Binder Margin & Page Edge */}
-      <div className="sketch-notebook-margin" aria-hidden="true" />
+      {/* Desktop Window Titlebar (Windows 11 Fluent Caption Buttons - Top Right Fixed) */}
+      {isElectron && (
+        <header className="desktop-window-titlebar">
+          <div className="desktop-titlebar-drag-area">
+            <span className="desktop-titlebar-brand">DROPIFY PC</span>
+            <span className="desktop-titlebar-tag">DSP v2.0.2</span>
+          </div>
+          <WindowsTitleBarButtons />
+        </header>
+      )}
 
-      {/* Dynamic Graphite Vignette Wash Layer */}
+      {/* Liquid Ambient Glow Layer */}
       {currentSong?.thumbnail && (
         <div
           className="ambient-glow"
           style={{
-            backgroundImage: `radial-gradient(circle, rgba(24, 24, 27, 0.05) 0%, rgba(250, 247, 242, 0.92) 80%), url(${currentSong.thumbnailHigh || currentSong.thumbnail})`,
+            backgroundImage: `radial-gradient(circle at 50% 20%, rgba(255, 51, 102, 0.10) 0%, rgba(7, 9, 14, 0.94) 75%), url(${currentSong.thumbnailHigh || currentSong.thumbnail})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            opacity: 0.18,
-            filter: 'grayscale(100%) contrast(120%)'
+            opacity: 0.25,
+            filter: 'blur(80px) saturate(160%)'
           }}
         />
       )}
+
+      {/* Top Floating Dynamic Island: Only in Web Browser mode; in Electron Desktop, the separate floating frameless window is used */}
+      {!isElectron && <DynamicIsland standalone={false} />}
 
       {/* Top Navbar */}
       <Navbar
@@ -367,6 +382,13 @@ class ErrorBoundary extends React.Component {
 
 export default function App() {
   const [viewMode, setViewMode] = useState(() => {
+    // 0. Standalone Dynamic Island Mode (Electron separate floating window or explicit URL mode)
+    if (typeof window !== 'undefined') {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('mode') === 'island' || urlParams.get('island') === 'true' || window.location.hash.includes('island')) {
+        return 'island';
+      }
+    }
     // 1. Electron environment always loads desktop player
     if (typeof window !== 'undefined' && window.electronAPI) {
       return 'player';
@@ -386,7 +408,9 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('player') === 'true' || window.location.pathname === '/app' || window.location.pathname === '/player') {
+      if (urlParams.get('mode') === 'island' || urlParams.get('island') === 'true' || window.location.hash.includes('island')) {
+        setViewMode('island');
+      } else if (urlParams.get('player') === 'true' || window.location.pathname === '/app' || window.location.pathname === '/player') {
         setViewMode('player');
       } else {
         setViewMode('landing');
@@ -416,6 +440,10 @@ export default function App() {
       window.scrollTo(0, 0);
     } catch (_) {}
   };
+
+  if (viewMode === 'island') {
+    return <DynamicIsland standalone={true} />;
+  }
 
   if (viewMode === 'landing') {
     return <LandingPage onLaunchWebPlayer={launchWebPlayer} />;

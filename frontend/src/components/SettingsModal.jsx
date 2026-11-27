@@ -54,6 +54,25 @@ export default function SettingsModal() {
   const [updateStatus, setUpdateStatus] = useState('idle'); // 'idle' | 'checking' | 'latest' | 'available'
   const [updateMessage, setUpdateMessage] = useState('');
   const [isClearingCache, setIsClearingCache] = useState(false);
+  const [islandEnabled, setIslandEnabled] = useState(() => {
+    try {
+      const val = localStorage.getItem('dropify_dynamic_island');
+      return val !== null ? val === 'true' : true;
+    } catch (_) {
+      return true;
+    }
+  });
+
+  const toggleIsland = () => {
+    const nextVal = !islandEnabled;
+    setIslandEnabled(nextVal);
+    try {
+      localStorage.setItem('dropify_dynamic_island', String(nextVal));
+    } catch (_) {}
+    if (typeof window !== 'undefined' && window.electronAPI?.toggleDynamicIsland) {
+      window.electronAPI.toggleDynamicIsland(nextVal);
+    }
+  };
 
   useEffect(() => {
     if (isSettingsOpen) {
@@ -80,39 +99,39 @@ export default function SettingsModal() {
   const themeModeOptions = [
     {
       id: 'dark',
-      label: 'Dark Mode',
-      subtitle: 'Matte Charcoal (#141414) with layered cards',
+      label: 'Smoked Titanium',
+      subtitle: 'Atelier Slate (#0B0B0D) & frosted liquid glass',
       icon: Moon,
-      color: '#ef4444'
-    },
-    {
-      id: 'amoled',
-      label: 'AMOLED Matte',
-      subtitle: 'Pure pitch black (#000000) true black & zero glare',
-      icon: Sparkles,
-      color: '#8b5cf6'
+      color: '#CFD4EA'
     },
     {
       id: 'light',
-      label: 'Paper Light',
-      subtitle: 'Warm off-white notebook paper aesthetic (#FAF7F2)',
+      label: 'Platinum Mist',
+      subtitle: 'Cool-grey SaaS (#ECEEF2) — zero yellow/beige',
       icon: Sun,
-      color: '#f59e0b'
+      color: '#52A9FF'
+    },
+    {
+      id: 'amoled',
+      label: 'Obsidian AMOLED',
+      subtitle: 'Pure pitch black (#000000) & zero glare',
+      icon: Sparkles,
+      color: '#A5B4FC'
     },
     {
       id: 'system',
-      label: 'System Default',
+      label: 'System Auto',
       subtitle: 'Follows your Windows OS appearance setting',
       icon: Monitor,
-      color: '#06b6d4'
+      color: '#22C55E'
     }
   ];
 
   const visualStyleOptions = [
-    { id: 'liquid-glass', label: 'Liquid Glass', desc: 'Frosted dynamic glass dock' },
-    { id: 'ambient', label: 'Ambient Glow', desc: '6-Orbital dynamic spectrum aura' },
-    { id: 'turntable', label: 'Turntable', desc: 'Spinning vinyl & tonearm needle' },
-    { id: 'minimal', label: 'Monochrome', desc: 'Minimal stark black/white cards' }
+    { id: 'liquid-glass', label: 'Liquid Glass', desc: 'Refractive frosted glass dock' },
+    { id: 'ambient', label: 'Ambient Glow', desc: 'Full-bleed blurred album wallpaper' },
+    { id: 'rotary', label: '360° Rotary Dial', desc: 'Tactile circular scrub wheel' },
+    { id: 'minimal', label: 'Smoked Slate', desc: 'Clean matte slate studio' }
   ];
 
   const handleCheckForUpdates = async () => {
@@ -121,21 +140,29 @@ export default function SettingsModal() {
 
     try {
       if (typeof window !== 'undefined' && window.electronAPI?.checkForUpdates) {
-        await window.electronAPI.checkForUpdates(true);
-        setUpdateStatus('latest');
-        setUpdateMessage("You're on the latest build (v2.0.2)! No updates required.");
+        const res = await window.electronAPI.checkForUpdates(true);
+        if (res?.available) {
+          setUpdateStatus('available');
+          setUpdateMessage(`New version available: v${res.latestVersion} (Current: v${res.currentVersion})`);
+        } else if (res?.error) {
+          setUpdateStatus('idle');
+          setUpdateMessage(`Update check notice: ${res.error}`);
+        } else {
+          setUpdateStatus('latest');
+          setUpdateMessage(`You're on the latest build (v${res?.currentVersion || '3.0.0-beta.1'})! No updates required.`);
+        }
         return;
       }
 
       const res = await fetch('/releases.json');
       if (!res.ok) throw new Error('Release manifest response not ok');
       const data = await res.json();
-      const latestWin = data?.platforms?.windows?.latestVersion || '2.0.2';
+      const latestWin = data?.platforms?.windows?.latestVersion || '3.0.0-beta.1';
 
       setTimeout(() => {
-        if (latestWin === '2.0.2') {
+        if (latestWin === '3.0.0-beta.1') {
           setUpdateStatus('latest');
-          setUpdateMessage("You're on the latest build (v2.0.2)! All features are up-to-date.");
+          setUpdateMessage("You're on the latest build (v3.0 Liquid Glass Beta)! All features are up-to-date.");
         } else {
           setUpdateStatus('available');
           setUpdateMessage(`New version available: v${latestWin}`);
@@ -144,7 +171,7 @@ export default function SettingsModal() {
     } catch (_) {
       setTimeout(() => {
         setUpdateStatus('latest');
-        setUpdateMessage("You're on the latest verified release (v2.0.2).");
+        setUpdateMessage("You're on the latest verified release (v3.0 Liquid Glass Beta).");
       }, 600);
     }
   };
@@ -437,6 +464,29 @@ export default function SettingsModal() {
                   style={{ fontSize: '0.78rem', padding: '4px 12px' }}
                 >
                   {ambientGlowEnabled ? 'ACTIVE' : 'OFF'}
+                </button>
+              </div>
+
+              {/* iOS Dynamic Island & Desktop Notch Toggle */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '10px', borderTop: '1px solid var(--paper-border-light)' }}>
+                <div>
+                  <div className="sketch-font-hand" style={{ fontSize: '1.08rem', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    iOS Dynamic Island (Desktop Notch HUD)
+                    <span className="sketch-badge" style={{ fontSize: '0.68rem', background: '#ec4899', color: '#fff' }}>
+                      NEW
+                    </span>
+                  </div>
+                  <div className="sketch-font-mono" style={{ fontSize: '0.75rem', color: 'var(--graphite-muted)' }}>
+                    Top-center floating liquid notch with playback controls, vinyl art, scrub bar & live equalizer
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className={`sketch-btn ${islandEnabled ? 'sketch-btn-primary' : ''}`}
+                  onClick={toggleIsland}
+                  style={{ fontSize: '0.78rem', padding: '4px 12px' }}
+                >
+                  {islandEnabled ? 'ACTIVE' : 'OFF'}
                 </button>
               </div>
 

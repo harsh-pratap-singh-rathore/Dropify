@@ -3,6 +3,14 @@ const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
+
+process.on('uncaughtException', (err) => {
+  console.error('[Dropify Server UncaughtException]:', err);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('[Dropify Server UnhandledRejection]:', reason);
+});
+
 const innertube = require('./services/innertubeService');
 const lyricsService = require('./services/lyricsService');
 const tasteEngine = require('./services/tasteEngine');
@@ -604,41 +612,81 @@ app.get('/api/dna/:id', async (req, res) => {
 });
 
 // 12. Production Static Serving for Desktop / Web
-let frontendDistPath = process.env.FRONTEND_DIST;
-const candidatePaths = [
-  frontendDistPath,
-  frontendDistPath ? frontendDistPath.replace('app.asar', 'app.asar.unpacked') : null,
-  path.join(__dirname, '../frontend/dist'),
-  path.join(__dirname, '../frontend/dist').replace('app.asar', 'app.asar.unpacked'),
-  path.join(__dirname, '../../frontend/dist'),
-  path.join(process.resourcesPath || '', 'app.asar.unpacked/frontend/dist'),
-  path.join(process.cwd(), 'frontend/dist'),
-  path.join(process.cwd(), 'resources/app.asar.unpacked/frontend/dist')
-].filter(Boolean);
+function resolveFrontendDist() {
+  const frontendDistPath = process.env.FRONTEND_DIST;
+  const candidatePaths = [
+    frontendDistPath,
+    frontendDistPath ? frontendDistPath.replace('app.asar', 'app.asar.unpacked') : null,
+    path.join(__dirname, '../frontend/dist'),
+    path.join(__dirname, '../frontend/dist').replace('app.asar', 'app.asar.unpacked'),
+    path.join(__dirname, '../../frontend/dist'),
+    path.join(process.resourcesPath || '', 'app.asar.unpacked/frontend/dist'),
+    path.join(process.resourcesPath || '', 'app.asar/frontend/dist'),
+    path.join(process.resourcesPath || '', 'frontend/dist'),
+    path.join(process.cwd(), 'frontend/dist'),
+    path.join(process.cwd(), 'resources/app.asar.unpacked/frontend/dist')
+  ].filter(Boolean);
 
-let resolvedDist = null;
-for (const cand of candidatePaths) {
-  try {
-    if (fs.existsSync(cand) && fs.existsSync(path.join(cand, 'index.html'))) {
-      resolvedDist = cand;
-      break;
-    }
-  } catch (_) {}
+  for (const cand of candidatePaths) {
+    try {
+      if (fs.existsSync(cand) && fs.existsSync(path.join(cand, 'index.html'))) {
+        return cand;
+      }
+    } catch (_) {}
+  }
+  return null;
 }
+
+let resolvedDist = resolveFrontendDist();
 
 if (resolvedDist) {
   console.log(`[Dropify-Backend] Serving static frontend from: ${resolvedDist}`);
   app.use(express.static(resolvedDist));
-  app.get('/', (req, res) => {
-    res.sendFile(path.join(resolvedDist, 'index.html'));
-  });
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api')) return next();
-    res.sendFile(path.join(resolvedDist, 'index.html'));
-  });
 } else {
-  console.warn(`[Dropify-Backend] Warning: Static frontend not found. Checked:`, candidatePaths);
+  console.warn(`[Dropify-Backend] Warning: Static frontend not found immediately upon startup.`);
 }
+
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api')) return next();
+
+  if (!resolvedDist) {
+    resolvedDist = resolveFrontendDist();
+    if (resolvedDist) {
+      console.log(`[Dropify-Backend] Late-resolved static frontend at: ${resolvedDist}`);
+      app.use(express.static(resolvedDist));
+    }
+  }
+
+  if (resolvedDist) {
+    const indexPath = path.join(resolvedDist, 'index.html');
+    if (fs.existsSync(indexPath)) {
+      return res.sendFile(indexPath);
+    }
+  }
+
+  // Graceful splash screen fallback if frontend assets are still packaging/loading
+  res.type('html').send(`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Dropify</title>
+<style>
+body { background: #07090e; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+.box { text-align: center; }
+.spinner { width: 44px; height: 44px; border: 3px solid rgba(255,255,255,0.1); border-top-color: #ff3366; border-radius: 50%; animation: spin 0.8s infinite linear; margin: 0 auto 20px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+<script>setTimeout(() => location.reload(), 1500);</script>
+</head>
+<body>
+<div class="box">
+  <div class="spinner"></div>
+  <h2 style="font-weight: 600; margin-bottom: 8px;">Starting Dropify...</h2>
+  <p style="color: #888; font-size: 14px;">Loading local playback engine</p>
+</div>
+</body>
+</html>`);
+});
 
 // Catch-all 404 for undefined API routes (preventing HTML fallback)
 app.all('/api/*', (req, res) => {
@@ -664,10 +712,14 @@ const requestedPort = rawPort !== undefined ? parseInt(rawPort, 10) : DEFAULT_PO
 const initialPort = isNaN(requestedPort) ? 0 : requestedPort;
 
 function startServer(portToUse = initialPort, maxAttempts = 10) {
+  if (global.__dropifyServerInstance) {
+    return global.__dropifyServerInstance;
+  }
   let currentPort = portToUse;
   let attempts = 0;
 
   const server = http.createServer(app);
+  global.__dropifyServerInstance = server;
 
   server.on('error', (err) => {
     if (err.code === 'EADDRINUSE') {
@@ -676,11 +728,11 @@ function startServer(portToUse = initialPort, maxAttempts = 10) {
       if (attempts < maxAttempts && currentPort !== 0) {
         currentPort++;
         console.log(`[Dropify-Backend] Retrying on port ${currentPort}...`);
-        server.listen(currentPort);
+        server.listen(currentPort, '127.0.0.1');
       } else {
         console.warn(`[Dropify-Backend] Port retry limit reached. Falling back to dynamic port (0)...`);
         currentPort = 0;
-        server.listen(0);
+        server.listen(0, '127.0.0.1');
       }
     } else {
       console.error('[Dropify-Backend] Server error:', err);
@@ -691,14 +743,15 @@ function startServer(portToUse = initialPort, maxAttempts = 10) {
     const address = server.address();
     const actualPort = typeof address === 'object' && address !== null ? address.port : address;
     console.log(`[Dropify-Backend] Online on port ${actualPort}`);
-    console.log(`Dropify Backend Server listening on http://localhost:${actualPort}`);
+    console.log(`Dropify Backend Server listening on http://127.0.0.1:${actualPort}`);
   });
 
-  server.listen(currentPort);
+  server.listen(currentPort, '127.0.0.1');
   return server;
 }
 
-if (!process.env.VERCEL && (require.main === module || !process.env.NO_AUTO_START)) {
+if (!global.__dropifyServerStarted && (process.env.DROPIFY_DESKTOP === 'true' || (!process.env.VERCEL && (require.main === module || !process.env.NO_AUTO_START)))) {
+  global.__dropifyServerStarted = true;
   startServer(initialPort);
 }
 

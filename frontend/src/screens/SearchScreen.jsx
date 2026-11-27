@@ -6,10 +6,10 @@ import { apiUrl } from '../config';
 
 const CHIPS = [
   'Top Hits 2026',
-  'Acoustic Journal',
-  'Charcoal Beats',
-  'Lo-Fi Sketch',
-  'Indie Notebook',
+  'Acoustic Chill',
+  'Deep Bass',
+  'Lo-Fi Chill',
+  'Indie Pop',
   'Deep Focus',
   'Synthwave',
   'Phonk',
@@ -110,7 +110,7 @@ export default function SearchScreen({ initialQuery = '' }) {
           <Search size={22} className="search-icon-lg" />
           <input
             type="text"
-            placeholder="Search tracks, songwriters, or doodle a title..."
+            placeholder="Search songs, artists, albums, or lyrics..."
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -120,7 +120,7 @@ export default function SearchScreen({ initialQuery = '' }) {
               if (suggestions.length > 0) setShowSuggestions(true);
             }}
             className="search-main-input"
-            style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', fontFamily: 'var(--font-hand)', fontSize: '1.25rem', fontWeight: 600, color: 'var(--graphite-main)' }}
+            style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--graphite-main)' }}
           />
           {query && (
             <button
@@ -144,7 +144,7 @@ export default function SearchScreen({ initialQuery = '' }) {
           {showSuggestions && suggestions.length > 0 && (
             <div className="suggestions-dropdown" style={{ top: 'calc(100% + 12px)' }}>
               <div style={{ padding: '4px 10px 8px', fontSize: '0.8rem', color: 'var(--graphite-muted)', fontFamily: 'var(--font-mono)' }}>
-                NOTEBOOK SUGGESTIONS:
+                QUICK SUGGESTIONS:
               </div>
               {suggestions.map((item, idx) => (
                 <div
@@ -175,15 +175,15 @@ export default function SearchScreen({ initialQuery = '' }) {
       </div>
 
       {isLoading ? (
-        <div className="search-loading" style={{ textAlign: 'center', padding: '60px 20px', fontFamily: 'var(--font-hand)', fontSize: '1.3rem' }}>
-          <div className="animate-sketch-wobble" style={{ display: 'inline-block', padding: '8px 24px', background: 'var(--highlighter-yellow)', border: '2px solid var(--paper-border)', borderRadius: 'var(--sketch-radius-pill)' }}>
-            Sketching results from audio catalog...
+        <div className="search-loading" style={{ textAlign: 'center', padding: '60px 20px', fontFamily: 'var(--font-body)', fontSize: '1.2rem', color: '#FF3366' }}>
+          <div style={{ display: 'inline-block', padding: '8px 24px', background: 'rgba(255, 51, 102, 0.1)', border: '1px solid rgba(255, 51, 102, 0.3)', borderRadius: '9999px', boxShadow: '0 0 16px rgba(255, 51, 102, 0.2)' }}>
+            Curating results from audio catalog...
           </div>
         </div>
       ) : results.length > 0 ? (
         <div className="search-results-section">
-          <div className="section-title-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '18px', borderBottom: '2px dashed var(--paper-border-dashed)', paddingBottom: '8px' }}>
-            <Music size={22} />
+          <div className="section-title-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '18px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
+            <Music size={22} color="#FF3366" />
             <h2 className="sketch-font-title" style={{ fontSize: '1.6rem' }}>Search Results ({results.length})</h2>
           </div>
           <div className="shelf-grid">
@@ -191,7 +191,7 @@ export default function SearchScreen({ initialQuery = '' }) {
               <TrackCard
                 key={track.id}
                 song={track}
-                onPlay={(t) => playSong(t, results)}
+                onPlay={(t) => playSong(t)}
                 queueContext={results}
               />
             ))}
@@ -199,9 +199,9 @@ export default function SearchScreen({ initialQuery = '' }) {
         </div>
       ) : (
         <div className="library-empty-state sketch-card">
-          <TrendingUp size={48} style={{ color: 'var(--graphite-secondary)' }} />
-          <h3 className="sketch-font-title">Doodle &amp; Discover Music</h3>
-          <p className="sketch-font-hand">Type any track or singer name, or click one of the quick genre chips above to fill your sketchbook.</p>
+          <TrendingUp size={48} style={{ color: '#FF3366' }} />
+          <h3 className="sketch-font-title">Explore &amp; Discover Music</h3>
+          <p className="sketch-font-hand">Type any track or singer name, or click one of the quick genre chips above.</p>
         </div>
       )}
     </div>

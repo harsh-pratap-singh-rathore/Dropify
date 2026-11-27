@@ -178,8 +178,7 @@ export default function Navbar({ activeTab, setActiveTab, onSearch, onBackToLand
 
   return (
     <nav
-      className={`navbar-container glass-panel ${isElectron ? 'electron-navbar-drag' : ''}`}
-      style={isElectron ? { WebkitAppRegion: 'drag', paddingRight: '150px' } : undefined}
+      className="navbar-container glass-panel"
     >
       {/* Brand */}
       <div
@@ -195,22 +194,22 @@ export default function Navbar({ activeTab, setActiveTab, onSearch, onBackToLand
           />
         </div>
         <span className="brand-name">DROPIFY</span>
-        <span className="brand-tag">DSP</span>
+        <span className="brand-tag" style={{ background: 'rgba(207, 212, 234, 0.14)', color: 'var(--atelier-lavender, #CFD4EA)', borderColor: 'rgba(207, 212, 234, 0.25)' }}>ATELIER</span>
         <span
           className="version-pill"
           style={{
             fontSize: '0.68rem',
-            padding: '2px 7px',
+            padding: '2px 8px',
             borderRadius: '9999px',
-            background: 'rgba(255, 255, 255, 0.08)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
-            color: 'var(--graphite-muted)',
+            background: 'rgba(207, 212, 234, 0.1)',
+            border: '1px solid rgba(207, 212, 234, 0.22)',
+            color: 'var(--atelier-lavender, #CFD4EA)',
             fontFamily: 'var(--font-mono)',
             fontWeight: 600,
             letterSpacing: '0.04em'
           }}
         >
-          v2.0.2
+          v3.0 BETA
         </span>
         {isOfflineMode && (
           <span
@@ -290,14 +289,32 @@ export default function Navbar({ activeTab, setActiveTab, onSearch, onBackToLand
               <X size={15} />
             </button>
           )}
+          <button
+            type="button"
+            className={`navbar-mic-btn ${isListening ? 'listening' : ''}`}
+            onClick={handleEchoFind}
+            title={isListening ? 'Listening to acoustics...' : 'Voice Search (Echo Find)'}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              cursor: 'pointer',
+              color: isListening ? '#FF3366' : 'var(--graphite-muted)',
+              display: 'flex',
+              alignItems: 'center',
+              padding: '0 4px',
+              marginLeft: '4px'
+            }}
+          >
+            <Mic size={16} />
+          </button>
         </form>
 
         {/* Floating Live Autocomplete Dropdown */}
         {showSuggestions && suggestions.length > 0 && (
           <div className="navbar-suggestions-dropdown suggestions-dropdown">
-            <div className="nav-suggestions-header" style={{ padding: '6px 10px', fontSize: '0.82rem', color: 'var(--graphite-muted)', fontFamily: 'var(--font-mono)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div className="nav-suggestions-header" style={{ padding: '6px 10px', fontSize: '0.82rem', color: '#FF3366', fontFamily: 'var(--font-mono)', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Sparkles size={13} />
-              <span>PENCIL AUTOCOMPLETE</span>
+              <span>QUICK SUGGESTIONS</span>
             </div>
             {suggestions.map((item, idx) => (
               <div
@@ -314,7 +331,7 @@ export default function Navbar({ activeTab, setActiveTab, onSearch, onBackToLand
         )}
       </div>
 
-      {/* Navigation Links */}
+      {/* Streamlined Essential Navigation Links (Home, Flow, Library) */}
       <div className="nav-links" style={{ WebkitAppRegion: 'no-drag' }}>
         <button
           className={`nav-btn ${activeTab === 'home' ? 'active' : ''}`}
@@ -322,14 +339,6 @@ export default function Navbar({ activeTab, setActiveTab, onSearch, onBackToLand
         >
           <Compass size={18} />
           <span>Home</span>
-        </button>
-
-        <button
-          className={`nav-btn ${activeTab === 'search' ? 'active' : ''}`}
-          onClick={() => setActiveTab('search')}
-        >
-          <Search size={18} />
-          <span>Search</span>
         </button>
 
         <button
@@ -343,15 +352,6 @@ export default function Navbar({ activeTab, setActiveTab, onSearch, onBackToLand
         </button>
 
         <button
-          className={`nav-btn ${activeTab === 'taste' ? 'active' : ''}`}
-          onClick={() => setActiveTab('taste')}
-          title="Echo Brain Taste Mix"
-        >
-          <Sparkles size={18} />
-          <span>Taste Mix</span>
-        </button>
-
-        <button
           className={`nav-btn ${activeTab === 'library' ? 'active' : ''}`}
           onClick={() => setActiveTab('library')}
         >
@@ -360,38 +360,8 @@ export default function Navbar({ activeTab, setActiveTab, onSearch, onBackToLand
         </button>
       </div>
 
-      {/* Actions: Echo Find & DSP */}
+      {/* Clean Utility Actions: Queue & Settings */}
       <div className="nav-actions" style={{ WebkitAppRegion: 'no-drag' }}>
-        <button
-          className={`btn-icon ${isListening ? 'listening' : ''}`}
-          onClick={handleEchoFind}
-          title={isListening ? 'Listening to acoustics...' : 'Echo Find: Song Recognition'}
-        >
-          <Mic size={18} />
-        </button>
-
-        <button
-          className="btn-icon nav-shortcuts-btn"
-          onClick={() => setIsShortcutsOpen(true)}
-          title="Audiophile Keyboard Shortcuts (?)"
-        >
-          <Command size={18} />
-        </button>
-
-        {isElectron && (
-          <button
-            className="btn-icon"
-            onClick={async () => {
-              if (window.electronAPI?.checkForUpdates) {
-                await window.electronAPI.checkForUpdates(true);
-              }
-            }}
-            title="Check for Updates"
-          >
-            <Download size={18} />
-          </button>
-        )}
-
         <button
           className="btn-icon"
           onClick={() => setIsQueueOpen(true)}
@@ -406,62 +376,11 @@ export default function Navbar({ activeTab, setActiveTab, onSearch, onBackToLand
 
         <button
           className="btn-icon"
-          onClick={() => setIsEqOpen(true)}
-          title="Audiophile DSP & 10-Band EQ"
-        >
-          <Sliders size={18} />
-        </button>
-
-        <button
-          className="btn-icon"
           onClick={() => setIsSettingsOpen(true)}
-          title="Engine Settings (Quality, DSP, Offline, Aesthetics)"
+          title="Engine Settings & Preferences"
         >
           <Settings size={18} />
         </button>
-
-        {isElectron && (
-          <div
-            className="window-controls-group"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              marginLeft: '8px',
-              paddingLeft: '10px',
-              borderLeft: '2px dashed var(--paper-border-dashed)',
-              WebkitAppRegion: 'no-drag'
-            }}
-          >
-            <button
-              type="button"
-              className="btn-icon window-ctrl-btn"
-              onClick={() => window.electronAPI?.minimize()}
-              title="Minimize"
-              style={{ width: '34px', height: '34px' }}
-            >
-              <Minus size={14} />
-            </button>
-            <button
-              type="button"
-              className="btn-icon window-ctrl-btn"
-              onClick={() => window.electronAPI?.maximize()}
-              title={isMaximized ? 'Restore Down' : 'Maximize'}
-              style={{ width: '34px', height: '34px' }}
-            >
-              {isMaximized ? <Copy size={13} /> : <Square size={13} />}
-            </button>
-            <button
-              type="button"
-              className="btn-icon window-ctrl-btn close-btn"
-              onClick={() => window.electronAPI?.close()}
-              title="Close"
-              style={{ width: '34px', height: '34px' }}
-            >
-              <X size={14} />
-            </button>
-          </div>
-        )}
       </div>
     </nav>
   );

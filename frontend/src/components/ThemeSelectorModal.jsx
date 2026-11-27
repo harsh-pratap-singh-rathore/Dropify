@@ -18,31 +18,31 @@ export default function ThemeSelectorModal({ isOpen, onClose }) {
   const themes = [
     {
       id: 'dark',
-      title: 'Dark',
-      subtitle: 'Matte charcoal (#141414) with layered cards',
+      title: 'Smoked Titanium (Atelier)',
+      subtitle: 'Smoked slate (#0B0B0D) with frosted liquid glass & silver lavender',
       icon: Moon,
-      color: '#ef4444'
-    },
-    {
-      id: 'amoled',
-      title: 'AMOLED Matte',
-      subtitle: 'Pure pitch black (#000000) true black & zero glare',
-      icon: Sparkles,
-      color: '#8b5cf6'
+      color: '#CFD4EA'
     },
     {
       id: 'light',
-      title: 'Light',
-      subtitle: 'Warm off-white notebook paper aesthetic (#FAF7F2)',
+      title: 'Platinum Mist (Studio SaaS)',
+      subtitle: 'Cool-grey SaaS canvas (#ECEEF2) & crisp studio contrast',
       icon: Sun,
-      color: '#f59e0b'
+      color: '#52A9FF'
+    },
+    {
+      id: 'amoled',
+      title: 'Obsidian AMOLED',
+      subtitle: 'Pure pitch black (#000000) true black & zero glare',
+      icon: Sparkles,
+      color: '#A5B4FC'
     },
     {
       id: 'system',
-      title: 'System Theme',
+      title: 'System Auto',
       subtitle: 'Follows device appearance automatically',
       icon: Monitor,
-      color: '#06b6d4'
+      color: '#22C55E'
     }
   ];
 

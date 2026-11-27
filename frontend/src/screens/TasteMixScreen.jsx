@@ -37,7 +37,6 @@ export default function TasteMixScreen() {
     <div className="taste-screen">
       {/* Echo Brain Status Dashboard */}
       <div className="hero-banner sketch-card" style={{ marginBottom: '32px' }}>
-        <div className="washi-tape-top" />
         <div className="hero-content">
           <div className="hero-badge">
             <Sparkles size={16} />
@@ -48,22 +47,22 @@ export default function TasteMixScreen() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', margin: '8px 0' }}>
             <div className="sketch-card" style={{ padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-              <Clock size={15} />
+              <Clock size={15} color="#FF3366" />
               <span>Play Weight: <strong>2.0x</strong></span>
             </div>
             <div className="sketch-card" style={{ padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-              <Zap size={15} />
+              <Zap size={15} color="#10b981" />
               <span>Skip Penalty: <strong>-3.0</strong></span>
             </div>
             <div className="sketch-card" style={{ padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-              <ShieldCheck size={15} />
+              <ShieldCheck size={15} color="#FFB800" />
               <span>Liked Bonus: <strong>+5.0</strong></span>
             </div>
           </div>
 
           <div className="hero-actions">
             <button className="sketch-btn sketch-btn-primary" onClick={handlePlayAll} disabled={isLoading}>
-              <Play size={18} fill="#18181B" />
+              <Play size={18} fill="#000000" />
               <span>Play Entire Mix</span>
             </button>
             <button className="btn-icon" onClick={fetchTasteMix} title="Regenerate Smart Mix" disabled={isLoading}>
@@ -75,9 +74,9 @@ export default function TasteMixScreen() {
 
       {/* Generated Tracklist */}
       {isLoading ? (
-        <div className="search-loading" style={{ textAlign: 'center', padding: '60px 20px', fontFamily: 'var(--font-hand)', fontSize: '1.3rem' }}>
-          <div className="animate-sketch-wobble" style={{ display: 'inline-block', padding: '8px 24px', background: 'var(--highlighter-yellow)', border: '2px solid var(--paper-border)', borderRadius: 'var(--sketch-radius-pill)' }}>
-            Recalibrating taste vectors and sketching seeds...
+        <div className="search-loading" style={{ textAlign: 'center', padding: '60px 20px', fontFamily: 'var(--font-body)', fontSize: '1.2rem', color: '#FF3366' }}>
+          <div style={{ display: 'inline-block', padding: '8px 24px', background: 'rgba(255, 51, 102, 0.1)', border: '1px solid rgba(255, 51, 102, 0.3)', borderRadius: '9999px', boxShadow: '0 0 16px rgba(255, 51, 102, 0.2)' }}>
+            Recalibrating taste vectors and synthesizing seeds...
           </div>
         </div>
       ) : tasteData?.tracks?.length > 0 ? (

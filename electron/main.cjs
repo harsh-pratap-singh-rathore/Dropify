@@ -5,23 +5,35 @@ const {
   globalShortcut,
   powerSaveBlocker,
   nativeImage,
-  utilityProcess
+  utilityProcess,
+  screen
 } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
 
-const { setupTray, updateTrayPlaybackState, setIsQuitting } = require('./tray.cjs');
+const { setupTray, updateTrayPlaybackState, setIsQuitting, getIsQuitting } = require('./tray.cjs');
 const { initDiscord, setActivity, clearActivity } = require('./discord.cjs');
 const desktopUpdater = require('./updater.cjs');
 
-// Crash resilience & unhandled logging
+// File-backed crash resilience & logging
+const mainLogFile = path.join(app.getPath('userData'), 'main.log');
+function logMain(msg) {
+  try {
+    fs.appendFileSync(mainLogFile, `[${new Date().toISOString()}] ${msg}\n`);
+  } catch (_) {}
+}
+
 process.on('uncaughtException', (err) => {
+  logMain(`[Dropify Main UncaughtException]: ${err.stack || err}`);
   console.error('[Dropify Main UncaughtException]:', err);
 });
 process.on('unhandledRejection', (reason) => {
+  logMain(`[Dropify Main UnhandledRejection]: ${reason?.stack || reason}`);
   console.error('[Dropify Main UnhandledRejection]:', reason);
 });
+
+logMain(`[Dropify Startup] App initializing (v${app.getVersion()}). isPackaged: ${app.isPackaged}`);
 
 // Chromium switches before app is ready for uninterrupted audiophile background playback
 app.commandLine.appendSwitch('disable-renderer-backgrounding');
@@ -32,22 +44,63 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 // Force Single Instance Lock
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) {
+  logMain('[Dropify Startup] Single instance lock NOT acquired! Another instance is running. Exiting immediately.');
   app.quit();
+  process.exit(0);
+} else {
+  logMain('[Dropify Startup] Single instance lock acquired successfully.');
+  app.on('second-instance', () => {
+    logMain('[Dropify Lifecycle] second-instance event received! Bringing mainWindow to front.');
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.show();
+      mainWindow.moveTop();
+      mainWindow.setAlwaysOnTop(true);
+      mainWindow.focus();
+      setTimeout(() => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.setAlwaysOnTop(false);
+        }
+      }, 350);
+    } else {
+      logMain('[Dropify Lifecycle] mainWindow was null/destroyed. Recreating mainWindow...');
+      createMainWindow();
+      navigateAllWindowsToBackend();
+    }
+  });
 }
 
 let mainWindow = null;
-let backendProcess = null;
+let dynamicIslandWindow = null;
+let isIslandEnabled = true;
+let hasNavigatedToBackend = false;
+function navigateAllWindowsToBackend() {
+  hasNavigatedToBackend = true;
+  logMain(`[Dropify Backend] Navigating windows to ${SERVER_URL} (actualBackendPort: ${actualBackendPort})`);
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.loadURL(SERVER_URL);
+    mainWindow.show();
+    mainWindow.focus();
+  }
+  if (dynamicIslandWindow && !dynamicIslandWindow.isDestroyed()) {
+    dynamicIslandWindow.loadURL(`${SERVER_URL}/?mode=island`);
+    if (isIslandEnabled) {
+      dynamicIslandWindow.showInactive();
+    }
+  }
+}
 let powerBlockerId = null;
 let currentPlaybackState = { isPlaying: false, currentSong: null, currentTime: 0, duration: 0 };
 const BACKEND_PORT = 5001;
-const SERVER_URL = `http://127.0.0.1:${BACKEND_PORT}`;
+let actualBackendPort = BACKEND_PORT;
+let SERVER_URL = `http://127.0.0.1:${BACKEND_PORT}`;
 
 // Helper: Terminate any stale process clinging to the backend port
 function cleanupStalePort(port) {
   if (process.platform !== 'win32') return;
   try {
     const { execSync } = require('child_process');
-    const out = execSync(`netstat -ano -p tcp | findstr :${port} | findstr LISTENING`, {
+    const out = execSync(`netstat -ano -p tcp | findstr :${port}`, {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore']
     });
@@ -57,7 +110,7 @@ function cleanupStalePort(port) {
       const pid = parts[parts.length - 1];
       if (pid && pid !== String(process.pid) && pid !== '0') {
         console.log(`[Dropify Electron] Terminating stale process PID ${pid} holding port ${port}`);
-        execSync(`taskkill /F /PID ${pid}`, { stdio: 'ignore' });
+        try { execSync(`taskkill /F /PID ${pid}`, { stdio: 'ignore' }); } catch (_) {}
       }
     }
   } catch (_) {}
@@ -66,39 +119,48 @@ function cleanupStalePort(port) {
 // Helper: Check if server is reachable and serving valid HTML
 function isServerReady(port, host = '127.0.0.1', timeoutMs = 1200) {
   return new Promise((resolve) => {
-    const req = http.get({ host, port, path: '/', timeout: timeoutMs }, (res) => {
-      if (res.statusCode === 200) {
-        let body = '';
-        res.setEncoding('utf8');
-        res.on('data', (chunk) => { body += chunk; });
-        res.on('end', () => {
-          // Verify it returned HTML and NOT Express 404 "Cannot GET /"
-          if (body.includes('<div id="root">') || body.includes('<!doctype html>')) {
-            resolve(true);
-          } else {
-            resolve(false);
-          }
-        });
+    const tryHost = (targetHost, onFail) => {
+      const req = http.get({ host: targetHost, port, path: '/', timeout: timeoutMs }, (res) => {
+        if (res.statusCode === 200) {
+          let body = '';
+          res.setEncoding('utf8');
+          res.on('data', (chunk) => { body += chunk; });
+          res.on('end', () => {
+            if (body.includes('<div id="root">') || body.includes('<!doctype html>')) {
+              resolve(true);
+            } else {
+              resolve(false);
+            }
+          });
+        } else {
+          res.resume();
+          onFail();
+        }
+      });
+      req.on('error', onFail);
+      req.on('timeout', () => {
+        req.destroy();
+        onFail();
+      });
+    };
+
+    tryHost(host, () => {
+      if (host !== 'localhost') {
+        tryHost('localhost', () => resolve(false));
       } else {
-        res.resume();
         resolve(false);
       }
-    });
-    req.on('error', () => resolve(false));
-    req.on('timeout', () => {
-      req.destroy();
-      resolve(false);
     });
   });
 }
 
 // Helper: Wait for server to become healthy and serving the frontend
-async function waitForServer(port, maxWaitMs = 15000) {
+async function waitForServer(port, maxWaitMs = 30000) {
   const start = Date.now();
   while (Date.now() - start < maxWaitMs) {
-    const ready = await isServerReady(port);
-    if (ready) return true;
-    await new Promise((r) => setTimeout(r, 200));
+    if (await isServerReady(actualBackendPort)) return true;
+    if (actualBackendPort !== port && await isServerReady(port)) return true;
+    await new Promise((r) => setTimeout(r, 250));
   }
   return false;
 }
@@ -238,51 +300,89 @@ async function startBackendProcess() {
     frontendDistDir = path.join(__dirname, '../frontend/dist');
   }
 
-  // Clean up any stale process holding the port so our backend binds cleanly
-  cleanupStalePort(BACKEND_PORT);
+  logMain(`[Dropify Backend] startBackendProcess entered. isDev: ${isDev}, backendPath: ${backendPath}`);
+  logMain(`[Dropify Backend] backendPath exists: ${fs.existsSync(backendPath)}`);
 
   if (!fs.existsSync(backendPath)) {
-    console.warn(`[Dropify Electron] Backend entry not found at: ${backendPath}`);
+    logMain(`[Dropify Backend] Backend entry not found at: ${backendPath}`);
     return;
   }
 
-  console.log(`[Dropify Electron] Spawning backend utility process from: ${backendPath}`);
-  backendProcess = utilityProcess.fork(backendPath, [], {
-    env: {
-      ...process.env,
-      PORT: String(BACKEND_PORT),
-      DROPIFY_DATA_DIR: dataDir,
-      FRONTEND_DIST: frontendDistDir,
-      SERVE_STATIC: isDev ? 'false' : 'true',
-      NODE_ENV: isDev ? 'development' : 'production'
-    },
-    stdio: 'inherit'
-  });
+  try {
+    process.env.PORT = String(BACKEND_PORT);
+    process.env.DROPIFY_DESKTOP = 'true';
+    process.env.DROPIFY_DATA_DIR = dataDir;
+    process.env.FRONTEND_DIST = frontendDistDir;
+    process.env.SERVE_STATIC = 'true';
+    process.env.NODE_ENV = isDev ? 'development' : 'production';
 
-  backendProcess.on('error', (err) => {
-    console.error(`[Dropify Backend] Failed to start utility process:`, err);
-  });
+    const serverModule = require(backendPath);
+    if (typeof serverModule.startServer === 'function') {
+      const srv = serverModule.startServer(BACKEND_PORT);
+      if (srv && srv.address) {
+        const addr = srv.address();
+        if (addr && addr.port) {
+          actualBackendPort = addr.port;
+          SERVER_URL = `http://127.0.0.1:${actualBackendPort}`;
+        }
+      }
+    }
+    logMain(`[Dropify Backend] In-process server initialized. Listening on port ${actualBackendPort}`);
+  } catch (err) {
+    logMain(`[Dropify Backend Error]: ${err.stack || err}`);
+  }
 
-  backendProcess.on('exit', (code) => {
-    console.log(`[Dropify Backend] Exited with code: ${code}`);
-  });
-
-  await waitForServer(BACKEND_PORT);
+  logMain(`[Dropify Backend] waiting for server ready on port ${actualBackendPort}...`);
+  await waitForServer(actualBackendPort, 6000);
+  logMain(`[Dropify Backend] waitForServer completed. SERVER_URL: ${SERVER_URL}`);
+  navigateAllWindowsToBackend();
 }
 
+const SPLASH_HTML = `data:text/html;charset=utf-8,${encodeURIComponent(`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Dropify</title>
+<style>
+body { background: #07090e; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; user-select: none; }
+.card { text-align: center; }
+.logo { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 14px; background: linear-gradient(135deg, #ff3366, #9933ff); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(255, 51, 102, 0.3); }
+.spinner { width: 26px; height: 26px; border: 2.5px solid rgba(255,255,255,0.12); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s infinite linear; margin: 18px auto 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+h2 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.5px; }
+p { font-size: 13px; color: rgba(255,255,255,0.5); margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+  </div>
+  <h2>Dropify</h2>
+  <p>Audiophile Sound Engine</p>
+  <div class="spinner"></div>
+</div>
+</body>
+</html>`)}`;
+
 function createMainWindow() {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
+    return mainWindow;
+  }
+
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 820,
     minWidth: 900,
     minHeight: 600,
-    show: false,
+    center: true,
+    show: true,
     frame: false,
-    backgroundMaterial: 'mica',
     transparent: false,
-    backgroundColor: '#00000000',
-    titleBarStyle: 'hidden',
-    titleBarOverlay: false,
+    backgroundColor: '#0d0f14',
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       backgroundThrottling: false,
@@ -290,6 +390,14 @@ function createMainWindow() {
       nodeIntegration: false
     }
   });
+
+  // Load backend if ready, or splash UI instantly
+  if (hasNavigatedToBackend) {
+    mainWindow.loadURL(SERVER_URL);
+  } else {
+    mainWindow.loadURL(SPLASH_HTML);
+  }
+  mainWindow.focus();
 
   // Track window state changes for UI
   mainWindow.on('maximize', () => {
@@ -309,20 +417,137 @@ function createMainWindow() {
 
   // Initialize taskbar thumbar and show window cleanly
   mainWindow.once('ready-to-show', () => {
+    logMain('[Dropify Window] mainWindow ready-to-show fired');
     updateThumbarButtons(false);
     mainWindow.show();
     mainWindow.focus();
   });
 
-  // Fallback to guarantee window visibility even if ready-to-show is delayed
-  setTimeout(() => {
-    if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.isVisible()) {
+  mainWindow.webContents.once('dom-ready', () => {
+    logMain('[Dropify Window] mainWindow dom-ready fired');
+    if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.show();
       mainWindow.focus();
     }
-  }, 2500);
+  });
+
+  mainWindow.webContents.on('render-process-gone', (event, details) => {
+    logMain(`[Dropify Render-Process-Gone]: reason=${details.reason}, exitCode=${details.exitCode}`);
+  });
+
+  mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
+    if (errorCode === -3) return; // Ignore harmless ERR_ABORTED when navigation supersedes
+    logMain(`[Dropify Window] Page load failed: code=${errorCode}, desc=${errorDescription}`);
+    // If backend connection was refused because backend was still spinning up, retry navigation
+    if (errorCode === -102 || errorCode === -105 || errorCode === -106 || errorCode === -118) {
+      logMain(`[Dropify Window] Transient load error (${errorCode}). Scheduling retry in 1000ms...`);
+      setTimeout(() => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          logMain(`[Dropify Window] Retrying navigation to: ${SERVER_URL}`);
+          mainWindow.loadURL(SERVER_URL);
+        }
+      }, 1000);
+    }
+  });
+
+  mainWindow.on('close', (event) => {
+    logMain(`[Dropify Window] mainWindow close event triggered. isQuitting=${getIsQuitting()}`);
+    setIsQuitting(true);
+  });
+
+  mainWindow.on('closed', () => {
+    logMain('[Dropify Window] mainWindow closed');
+    mainWindow = null;
+  });
 
   return mainWindow;
+}
+
+// Create Floating Dynamic Island Window (Top Center of PC Screen)
+async function createDynamicIslandWindow() {
+  if (dynamicIslandWindow && !dynamicIslandWindow.isDestroyed()) {
+    return dynamicIslandWindow;
+  }
+
+  try {
+    const primaryDisplay = screen.getPrimaryDisplay();
+    const { width: screenWidth } = primaryDisplay.bounds;
+    const canvasWidth = 640;
+    const canvasHeight = 240;
+    const x = Math.round((screenWidth - canvasWidth) / 2 + primaryDisplay.bounds.x);
+    const y = primaryDisplay.bounds.y; // Flush 0px at top border of screen (MacBook Notch style)
+
+    dynamicIslandWindow = new BrowserWindow({
+      width: canvasWidth,
+      height: canvasHeight,
+      x: x,
+      y: y,
+      frame: false,
+      transparent: true,
+      alwaysOnTop: true,
+      skipTaskbar: true,
+      resizable: false,
+      movable: false,
+      hasShadow: false,
+      show: false,
+      backgroundColor: '#00000000',
+      webPreferences: {
+        preload: path.join(__dirname, 'preload.cjs'),
+        backgroundThrottling: false,
+        contextIsolation: true,
+        nodeIntegration: false
+      }
+    });
+
+    dynamicIslandWindow.setAlwaysOnTop(true, 'screen-saver');
+    dynamicIslandWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+    dynamicIslandWindow.setIgnoreMouseEvents(true, { forward: true });
+
+    const isDev = !app.isPackaged;
+    let devViteActive = false;
+    if (isDev) {
+      devViteActive = await isServerReady(3000, 'localhost', 400);
+    }
+    const islandUrl = devViteActive ? 'http://localhost:3000/?mode=island' : `${SERVER_URL}/?mode=island`;
+
+    dynamicIslandWindow.loadURL(islandUrl);
+
+    dynamicIslandWindow.once('ready-to-show', () => {
+      if (isIslandEnabled) {
+        dynamicIslandWindow.showInactive();
+      }
+    });
+
+    dynamicIslandWindow.webContents.once('dom-ready', () => {
+      if (isIslandEnabled && dynamicIslandWindow && !dynamicIslandWindow.isDestroyed() && !dynamicIslandWindow.isVisible()) {
+        dynamicIslandWindow.showInactive();
+      }
+    });
+
+    setTimeout(() => {
+      if (isIslandEnabled && dynamicIslandWindow && !dynamicIslandWindow.isDestroyed() && !dynamicIslandWindow.isVisible()) {
+        dynamicIslandWindow.showInactive();
+      }
+    }, 2000);
+
+    dynamicIslandWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
+      console.warn('[DynamicIsland] Page load retry:', errorCode, errorDescription);
+      setTimeout(() => {
+        if (dynamicIslandWindow && !dynamicIslandWindow.isDestroyed()) {
+          dynamicIslandWindow.loadURL(islandUrl);
+        }
+      }, 1200);
+    });
+
+    dynamicIslandWindow.on('closed', () => {
+      dynamicIslandWindow = null;
+    });
+
+    return dynamicIslandWindow;
+  } catch (err) {
+    console.error('[DynamicIsland] Failed to create window:', err);
+    return null;
+  }
 }
 
 // Setup IPC Handlers
@@ -344,9 +569,9 @@ function setupIpcHandlers() {
   });
 
   ipcMain.on('window-close', () => {
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.close();
-    }
+    logMain('[Dropify Window] window-close IPC received. Quitting app...');
+    setIsQuitting(true);
+    app.quit();
   });
 
   ipcMain.handle('window-is-maximized', () => {
@@ -361,11 +586,106 @@ function setupIpcHandlers() {
     setActivity(trackData).catch(() => {});
   });
 
+  // Dynamic Island IPC APIs
+  ipcMain.handle('get-playback-state', () => {
+    return currentPlaybackState;
+  });
+
+  ipcMain.on('island-media-action', (event, { action, data }) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('media-action', action, data);
+    }
+  });
+
+  ipcMain.on('show-main-window', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.show();
+      mainWindow.focus();
+    } else {
+      createMainWindow();
+      if (hasNavigatedToBackend) {
+        mainWindow.loadURL(SERVER_URL);
+      }
+    }
+  });
+
+  ipcMain.on('toggle-dynamic-island', (event, enabled) => {
+    isIslandEnabled = !!enabled;
+    if (dynamicIslandWindow && !dynamicIslandWindow.isDestroyed()) {
+      if (isIslandEnabled) {
+        dynamicIslandWindow.showInactive();
+      } else {
+        dynamicIslandWindow.hide();
+      }
+    } else if (isIslandEnabled) {
+      createDynamicIslandWindow();
+    }
+  });
+
+  // Dynamic Island click-through management: Only capture clicks when hovering notch
+  ipcMain.on('island-ignore-mouse-events', (event, { ignore, forward }) => {
+    if (dynamicIslandWindow && !dynamicIslandWindow.isDestroyed()) {
+      dynamicIslandWindow.setIgnoreMouseEvents(Boolean(ignore), { forward: Boolean(forward) });
+    }
+  });
+
+  ipcMain.on('island-set-bounds', (event, { expanded, hasSong }) => {
+    if (!dynamicIslandWindow || dynamicIslandWindow.isDestroyed()) return;
+
+    try {
+      const primaryDisplay = screen.getPrimaryDisplay();
+      const { width: screenWidth } = primaryDisplay.workAreaSize;
+
+      let targetWidth = 620;
+      let targetHeight = 58;
+
+      if (!hasSong) {
+        targetWidth = 160;
+        targetHeight = 44;
+      } else if (expanded) {
+        targetWidth = 480;
+        targetHeight = 240;
+      } else {
+        targetWidth = 620;
+        targetHeight = 58;
+      }
+
+      const x = Math.round((screenWidth - targetWidth) / 2 + primaryDisplay.workArea.x);
+      const y = primaryDisplay.workArea.y;
+
+      const currentBounds = dynamicIslandWindow.getBounds();
+      if (
+        currentBounds.width !== targetWidth ||
+        currentBounds.height !== targetHeight ||
+        currentBounds.x !== x ||
+        currentBounds.y !== y
+      ) {
+        dynamicIslandWindow.setBounds({
+          x,
+          y,
+          width: targetWidth,
+          height: targetHeight
+        });
+      }
+    } catch (err) {
+      console.warn('[DynamicIsland] setBounds notice:', err.message);
+    }
+  });
+
   ipcMain.on('update-playback-state', (_, state = {}) => {
     currentPlaybackState = { ...currentPlaybackState, ...state };
 
     // Update tray menu
     updateTrayPlaybackState(mainWindow, currentPlaybackState);
+
+    // Forward to Dynamic Island Window
+    if (dynamicIslandWindow && !dynamicIslandWindow.isDestroyed()) {
+      dynamicIslandWindow.webContents.send('playback-state-sync', currentPlaybackState);
+      if (isIslandEnabled && !dynamicIslandWindow.isVisible()) {
+        dynamicIslandWindow.showInactive();
+      }
+    }
 
     // Update Windows taskbar thumbar buttons
     updateThumbarButtons(!!currentPlaybackState.isPlaying);
@@ -391,54 +711,33 @@ function setupIpcHandlers() {
 }
 
 // App lifecycle
-app.on('second-instance', () => {
-  if (mainWindow && !mainWindow.isDestroyed()) {
-    if (mainWindow.isMinimized()) mainWindow.restore();
-    mainWindow.show();
-    mainWindow.focus();
-  }
-});
-
 app.whenReady().then(async () => {
+  logMain('[Dropify Lifecycle] app.whenReady started');
   setupIpcHandlers();
   registerGlobalMediaShortcuts();
   initDiscord().catch(() => {});
 
-  // Start backend utility process
-  await startBackendProcess();
-
-  // Create UI Window
+  // 1. Show UI Window IMMEDIATELY with dark glass splash screen
+  logMain('[Dropify Lifecycle] creating mainWindow immediately...');
   createMainWindow();
 
-  // Initialize Desktop Auto-Updater
-  desktopUpdater.init(mainWindow);
-
-  // Determine load URL
-  const isDev = !app.isPackaged;
-  let devViteActive = false;
-
-  if (isDev) {
-    // Check if Vite dev server is running on localhost:3000
-    devViteActive = await isServerReady(3000, 'localhost', 500);
-  }
-
-  // Handle potential brief load glitches with automatic graceful retry
-  mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
-    console.warn('[Dropify Electron] Page load failed:', errorCode, errorDescription);
-    setTimeout(() => {
-      if (mainWindow && !mainWindow.isDestroyed()) {
-        mainWindow.loadURL(devViteActive ? 'http://localhost:3000' : SERVER_URL);
-      }
-    }, 1200);
+  // 2. Create Floating Dynamic Island Notch Window (Top Center of PC Screen)
+  logMain('[Dropify Lifecycle] creating dynamicIslandWindow...');
+  createDynamicIslandWindow().catch((err) => {
+    logMain(`[Dropify DynamicIsland Error]: ${err.message}`);
   });
 
-  if (devViteActive) {
-    console.log('[Dropify Electron] Connecting to Vite Dev Server at http://localhost:3000');
-    mainWindow.loadURL('http://localhost:3000');
-  } else {
-    console.log(`[Dropify Electron] Connecting to local server at ${SERVER_URL}`);
-    mainWindow.loadURL(SERVER_URL);
-  }
+  // 3. Initialize Desktop Auto-Updater
+  desktopUpdater.init(mainWindow);
+
+  // 4. Start backend utility process and navigate once online
+  logMain('[Dropify Lifecycle] starting backend process asynchronously...');
+  startBackendProcess().then(() => {
+    logMain(`[Dropify Lifecycle] backend ready. Navigating windows to ${SERVER_URL}`);
+    navigateAllWindowsToBackend();
+  }).catch((err) => {
+    logMain(`[Dropify Lifecycle] backend startup error: ${err.stack || err}`);
+  });
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -449,11 +748,26 @@ app.whenReady().then(async () => {
   });
 });
 
+app.on('window-all-closed', () => {
+  logMain('[Dropify Lifecycle] window-all-closed event fired');
+  if (process.platform !== 'darwin') {
+    app.quit();
+  }
+});
+
 app.on('will-quit', () => {
+  logMain('[Dropify Lifecycle] will-quit event fired');
   setIsQuitting(true);
   globalShortcut.unregisterAll();
   setPowerSuspension(false);
   clearActivity().catch(() => {});
+
+  if (dynamicIslandWindow && !dynamicIslandWindow.isDestroyed()) {
+    try {
+      dynamicIslandWindow.destroy();
+    } catch (_) {}
+    dynamicIslandWindow = null;
+  }
 
   if (backendProcess) {
     try {

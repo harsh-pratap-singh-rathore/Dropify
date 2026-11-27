@@ -1,0 +1,926 @@
+/* ==========================================================================
+   DROPIFY LIQUID DYNAMIC ISLAND - PIXEL ACCURATE DYNAMIC EDGE STYLE
+   - Deep OLED Pitch Black (#000000)
+   - 44px Horizontal Command Pill (580px width)
+   - Circular Artwork with Glowing Neon Rim & Status Spark
+   - 5-Bar Animated Cyan Audio Equalizer (ııııı)
+   - Source Badge ("Dropify") + Tactile Transport Controls Cluster
+   - Cyan/Neon Hero Play/Pause Circle
+   - Continuous 120fps Hardware-Accelerated Progress Track
+   ========================================================================== */
+
+:root {
+  --island-bg: #0B0B0D;
+  --island-bg-expanded: rgba(14, 15, 20, 0.96);
+  --island-border: rgba(207, 212, 234, 0.25);
+  --island-border-hover: rgba(207, 212, 234, 0.55);
+  --island-sheen: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 0 rgba(0, 0, 0, 0.5);
+  --island-shadow: 0 16px 40px rgba(0, 0, 0, 0.95), 0 0 18px rgba(207, 212, 234, 0.22);
+  --island-accent: #CFD4EA;
+  --island-accent-glow: rgba(207, 212, 234, 0.38);
+  --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --liquid-flow: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   ROOT CONTAINERS (FLUSH 0PX TOP MACBOOK NOTCH)
+   ========================================================================== */
+
+.dynamic-island-standalone-root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  background-color: transparent !important;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 0 !important;
+  overflow: hidden;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+  pointer-events: none; /* Clicks outside notch pass straight through to desktop */
+}
+
+.dynamic-island-inapp-root {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translate3d(0, 0, 0);
+  z-index: 9999;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   MAIN MACBOOK NOTCH SHELL
+   ========================================================================== */
+
+@keyframes googleAiPerimeterGlow {
+  0% {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.92), 0 0 14px rgba(207, 212, 234, 0.28), inset 0 -1px 0 rgba(207, 212, 234, 0.22);
+  }
+  50% {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.92), 0 0 18px rgba(82, 169, 255, 0.35), inset 0 -1px 0 rgba(82, 169, 255, 0.25);
+  }
+  100% {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.92), 0 0 14px rgba(207, 212, 234, 0.28), inset 0 -1px 0 rgba(207, 212, 234, 0.22);
+  }
+}
+
+.dynamic-island-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--island-bg);
+  border: 1px solid rgba(207, 212, 234, 0.25);
+  border-top: none !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+  transform-origin: top center;
+  transform: translate3d(0, 0, 0);
+  will-change: width, height, border-radius, transform;
+  pointer-events: auto !important; /* Only notch captures mouse clicks */
+  animation: googleAiPerimeterGlow 4s ease-in-out infinite;
+  transition: 
+    width 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease,
+    border-color 0.2s ease;
+  -webkit-app-region: drag; /* Draggable on Desktop */
+}
+
+.dynamic-island-shell *,
+.dynamic-island-shell button,
+.dynamic-island-shell input,
+.dynamic-island-shell .no-drag {
+  -webkit-app-region: no-drag !important;
+  pointer-events: auto !important;
+}
+
+/* ==========================================================================
+   STATE 1: IDLE MACBOOK NOTCH
+   ========================================================================== */
+
+.dynamic-island-shell.island-idle {
+  width: 130px;
+  height: 26px;
+  border-radius: 0 0 12px 12px;
+  padding: 0 10px;
+  cursor: pointer;
+  opacity: 0.95;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dynamic-island-shell.island-idle:hover {
+  width: 148px;
+  border-color: var(--island-border-hover);
+  box-shadow: var(--island-shadow), 0 0 20px -2px var(--island-accent-glow);
+}
+
+.island-idle-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+}
+
+.island-idle-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse-idle 2s infinite ease-in-out;
+}
+
+@keyframes pulse-idle {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.25); opacity: 1; box-shadow: 0 0 12px #10b981; }
+}
+
+.island-idle-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.island-idle-tag {
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   STATE 2: COMPACT MACBOOK NOTCH (FLUSH 0PX TOP, DYNAMIC EDGE DOCK)
+   ========================================================================== */
+
+.dynamic-island-shell.island-compact {
+  width: 560px;
+  height: 38px;
+  border-radius: 0 0 18px 18px;
+  padding: 0 12px;
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.95);
+  cursor: pointer;
+}
+
+.dynamic-island-shell.island-compact:hover {
+  border-color: var(--island-border-hover);
+  box-shadow: var(--island-shadow), 0 0 24px -2px var(--island-accent-glow);
+}
+
+.island-compact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  gap: 8px;
+  position: relative;
+}
+
+/* Spinning Circular Vinyl Artwork */
+.island-art-circle-frame {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--island-accent-glow);
+}
+
+.island-art-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.island-art-circle-frame.spinning .island-art-circle-img {
+  animation: spin-slow 8s linear infinite;
+}
+
+.island-art-circle-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--island-accent);
+  pointer-events: none;
+}
+
+.island-lightning-badge {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px #FF3366);
+  margin-right: -2px;
+}
+
+/* Compact Track Meta */
+.island-track-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  max-width: 135px;
+  line-height: 1.15;
+  cursor: pointer;
+  flex: 1;
+}
+
+.island-track-title-text {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.island-track-artist-text {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Compact Controls Cluster (Dynamic Edge Style) */
+.island-compact-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.island-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+  outline: none;
+}
+
+.island-ctrl-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  transform: scale(1.1);
+}
+
+.island-ctrl-btn:active {
+  transform: scale(0.92);
+}
+
+.island-ctrl-btn.active {
+  color: var(--island-accent);
+}
+
+/* Compact Circular Hero Play Button */
+.island-hero-circle-btn.compact {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  background: #FF3366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 0 12px rgba(255, 51, 102, 0.6);
+  margin: 0 2px;
+}
+
+.island-hero-circle-btn.compact:hover {
+  transform: scale(1.12);
+  filter: brightness(1.15);
+  box-shadow: 0 0 18px rgba(255, 51, 102, 0.85);
+}
+
+.island-hero-circle-btn.compact:active {
+  transform: scale(0.92);
+}
+
+
+/* Green Zap Indicator */
+.island-zap-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0 -2px;
+}
+
+/* Track Title & Artist Metadata */
+.island-track-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  max-width: 165px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.island-track-title-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.island-track-artist-text {
+  font-size: 10px;
+  font-weight: 400;
+  color: #8e8e93;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 5 Animated Cyan/Neon Equalizer Bars (ııııı) */
+.island-eq-bars-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.2px;
+  height: 15px;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.island-eq-bar {
+  width: 2.2px;
+  border-radius: 999px;
+  background: var(--island-accent);
+  box-shadow: 0 0 6px var(--island-accent-glow);
+  transition: height 0.15s ease;
+}
+
+.island-eq-bar.bar-1.running { animation: eq-bounce 0.7s infinite alternate ease-in-out; }
+.island-eq-bar.bar-2.running { animation: eq-bounce 0.85s infinite alternate ease-in-out 0.12s; }
+.island-eq-bar.bar-3.running { animation: eq-bounce 0.6s infinite alternate ease-in-out 0.24s; }
+.island-eq-bar.bar-4.running { animation: eq-bounce 0.95s infinite alternate ease-in-out 0.36s; }
+.island-eq-bar.bar-5.running { animation: eq-bounce 0.75s infinite alternate ease-in-out 0.48s; }
+
+@keyframes eq-bounce {
+  0% { height: 3px; }
+  100% { height: 14px; }
+}
+
+.island-eq-bar.stopped {
+  height: 3px !important;
+  opacity: 0.35;
+}
+
+/* Source Pill Badge */
+.island-source-pill {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* Media Controls Cluster */
+.island-controls-cluster {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.island-action-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.island-action-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.island-action-btn.active {
+  color: var(--island-accent);
+}
+
+/* Hero Cyan/Neon Circular Play/Pause Button */
+.island-hero-circle-btn {
+  background: var(--island-accent);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--island-accent-glow);
+  transition: transform 0.18s var(--spring-bounce), box-shadow 0.18s ease;
+  padding: 0;
+  margin: 0 2px;
+}
+
+.island-hero-circle-btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 18px var(--island-accent);
+}
+
+.island-hero-circle-btn:active {
+  transform: scale(0.92);
+}
+
+/* Hover Live Time Badge Tooltip */
+.island-hover-time-tooltip {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 12, 18, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  z-index: 100;
+  white-space: nowrap;
+}
+
+/* Bottom Seamless Neon Progress Track */
+.island-bottom-neon-track {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.island-bottom-neon-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FFB800, #FF3366);
+  box-shadow: 0 0 10px #FF3366;
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+   STATE 3: FULL EXPANDED LIQUID HUD
+   ========================================================================== */
+
+.dynamic-island-shell.island-expanded {
+  width: 400px;
+  height: 185px;
+  border-radius: 0 0 22px 22px;
+  border-top: none !important;
+  padding: 12px 16px;
+  background: var(--island-bg-expanded);
+  box-shadow: var(--island-shadow), 0 0 40px -4px var(--island-accent-glow), var(--island-sheen);
+}
+
+.island-expanded-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  animation: hud-fade-in 0.28s var(--liquid-flow) forwards;
+}
+
+@keyframes hud-fade-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 1. Header Bar: Branding & Window Actions */
+.island-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.island-brand-tag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.island-brand-icon {
+  color: var(--island-accent);
+}
+
+.island-badge-hi-res {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 2px 7px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.island-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.island-hud-icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  padding: 0;
+}
+
+.island-hud-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.island-hud-icon-btn.active {
+  background: var(--island-accent);
+  color: #000000;
+  border-color: transparent;
+  box-shadow: 0 0 10px var(--island-accent-glow);
+}
+
+/* 2. Track Row: 58x58 HD Cover, Title, Artist & Like Button */
+.island-media-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.island-artwork-container {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 20px -2px var(--island-accent-glow);
+}
+
+.island-artwork-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.island-artwork-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.island-media-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+
+.island-track-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.island-track-artist {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.island-track-badge {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.island-like-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s var(--spring-bounce);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.island-like-btn:hover {
+  transform: scale(1.15);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.island-like-btn.liked {
+  background: rgba(255, 51, 102, 0.18);
+  border-color: rgba(255, 51, 102, 0.4);
+  box-shadow: 0 0 12px rgba(255, 51, 102, 0.35);
+}
+
+/* 3. iOS 16 Wavy / Liquid Progress Scrubber */
+.island-scrub-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.island-time-text {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.55);
+  min-width: 32px;
+}
+
+.island-time-text:last-child {
+  text-align: right;
+}
+
+.island-progress-track {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  overflow: visible;
+  transition: height 0.18s ease;
+}
+
+.island-progress-track:hover {
+  height: 7px;
+}
+
+.island-progress-fill {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(186, 230, 253, 0.88) 0%, rgba(224, 242, 254, 0.96) 55%, #ffffff 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 8px rgba(186, 230, 253, 0.35);
+  transition: width 0.08s linear;
+}
+
+/* Volumetric 3D Arrow / Comet Cone Glow trailing left from the white-hot tip */
+.island-progress-fill::before {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(115px, 100%);
+  height: 30px;
+  background: radial-gradient(ellipse at 98% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(186, 230, 253, 0.32) 38%, transparent 78%);
+  clip-path: polygon(0% 8%, 100% 46%, 100% 54%, 0% 92%);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.island-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(76px, 100%);
+  height: 14px;
+  background: radial-gradient(ellipse at 99% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.5) 45%, transparent 82%);
+  clip-path: polygon(0% 14%, 100% 44%, 100% 56%, 0% 86%);
+  filter: blur(2.2px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.island-progress-knob {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.95), 0 0 18px rgba(186, 230, 253, 0.75);
+  transition: transform 0.18s var(--spring-bounce);
+  z-index: 2;
+}
+
+.island-progress-track:hover .island-progress-knob {
+  transform: translateY(-50%) scale(1.15);
+}
+
+/* 4. Complete Transport & Volume Bar */
+.island-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.island-ctrl-group-left,
+.island-ctrl-group-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.island-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+  padding: 0;
+}
+
+.island-ctrl-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.island-ctrl-btn.active {
+  color: var(--island-accent);
+}
+
+.island-active-dot {
+  position: absolute;
+  bottom: 2px;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: var(--island-accent);
+}
+
+/* Expanded Center Play Button */
+.island-expanded-play-btn {
+  background: #ffffff;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  transition: all 0.22s var(--spring-bounce);
+  padding: 0;
+}
+
+.island-expanded-play-btn:hover {
+  transform: scale(1.14);
+  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.35);
+}
+
+.island-expanded-play-btn:active {
+  transform: scale(0.92);
+}
+
+/* Tactile Volume Slider */
+.island-volume-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.island-volume-btn {
+  width: 26px;
+  height: 26px;
+}
+
+.island-volume-slider {
+  width: 58px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.island-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.island-volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}

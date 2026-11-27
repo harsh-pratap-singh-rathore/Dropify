@@ -202,8 +202,8 @@ export default function HomeScreen({ onNavigateTaste }) {
     fetchFeed(moodKey, true);
   };
 
-  const handlePlayTrack = (track, list) => {
-    playSong(track, list);
+  const handlePlayTrack = (track) => {
+    playSong(track);
   };
 
   const MOOD_FILTERS = [
@@ -216,24 +216,23 @@ export default function HomeScreen({ onNavigateTaste }) {
 
   return (
     <div className="home-screen">
-      {/* Hand-Drawn Notebook Hero Banner with Circadian Intelligence */}
+      {/* Translucent Hero Banner with Circadian Intelligence */}
       <div className="hero-banner sketch-card">
-        <div className="washi-tape-top" />
         <div className="hero-content">
           <div className="hero-badge">
             <Sparkles size={16} />
             <span>Echo Brain • {circadian.moment}</span>
           </div>
-          <h1 className="hero-title sketch-font-title">{circadian.greeting}! Ready for today's audio notebook?</h1>
+          <h1 className="hero-title sketch-font-title">{circadian.greeting}! Welcome to Dropify Liquid Space</h1>
           <p className="hero-desc sketch-font-hand">
-            Stream millions of tracks tailored to your circadian mood with 10-band sketch DSP EQ,
-            synchronized songwriter lyrics, and 3D tactile controls.
+            Stream millions of tracks tailored to your circadian mood with studio 10-band DSP EQ,
+            synchronized high-fidelity lyrics, and liquid dynamic island controls.
           </p>
 
           <div className="hero-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
             <button className="sketch-btn sketch-btn-primary" onClick={onNavigateTaste}>
-              <Play size={18} fill="#ffffff" color="#ffffff" />
-              <span>Open Sketch Taste Mix</span>
+              <Play size={18} fill="#000000" color="#000000" />
+              <span>Open Taste Mix</span>
             </button>
 
             <button
@@ -243,7 +242,7 @@ export default function HomeScreen({ onNavigateTaste }) {
               title="Generate a brand new set of suggestions from Echo Music catalog"
             >
               <RotateCw size={16} className={isRefreshing ? 'spin-icon' : ''} />
-              <span>{isRefreshing ? 'Penciling New Mix...' : 'Re-roll Suggestions'}</span>
+              <span>{isRefreshing ? 'Curating New Mix...' : 'Re-roll Suggestions'}</span>
             </button>
           </div>
         </div>

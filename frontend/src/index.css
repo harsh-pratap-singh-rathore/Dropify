@@ -1,66 +1,84 @@
+/* ==========================================================================
+   DROPIFY 3.0 ATELIER SLATE & LIQUID GLASS THEME ENGINE
+   - Smoked Titanium (#0B0B0D) / Obsidian AMOLED (#000000) / Platinum Mist (#ECEEF2)
+   - Silver Lavender (#CFD4EA) & Soft Silver White (#F2F4F8) Studio Accents
+   - Refractive Frosted Glassmorphism (Backdrop Blur & Specular Hairlines)
+   - Crisp Typography: 'Segoe UI Variable Display', 'Segoe UI', -apple-system
+   ========================================================================== */
+
 :root {
-  /* 2D Pencil & Paper Theme Tokens */
-  --paper-bg: #FAF7F2;
-  --paper-card: #FFFFFF;
-  --paper-card-subtle: #F6F2E9;
-  --paper-card-warm: #FFFDF9;
-  --paper-border: #18181B;
-  --paper-border-light: rgba(24, 24, 27, 0.22);
-  --paper-border-dashed: rgba(24, 24, 27, 0.35);
+  /* Atelier Smoked Titanium Dark Tokens (Default) */
+  --paper-bg: #0B0B0D;
+  --paper-card: rgba(24, 25, 31, 0.78);
+  --paper-card-solid: #18191F;
+  --paper-card-subtle: rgba(32, 34, 42, 0.65);
+  --paper-card-warm: rgba(38, 40, 50, 0.72);
+  --paper-glass: rgba(28, 29, 35, 0.72);
+  --paper-border: rgba(255, 255, 255, 0.08);
+  --paper-border-light: rgba(255, 255, 255, 0.05);
+  --paper-border-dashed: rgba(255, 255, 255, 0.14);
 
-  /* Graphite & Charcoal Tones */
-  --graphite-main: #18181B;
-  --graphite-secondary: #3F3F46;
-  --graphite-muted: #71717A;
-  --graphite-faint: #A1A1AA;
-  --graphite-wash: rgba(24, 24, 27, 0.05);
+  /* Atelier Typography Colors */
+  --graphite-main: #F2F4F8;
+  --graphite-secondary: #B8C0D4;
+  --graphite-muted: #7C8499;
+  --graphite-faint: #52596B;
+  --graphite-wash: rgba(255, 255, 255, 0.04);
 
-  /* Stationery Highlighters */
-  --highlighter-yellow: #FFF176;
-  --highlighter-yellow-bold: #FDD835;
-  --highlighter-yellow-glow: rgba(253, 216, 53, 0.45);
-  --highlighter-pink: #F48FB1;
-  --highlighter-cyan: #80DEEA;
-  --highlighter-green: #A5D6A7;
-  --washi-tape: rgba(230, 220, 200, 0.88);
+  /* Atelier 3.0 Studio Accent Tokens */
+  --atelier-lavender: #CFD4EA;
+  --atelier-lavender-glow: rgba(207, 212, 234, 0.25);
+  --atelier-silver: #F2F4F8;
+  --atelier-crimson: #FF5A5F;
+  --atelier-ice: #52A9FF;
+  --atelier-emerald: #22C55E;
+  --atelier-ink-on-accent: #0B0B0D;
 
-  /* Vibrant Neo-Pop 3D Color Tokens */
-  --pop-crimson: #FF3366;
-  --pop-coral: #FF5E62;
-  --pop-sunset: #FF6B4A;
-  --pop-amber: #FFB800;
-  --pop-yellow: #FFD600;
-  --pop-lime: #00E676;
-  --pop-cyan: #00D2FF;
-  --pop-violet: #7928CA;
-  --pop-purple: #8B5CF6;
-  --pop-magenta: #EC4899;
+  /* Mapped Legacy Tokens for Backward Compatibility */
+  --highlighter-yellow: #CFD4EA;
+  --highlighter-yellow-bold: #B5BDD8;
+  --highlighter-yellow-glow: rgba(207, 212, 234, 0.28);
+  --highlighter-pink: #FF5A5F;
+  --highlighter-cyan: #CFD4EA;
+  --highlighter-green: #22C55E;
+  --washi-tape: transparent;
 
-  /* Vibrant 3D Gradients */
-  --grad-sunset: linear-gradient(135deg, #FF3366 0%, #FF8A00 100%);
-  --grad-cyber: linear-gradient(135deg, #7928CA 0%, #FF0080 100%);
-  --grad-ocean: linear-gradient(135deg, #00D2FF 0%, #3A7BD5 100%);
-  --grad-aurora: linear-gradient(135deg, #00E676 0%, #00B0FF 100%);
-  --grad-sunshine: linear-gradient(135deg, #FFD600 0%, #FF6B4A 100%);
+  --pop-crimson: #FF5A5F;
+  --pop-coral: #FF5A5F;
+  --pop-sunset: #CFD4EA;
+  --pop-amber: #CFD4EA;
+  --pop-yellow: #CFD4EA;
+  --pop-lime: #22C55E;
+  --pop-cyan: #CFD4EA;
+  --pop-violet: #A5B4FC;
+  --pop-purple: #A5B4FC;
+  --pop-magenta: #FF5A5F;
 
-  /* Hand-Drawn Asymmetric Wobbly Border Radii */
-  --sketch-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  --sketch-radius-alt: 15px 225px 15px 255px / 255px 15px 225px 15px;
-  --sketch-radius-sm: 180px 10px 170px 10px / 10px 170px 10px 180px;
-  --sketch-radius-pill: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  /* Atelier Glass Gradients */
+  --grad-sunset: linear-gradient(135deg, #CFD4EA 0%, #9CA6C9 100%);
+  --grad-cyber: linear-gradient(135deg, #CFD4EA 0%, #52A9FF 100%);
+  --grad-ocean: linear-gradient(135deg, #CFD4EA 0%, #8E98BC 100%);
+  --grad-aurora: linear-gradient(135deg, #22C55E 0%, #CFD4EA 100%);
+  --grad-sunshine: linear-gradient(135deg, #F2F4F8 0%, #CFD4EA 100%);
 
-  /* 3D Tactile Extrusion & Depth Shadows */
-  --sketch-shadow-sm: 0 3px 0 #18181B, 0 4px 8px rgba(24, 24, 27, 0.08);
-  --sketch-shadow: 0 5px 0 #18181B, 0 10px 20px rgba(24, 24, 27, 0.12);
-  --sketch-shadow-hover: 0 8px 0 #18181B, 0 16px 28px rgba(24, 24, 27, 0.16);
-  --sketch-shadow-active: 0 1.5px 0 #18181B, 0 2px 4px rgba(24, 24, 27, 0.1);
-  --shadow-3d-lg: 0 10px 0 #18181B, 0 22px 36px rgba(24, 24, 27, 0.2);
+  /* Clean Refined Border Radii */
+  --sketch-radius: 16px;
+  --sketch-radius-alt: 16px;
+  --sketch-radius-sm: 10px;
+  --sketch-radius-pill: 9999px;
 
-  /* Font Families */
-  --font-title: 'Architects Daughter', cursive, sans-serif;
-  --font-hand: 'Patrick Hand', 'Caveat', cursive, sans-serif;
-  --font-mono: 'Space Mono', monospace;
-  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  /* Soft Ambient Glass Shadows */
+  --sketch-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --sketch-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --sketch-shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.68), 0 0 22px rgba(207, 212, 234, 0.12);
+  --sketch-shadow-active: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-3d-lg: 0 20px 50px rgba(0, 0, 0, 0.8);
+
+  /* Premium Modern Font Families */
+  --font-title: 'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+  --font-hand: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  --font-body: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
 }
 
 * {
@@ -68,6 +86,7 @@
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -78,64 +97,89 @@ body {
   min-height: 100dvh;
   overflow-x: hidden;
   user-select: none;
-  /* Natural Sketchbook Dot-Grid Background */
-  background-image: radial-gradient(circle, rgba(24, 24, 27, 0.08) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(255, 51, 102, 0.04) 0%, transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.03) 0%, transparent 60%);
+  background-attachment: fixed;
 }
 
-/* Notebook Spiral Holes / Margin Line Layer */
+/* ==========================================================================
+   DYNAMIC ISLAND STANDALONE WINDOW OVERRIDES
+   Guarantees 100% transparent background with zero rectangular desktop artifact
+   ========================================================================== */
+html.island-mode,
+html.island-mode body,
+html.island-mode #root,
+body.island-mode,
+body.island-mode #root,
+html:has(.dynamic-island-standalone-root),
+body:has(.dynamic-island-standalone-root),
+body:has(.dynamic-island-standalone-root) #root {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  min-height: 100% !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Completely eradicate notebook margin line */
 .sketch-notebook-margin {
-  position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 32px;
-  border-right: 2px dashed rgba(239, 68, 68, 0.35); /* Classic red binder margin */
-  pointer-events: none;
-  z-index: 1;
+  display: none !important;
 }
 
-/* Hand-Drawn Sketch Scrollbar */
+/* Modern Sleek Glass Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--paper-card-subtle);
-  border-left: 2px solid var(--paper-border);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--graphite-main);
-  border: 2px solid var(--paper-bg);
-  border-radius: var(--sketch-radius-sm);
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--graphite-secondary);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 /* Typography Helpers */
 .sketch-font-title {
   font-family: var(--font-title);
-  letter-spacing: 0.5px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 .sketch-font-hand {
-  font-family: var(--font-hand);
-  letter-spacing: 0.3px;
+  font-family: var(--font-body);
+  letter-spacing: -0.01em;
 }
 .sketch-font-mono {
   font-family: var(--font-mono);
+  letter-spacing: 0.02em;
 }
 
-/* 2D Pencil Card & Button Classes */
+/* Glassmorphic Card & Button Classes */
 .sketch-card {
   background: var(--paper-card);
-  border: 2px solid var(--paper-border);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--paper-border);
   border-radius: var(--sketch-radius);
   box-shadow: var(--sketch-shadow);
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .sketch-card:hover {
-  transform: translateY(-3px) rotate(0.4deg);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.16);
   box-shadow: var(--sketch-shadow-hover);
 }
 
@@ -143,218 +187,178 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--paper-card);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--graphite-main);
-  border: 2px solid var(--paper-border);
+  border: 1px solid var(--paper-border);
   border-radius: var(--sketch-radius-pill);
   box-shadow: var(--sketch-shadow-sm);
   padding: 8px 18px;
-  font-family: var(--font-hand);
-  font-size: 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   outline: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
 }
 .sketch-btn:hover {
-  transform: translate(-2px, -2px) rotate(-0.5deg);
-  box-shadow: var(--sketch-shadow);
-  background: var(--paper-card-warm);
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(207, 212, 234, 0.38);
+  box-shadow: 0 4px 16px rgba(207, 212, 234, 0.15);
 }
 .sketch-btn:active {
-  transform: translate(2px, 2px);
+  transform: translateY(1px);
   box-shadow: var(--sketch-shadow-active);
 }
 
 .sketch-btn-primary {
-  background: var(--highlighter-yellow);
-  color: var(--graphite-main);
-  border-color: var(--paper-border);
+  background: var(--atelier-lavender, #CFD4EA) !important;
+  color: var(--atelier-ink-on-accent, #0B0B0D) !important;
+  border-color: var(--atelier-lavender, #CFD4EA) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 18px rgba(207, 212, 234, 0.25) !important;
 }
 .sketch-btn-primary:hover {
-  background: var(--highlighter-yellow-bold);
+  background: #E2E6F5 !important;
+  border-color: #E2E6F5 !important;
+  box-shadow: 0 6px 24px rgba(207, 212, 234, 0.38) !important;
 }
 
-/* Pencil Crosshatch Shading */
+/* Crosshatch fallbacks converted to smooth dark gradients */
 .sketch-crosshatch {
-  background-image: repeating-linear-gradient(
-    45deg,
-    #18181B,
-    #18181B 1.5px,
-    transparent 1.5px,
-    transparent 6px
-  );
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%);
 }
 .sketch-crosshatch-subtle {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(24, 24, 27, 0.18),
-    rgba(24, 24, 27, 0.18) 1.5px,
-    transparent 1.5px,
-    transparent 6px
-  );
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
 }
 
-/* Polaroid Photo Frame */
+/* Polaroid Photo Frame transformed into sleek modern card */
 .polaroid-frame {
-  background: #FFFFFF;
-  border: 2px solid var(--paper-border);
+  background: rgba(18, 22, 33, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--paper-border);
   border-radius: var(--sketch-radius);
   box-shadow: var(--sketch-shadow);
-  padding: 10px 10px 24px 10px;
+  padding: 10px 10px 14px 10px;
   position: relative;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .polaroid-frame:hover {
-  transform: translateY(-5px) scale(1.02) rotate(1deg);
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(255, 51, 102, 0.35);
   box-shadow: var(--sketch-shadow-hover);
 }
 
-/* Washi Tape Strip */
+/* Eradicate washi tapes */
 .washi-tape-top {
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 60px;
-  height: 18px;
-  background: var(--washi-tape);
-  border: 1px dashed rgba(24, 24, 27, 0.4);
-  box-shadow: 1px 1px 2px rgba(0,0,0,0.08);
-  pointer-events: none;
-  z-index: 2;
+  display: none !important;
 }
 
-/* Stationery Highlighter Marker Effect */
+/* Highlighter replaced with glowing neon accent capsule */
 .highlighter-mark {
-  background: var(--highlighter-yellow);
-  box-shadow: 0 0 8px var(--highlighter-yellow-glow);
+  background: rgba(255, 51, 102, 0.15);
+  color: #FF3366;
+  border: 1px solid rgba(255, 51, 102, 0.3);
+  box-shadow: 0 0 12px var(--highlighter-yellow-glow);
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: 6px;
   display: inline-block;
-  transform: skewX(-3deg);
+  font-weight: 700;
 }
 
-/* Micro-Animations: Doodle Wobble & Sketch Spin */
-@keyframes sketch-wobble {
-  0%, 100% {
-    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  }
-  33% {
-    border-radius: 220px 22px 240px 12px / 20px 235px 14px 225px;
-  }
-  66% {
-    border-radius: 245px 12px 215px 20px / 12px 215px 22px 245px;
-  }
-}
-
-@keyframes sketch-jiggle {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-1.2deg); }
-  75% { transform: rotate(1.2deg); }
-}
-
-@keyframes sketch-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
+/* Disable doodle wobbles */
 .animate-sketch-wobble {
-  animation: sketch-wobble 4s infinite ease-in-out;
+  animation: none !important;
 }
 .animate-sketch-jiggle:hover {
-  animation: sketch-jiggle 0.3s ease infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  animation: none !important;
 }
 
 /* ==========================================================================
-   DROPIFY 4-MODE THEME ENGINE (PORTED FROM DROPIFY ANDROID)
-   - Dark Mode: Matte Charcoal (#141414)
-   - AMOLED Matte: Pitch Black (#000000)
-   - Light Mode: Warm Paper (#FAF7F2)
-   - System Default: Follows OS Appearance
+   DROPIFY 3.0 ATELIER SLATE & LIQUID GLASS THEMES
+   - Smoked Titanium Dark (#0B0B0D) with frosted glass & Silver Lavender (#CFD4EA)
+   - Obsidian AMOLED (#000000) pure pitch black with zero glare
+   - Platinum Mist Light (#ECEEF2) cool-grey studio SaaS (strictly zero beige/yellow)
    ========================================================================== */
 
-/* 1. Dark Mode (Matte Charcoal #141414) */
 [data-theme="dark"] {
-  --paper-bg: #141414;
-  --paper-card: #1F1F24;
-  --paper-card-subtle: #28282E;
-  --paper-card-warm: #2E2E36;
-  --paper-border: #3E3E46;
-  --paper-border-light: rgba(113, 113, 122, 0.35);
-  --paper-border-dashed: rgba(113, 113, 122, 0.5);
+  --paper-bg: #0B0B0D;
+  --paper-card: rgba(24, 25, 31, 0.82);
+  --paper-card-solid: #18191F;
+  --paper-card-subtle: #20222A;
+  --paper-card-warm: #262832;
+  --paper-glass: rgba(28, 29, 35, 0.72);
+  --paper-border: rgba(255, 255, 255, 0.08);
+  --paper-border-light: rgba(255, 255, 255, 0.05);
+  --paper-border-dashed: rgba(255, 255, 255, 0.14);
 
-  --graphite-main: #FAF9F7;
-  --graphite-secondary: #D4D4D8;
-  --graphite-muted: #A1A1AA;
-  --graphite-faint: #71717A;
-  --graphite-wash: rgba(255, 255, 255, 0.08);
+  --graphite-main: #F2F4F8;
+  --graphite-secondary: #B8C0D4;
+  --graphite-muted: #7C8499;
+  --graphite-faint: #52596B;
+  --graphite-wash: rgba(255, 255, 255, 0.04);
 
-  --washi-tape: rgba(46, 46, 54, 0.85);
+  --atelier-lavender: #CFD4EA;
+  --atelier-ink-on-accent: #0B0B0D;
 
-  --sketch-shadow-sm: 0 3px 0 #000000, 0 4px 8px rgba(0, 0, 0, 0.45);
-  --sketch-shadow: 0 5px 0 #000000, 0 10px 20px rgba(0, 0, 0, 0.6);
-  --sketch-shadow-hover: 0 8px 0 #000000, 0 16px 28px rgba(0, 0, 0, 0.7);
-  --sketch-shadow-active: 0 1.5px 0 #000000, 0 2px 4px rgba(0, 0, 0, 0.4);
-  --shadow-3d-lg: 0 10px 0 #000000, 0 22px 36px rgba(0, 0, 0, 0.8);
+  --sketch-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --sketch-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --sketch-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 20px rgba(207, 212, 234, 0.1);
+  --sketch-shadow-active: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
-/* 2. AMOLED Matte Dark (True Pitch Black #000000) */
 [data-theme="amoled"] {
   --paper-bg: #000000;
-  --paper-card: #101012;
-  --paper-card-subtle: #18181B;
-  --paper-card-warm: #222226;
-  --paper-border: #2D2D33;
-  --paper-border-light: rgba(255, 255, 255, 0.14);
-  --paper-border-dashed: rgba(255, 255, 255, 0.25);
+  --paper-card: rgba(13, 14, 18, 0.88);
+  --paper-card-solid: #0D0E12;
+  --paper-card-subtle: #14151B;
+  --paper-card-warm: #1A1C24;
+  --paper-glass: rgba(16, 17, 22, 0.78);
+  --paper-border: rgba(255, 255, 255, 0.07);
+  --paper-border-light: rgba(255, 255, 255, 0.04);
+  --paper-border-dashed: rgba(255, 255, 255, 0.12);
 
-  --graphite-main: #FFFFFF;
-  --graphite-secondary: #D4D4D8;
-  --graphite-muted: #8E8E93;
-  --graphite-faint: #636366;
-  --graphite-wash: rgba(255, 255, 255, 0.06);
+  --graphite-main: #F2F4F8;
+  --graphite-secondary: #B8C0D4;
+  --graphite-muted: #7C8499;
+  --graphite-faint: #52596B;
+  --graphite-wash: rgba(255, 255, 255, 0.04);
 
-  --washi-tape: rgba(34, 34, 38, 0.9);
+  --atelier-lavender: #CFD4EA;
+  --atelier-ink-on-accent: #000000;
 
-  --sketch-shadow-sm: 0 3px 0 #000000, 0 4px 8px rgba(0, 0, 0, 0.65);
-  --sketch-shadow: 0 5px 0 #000000, 0 10px 20px rgba(0, 0, 0, 0.8);
-  --sketch-shadow-hover: 0 8px 0 #000000, 0 16px 28px rgba(0, 0, 0, 0.95);
-  --sketch-shadow-active: 0 1.5px 0 #000000, 0 2px 4px rgba(0, 0, 0, 0.6);
-  --shadow-3d-lg: 0 10px 0 #000000, 0 22px 36px rgba(0, 0, 0, 0.95);
+  --sketch-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.6);
+  --sketch-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+  --sketch-shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 22px rgba(207, 212, 234, 0.12);
+  --sketch-shadow-active: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
-/* 3. Paper Light (#FAF7F2) */
 [data-theme="light"] {
-  --paper-bg: #FAF7F2;
-  --paper-card: #FFFFFF;
-  --paper-card-subtle: #F6F2E9;
-  --paper-card-warm: #FFFDF9;
-  --paper-border: #18181B;
-  --paper-border-light: rgba(24, 24, 27, 0.22);
-  --paper-border-dashed: rgba(24, 24, 27, 0.35);
+  --paper-bg: #ECEEF2;
+  --paper-card: rgba(255, 255, 255, 0.88);
+  --paper-card-solid: #FFFFFF;
+  --paper-card-subtle: #E2E5EC;
+  --paper-card-warm: #D8DCE6;
+  --paper-glass: rgba(255, 255, 255, 0.78);
+  --paper-border: rgba(17, 19, 24, 0.1);
+  --paper-border-light: rgba(17, 19, 24, 0.06);
+  --paper-border-dashed: rgba(17, 19, 24, 0.16);
 
-  --graphite-main: #18181B;
-  --graphite-secondary: #3F3F46;
-  --graphite-muted: #71717A;
-  --graphite-faint: #A1A1AA;
-  --graphite-wash: rgba(24, 24, 27, 0.05);
+  --graphite-main: #111318;
+  --graphite-secondary: #3A4050;
+  --graphite-muted: #666F85;
+  --graphite-faint: #8C94A8;
+  --graphite-wash: rgba(17, 19, 24, 0.04);
 
-  --washi-tape: rgba(230, 220, 200, 0.88);
+  --atelier-lavender: #18191F;
+  --atelier-ink-on-accent: #FFFFFF;
 
-  --sketch-shadow-sm: 0 3px 0 #18181B, 0 4px 8px rgba(24, 24, 27, 0.08);
-  --sketch-shadow: 0 5px 0 #18181B, 0 10px 20px rgba(24, 24, 27, 0.12);
-  --sketch-shadow-hover: 0 8px 0 #18181B, 0 16px 28px rgba(24, 24, 27, 0.16);
-  --sketch-shadow-active: 0 1.5px 0 #18181B, 0 2px 4px rgba(24, 24, 27, 0.1);
-  --shadow-3d-lg: 0 10px 0 #18181B, 0 22px 36px rgba(24, 24, 27, 0.2);
+  --sketch-shadow-sm: 0 2px 8px rgba(17, 19, 24, 0.06);
+  --sketch-shadow: 0 8px 24px rgba(17, 19, 24, 0.08);
+  --sketch-shadow-hover: 0 14px 32px rgba(17, 19, 24, 0.12);
+  --sketch-shadow-active: 0 2px 6px rgba(17, 19, 24, 0.08);
 }
-
-

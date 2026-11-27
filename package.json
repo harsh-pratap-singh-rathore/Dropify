@@ -1,6 +1,6 @@
 {
   "name": "dropify",
-  "version": "2.0.3",
+  "version": "3.0.0-beta.1",
   "description": "Dropify - Audiophile Liquid Glass Music Streaming Web Application",
   "main": "electron/main.cjs",
   "scripts": {

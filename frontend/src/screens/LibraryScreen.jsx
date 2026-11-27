@@ -72,7 +72,7 @@ export default function LibraryScreen() {
             onClick={() => setActiveTab('playlists')}
           >
             <ListMusic size={16} />
-            <span>Sketchbooks ({library.playlists?.length || 0})</span>
+            <span>Playlists ({library.playlists?.length || 0})</span>
           </button>
 
           <button
@@ -87,7 +87,7 @@ export default function LibraryScreen() {
         {activeTab === 'playlists' && (
           <button className="sketch-btn sketch-btn-primary" onClick={() => setShowCreateModal(true)}>
             <Plus size={16} />
-            <span>New Sketchbook</span>
+            <span>New Playlist</span>
           </button>
         )}
       </div>
@@ -266,15 +266,15 @@ export default function LibraryScreen() {
       {showCreateModal && (
         <div className="modal-backdrop" onClick={() => setShowCreateModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <h3 className="sketch-font-title" style={{ fontSize: '1.6rem' }}>Create New Sketchbook</h3>
+            <h3 className="sketch-font-title" style={{ fontSize: '1.5rem', color: '#ffffff' }}>Create New Playlist</h3>
             <form onSubmit={handleCreatePlaylist} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <input
                 type="text"
-                placeholder="Sketchbook name (e.g. Midnight Acoustic)..."
+                placeholder="Playlist name (e.g. Midnight Chill)..."
                 value={newPlaylistName}
                 onChange={(e) => setNewPlaylistName(e.target.value)}
                 autoFocus
-                style={{ padding: '12px 18px', background: 'var(--paper-card-subtle)', border: '2px solid var(--paper-border)', borderRadius: 'var(--sketch-radius-pill)', outline: 'none', fontFamily: 'var(--font-hand)', fontSize: '1.2rem', color: 'var(--graphite-main)' }}
+                style={{ padding: '12px 18px', background: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: '9999px', outline: 'none', fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: '#ffffff' }}
               />
               <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
                 <button
@@ -285,7 +285,7 @@ export default function LibraryScreen() {
                   Cancel
                 </button>
                 <button type="submit" className="sketch-btn sketch-btn-primary">
-                  Create Book
+                  Create Playlist
                 </button>
               </div>
             </form>

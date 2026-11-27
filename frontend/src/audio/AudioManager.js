@@ -1014,6 +1014,15 @@ class AudioManager {
     }
   }
 
+  setCrossfadeDuration(duration) {
+    const dur = parseFloat(duration);
+    this.crossfadeDuration = Number.isFinite(dur) ? Math.max(0, Math.min(12, dur)) : 3.5;
+  }
+
+  getCrossfadeDuration() {
+    return this.crossfadeDuration || 0;
+  }
+
   setPlaybackSpeed(speed = 1.0, preservesPitch = true) {
     this.playbackSpeed = Math.max(0.25, Math.min(2.5, Number(speed) || 1.0));
     this.preservesPitch = Boolean(preservesPitch);

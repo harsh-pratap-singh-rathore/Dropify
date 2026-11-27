@@ -53,6 +53,8 @@ export function PlayerProvider({ children }) {
   const [duration, setDuration] = useState(0);
   const [progress, setProgress] = useState(0);
   const [volume, setVolume] = useState(0.85);
+  const [isShuffle, setIsShuffle] = useState(false);
+  const [repeatMode, setRepeatMode] = useState('off'); // 'off' | 'all' | 'one'
 
   const [queue, setQueue] = useState([]);
   const [queueIndex, setQueueIndex] = useState(0);
@@ -192,6 +194,34 @@ export function PlayerProvider({ children }) {
     try { localStorage.setItem('dropify_ambient_glow', String(val)); } catch (_) {}
   };
 
+  // Atelier 3.0 Visual Studio Options
+  const [seekbarStyle, setSeekbarStyleState] = useState(() => {
+    try { return localStorage.getItem('dropify_seekbar_style') || 'steel-slim'; } catch (_) { return 'steel-slim'; }
+  });
+  const setSeekbarStyle = (val) => {
+    setSeekbarStyleState(val);
+    try { localStorage.setItem('dropify_seekbar_style', val); } catch (_) {}
+  };
+
+  const [playerBackdropStyle, setPlayerBackdropStyleState] = useState(() => {
+    try { return localStorage.getItem('dropify_player_backdrop') || 'ambient-glow'; } catch (_) { return 'ambient-glow'; }
+  });
+  const setPlayerBackdropStyle = (val) => {
+    setPlayerBackdropStyleState(val);
+    try { localStorage.setItem('dropify_player_backdrop', val); } catch (_) {}
+  };
+
+  const [rotaryDialEnabled, setRotaryDialEnabledState] = useState(() => {
+    try {
+      const val = localStorage.getItem('dropify_rotary_dial');
+      return val !== null ? val === 'true' : true;
+    } catch (_) { return true; }
+  });
+  const setRotaryDialEnabled = (val) => {
+    setRotaryDialEnabledState(val);
+    try { localStorage.setItem('dropify_rotary_dial', String(val)); } catch (_) {}
+  };
+
   const [bluetoothDelayMs, setBluetoothDelayMsState] = useState(() => {
     try {
       const val = localStorage.getItem('dropify_bluetooth_delay');
@@ -268,6 +298,11 @@ export function PlayerProvider({ children }) {
   const playPreviousRef = useRef();
   const seekToRef = useRef();
   const togglePlayPauseRef = useRef();
+  const handleVolumeChangeRef = useRef();
+  const toggleLikeRef = useRef();
+  const toggleShuffleRef = useRef();
+  const toggleRepeatRef = useRef();
+  const repeatModeRef = useRef(repeatMode);
   const sleepTimerRef = useRef(sleepTimer);
 
   isPlayingRef.current = isPlaying;
@@ -277,6 +312,7 @@ export function PlayerProvider({ children }) {
   queueRef.current = queue;
   queueIndexRef.current = queueIndex;
   sleepTimerRef.current = sleepTimer;
+  repeatModeRef.current = repeatMode;
 
   // Initialize offline downloads list
   useEffect(() => {
@@ -325,17 +361,31 @@ export function PlayerProvider({ children }) {
 
   // Sync Audio Listeners
   useEffect(() => {
-    audioManager.onTimeUpdateCallback = (time, dur) => {
-      setCurrentTime(time);
+    audioManager.onTimeUpdateCallback = (data, durArg) => {
+      let cur = 0;
+      let dur = 0;
+      let prog = 0;
+
+      if (typeof data === 'object' && data !== null) {
+        cur = typeof data.currentTime === 'number' && !isNaN(data.currentTime) ? data.currentTime : 0;
+        dur = typeof data.duration === 'number' && !isNaN(data.duration) ? data.duration : (durArg || 0);
+        prog = typeof data.progress === 'number' && !isNaN(data.progress) ? data.progress : (dur > 0 ? (cur / dur) * 100 : 0);
+      } else {
+        cur = typeof data === 'number' && !isNaN(data) ? data : 0;
+        dur = typeof durArg === 'number' && !isNaN(durArg) ? durArg : 0;
+        prog = dur > 0 ? (cur / dur) * 100 : 0;
+      }
+
+      setCurrentTime(cur);
       if (dur > 0) {
         setDuration(dur);
-        setProgress((time / dur) * 100);
+        setProgress(Math.max(0, Math.min(100, prog)));
       }
-      listenedDurationRef.current = time;
+      listenedDurationRef.current = cur;
 
       // Update active synced lyric line
       if (lyricsData.lines && lyricsData.lines.length > 0) {
-        const adjustedTime = Math.max(0, time + lyricsOffset);
+        const adjustedTime = Math.max(0, cur + lyricsOffset);
         let index = -1;
         for (let i = 0; i < lyricsData.lines.length; i++) {
           if (adjustedTime >= lyricsData.lines[i].time) {
@@ -524,7 +574,7 @@ export function PlayerProvider({ children }) {
     });
   }, [currentSong?.id, isPlaying]);
 
-  // Desktop Electron Native Controls & Tray/Discord Sync
+  // Desktop Electron Native Controls & Tray/Discord/Dynamic Island Sync
   useEffect(() => {
     if (typeof window === 'undefined' || !window.electronAPI) return;
 
@@ -533,15 +583,21 @@ export function PlayerProvider({ children }) {
         isPlaying,
         currentSong,
         currentTime,
-        duration
+        duration,
+        progress,
+        volume,
+        isLiked: currentSong ? likedSongIds.has(currentSong.id) : false,
+        audioQuality,
+        isShuffle,
+        repeatMode
       });
     }
-  }, [isPlaying, currentSong?.id, currentTime, duration]);
+  }, [isPlaying, currentSong?.id, currentTime, duration, progress, volume, likedSongIds, audioQuality, isShuffle, repeatMode]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.electronAPI?.onMediaAction) return;
 
-    const cleanup = window.electronAPI.onMediaAction((action) => {
+    const cleanup = window.electronAPI.onMediaAction((action, data) => {
       switch (action) {
         case 'play-pause':
           if (togglePlayPauseRef.current) togglePlayPauseRef.current();
@@ -554,6 +610,33 @@ export function PlayerProvider({ children }) {
         case 'prev-track':
         case 'previous':
           if (playPreviousRef.current) playPreviousRef.current();
+          break;
+        case 'stop':
+          if (seekToRef.current) seekToRef.current(0);
+          if (isPlayingRef.current && togglePlayPauseRef.current) togglePlayPauseRef.current();
+          break;
+        case 'seek':
+          if (typeof data?.percent === 'number' && seekToRef.current) {
+            seekToRef.current(data.percent);
+          } else if (typeof data?.seconds === 'number' && durationRef.current > 0 && seekToRef.current) {
+            seekToRef.current(Math.min(100, Math.max(0, (data.seconds / durationRef.current) * 100)));
+          }
+          break;
+        case 'set-volume':
+          if (typeof data?.volume === 'number' && handleVolumeChangeRef.current) {
+            handleVolumeChangeRef.current(data.volume);
+          }
+          break;
+        case 'toggle-like':
+          if (currentSongRef.current && toggleLikeRef.current) {
+            toggleLikeRef.current(currentSongRef.current);
+          }
+          break;
+        case 'toggle-shuffle':
+          if (toggleShuffleRef.current) toggleShuffleRef.current();
+          break;
+        case 'toggle-repeat':
+          if (toggleRepeatRef.current) toggleRepeatRef.current(data?.mode);
           break;
         default:
           break;
@@ -582,12 +665,32 @@ export function PlayerProvider({ children }) {
     }).catch(() => {});
   };
 
-  const playSong = async (song, newQueue = null, index = null) => {
+  const playSong = async (song, newQueue = null, index = null, isExplicitPlaylist = false) => {
+    if (!song) return;
     if (currentSong && currentSong.id !== song.id) {
       recordStats(currentTime < 15);
     }
 
-    if (newQueue && Array.isArray(newQueue)) {
+    // Option B: Clear search results and immediately create a dedicated Radio Queue centered around the chosen song
+    if (!isExplicitPlaylist && sameVibeRadioEnabled && !isOfflineMode) {
+      setQueue([song]);
+      setQueueIndex(0);
+
+      // Asynchronously fetch 15 related songs to seed the dedicated Radio Queue (Mobile Parity)
+      fetch(apiUrl(`/api/song/${song.id}`))
+        .then((res) => res.json())
+        .then((details) => {
+          if (details && Array.isArray(details.related) && details.related.length > 0) {
+            setQueue((prev) => {
+              const currentId = song.id;
+              const existingIds = new Set(prev.map((s) => s.id));
+              const freshRelated = details.related.filter((r) => r.id !== currentId && !existingIds.has(r.id));
+              return [...prev, ...freshRelated];
+            });
+          }
+        })
+        .catch(() => {});
+    } else if (newQueue && Array.isArray(newQueue)) {
       setQueue(newQueue);
       const songIdx = newQueue.findIndex((s) => s.id === song.id);
       setQueueIndex(songIdx >= 0 ? songIdx : (index !== null ? index : 0));
@@ -648,11 +751,28 @@ export function PlayerProvider({ children }) {
   const handleSongEnded = () => {
     recordStats(false);
 
+    // Repeat One Mode
+    if (repeatModeRef.current === 'one' && currentSongRef.current) {
+      if (seekToRef.current) seekToRef.current(0);
+      audioManager.seek(0);
+      audioManager.play();
+      setIsPlaying(true);
+      return;
+    }
+
     // Sleep Timer "Pause when current song ends"
     if (sleepTimerRef.current?.active && sleepTimerRef.current?.pauseAtSongEnd) {
       audioManager.pause();
       setIsPlaying(false);
       clearSleepTimer();
+      return;
+    }
+
+    // Repeat All Mode when queue finishes
+    const q = queueRef.current || [];
+    const qIdx = queueIndexRef.current || 0;
+    if (repeatModeRef.current === 'all' && qIdx + 1 >= q.length && q.length > 0) {
+      playSong(q[0], q, 0);
       return;
     }
 
@@ -682,7 +802,23 @@ export function PlayerProvider({ children }) {
         audioManager.playTrack(streamUrl, withCrossfade, nextSong.id);
       }
       setIsPlaying(true);
-    } else if (currentSong && autoplayEnabled && !isOfflineMode) {
+
+      // Mobile Continuous Radio: If approaching queue end (within 2 songs), replenish related tracks
+      if (nextIndex + 2 >= q.length && sameVibeRadioEnabled && !isOfflineMode) {
+        fetch(apiUrl(`/api/song/${nextSong.id}`))
+          .then((res) => res.json())
+          .then((details) => {
+            if (details && Array.isArray(details.related) && details.related.length > 0) {
+              setQueue((prev) => {
+                const existingIds = new Set(prev.map((s) => s.id));
+                const newTracks = details.related.filter((r) => !existingIds.has(r.id));
+                return newTracks.length > 0 ? [...prev, ...newTracks] : prev;
+              });
+            }
+          })
+          .catch(() => {});
+      }
+    } else if (currentSong && (autoplayEnabled || sameVibeRadioEnabled) && !isOfflineMode) {
       // Auto-Radio: fetch related recommendations
       fetch(apiUrl(`/api/song/${currentSong.id}`))
         .then((res) => res.json())
@@ -864,6 +1000,34 @@ export function PlayerProvider({ children }) {
     } catch (_) {}
   };
 
+  const toggleShuffle = () => {
+    setIsShuffle((prev) => {
+      const next = !prev;
+      if (next && queue.length > 1) {
+        setQueue((oldQ) => {
+          const current = oldQ[queueIndex];
+          const before = oldQ.slice(0, queueIndex);
+          const after = oldQ.slice(queueIndex + 1);
+          const shuffled = [...after];
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+          return [...before, current, ...shuffled];
+        });
+      }
+      return next;
+    });
+  };
+
+  const toggleRepeat = (explicitMode) => {
+    if (explicitMode && ['off', 'all', 'one'].includes(explicitMode)) {
+      setRepeatMode(explicitMode);
+      return;
+    }
+    setRepeatMode((prev) => (prev === 'off' ? 'all' : (prev === 'all' ? 'one' : 'off')));
+  };
+
   const saveQueueAsPlaylist = async (name) => {
     if (!name || queue.length === 0) return false;
     try {
@@ -1035,6 +1199,10 @@ export function PlayerProvider({ children }) {
   playPreviousRef.current = playPrevious;
   seekToRef.current = seekTo;
   togglePlayPauseRef.current = togglePlayPause;
+  handleVolumeChangeRef.current = handleVolumeChange;
+  toggleLikeRef.current = toggleLike;
+  toggleShuffleRef.current = toggleShuffle;
+  toggleRepeatRef.current = toggleRepeat;
 
   return (
     <PlayerContext.Provider
@@ -1045,6 +1213,10 @@ export function PlayerProvider({ children }) {
         duration,
         progress,
         volume,
+        isShuffle,
+        toggleShuffle,
+        repeatMode,
+        toggleRepeat,
         queue,
         queueIndex,
         isQueueOpen,
@@ -1103,6 +1275,12 @@ export function PlayerProvider({ children }) {
         setPlayerTheme,
         themeMode,
         setThemeMode,
+        seekbarStyle,
+        setSeekbarStyle,
+        playerBackdropStyle,
+        setPlayerBackdropStyle,
+        rotaryDialEnabled,
+        setRotaryDialEnabled,
         sameVibeRadioEnabled,
         setSameVibeRadioEnabled,
         ambientGlowEnabled,

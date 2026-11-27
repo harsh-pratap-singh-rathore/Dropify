@@ -1,0 +1,78 @@
+/* ==========================================================================
+   WINDOWS 11 FLUENT CAPTION BUTTONS (MINIMIZE, MAXIMIZE/RESTORE, CLOSE)
+   Pixel-accurate matching Windows 11 Fluent title bar buttons
+   ========================================================================== */
+
+.win11-caption-buttons {
+  display: inline-flex;
+  align-items: stretch;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  -webkit-app-region: no-drag !important;
+  user-select: none;
+  z-index: 100000;
+  flex-shrink: 0;
+}
+
+.win11-caption-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 38px;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  color: #ffffff;
+  cursor: pointer;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  -webkit-app-region: no-drag !important;
+}
+
+.win11-caption-btn:focus {
+  outline: none;
+}
+
+.win11-btn-minimize:hover,
+.win11-btn-maximize:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.win11-btn-minimize:active,
+.win11-btn-maximize:active {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Close Button: Windows Red on hover */
+.win11-btn-close:hover {
+  background-color: #e81123 !important;
+  color: #ffffff !important;
+}
+
+.win11-btn-close:active {
+  background-color: #bf101f !important;
+  color: #ffffff !important;
+}
+
+/* 2D Light Theme Overrides */
+[data-theme="light"] .win11-caption-btn {
+  color: #111111;
+}
+
+[data-theme="light"] .win11-btn-minimize:hover,
+[data-theme="light"] .win11-btn-maximize:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  color: #000000 !important;
+}
+
+[data-theme="light"] .win11-btn-close:hover {
+  background-color: #e81123 !important;
+  color: #ffffff !important;
+}
+

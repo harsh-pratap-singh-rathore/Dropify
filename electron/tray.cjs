@@ -20,20 +20,24 @@ const FALLBACK_ICON_DATAURL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAAEAAAAAA0YuksAAAAXklEQVQ4T2NkoBAwUqifYQAD/1kYGRmR+AwMDHMYGBjOMDAwPMFhGkYNYBghm3vFGBgYvmHTj6IZm5/BhhBsAC4nkQ1BFcdpAgMDw1UUA4hyN8yB5BhkZ2bipgEB6qIWC9B+d8AAAAAElFTkSuQmCC';
 
 function getTrayIcon() {
-  const assetIco = path.join(__dirname, 'assets', 'icon.ico');
   const assetPng = path.join(__dirname, 'assets', 'tray-icon.png');
-  const publicSvg = path.join(__dirname, '../frontend/public/favicon.svg');
+  const assetIco = path.join(__dirname, 'assets', 'icon.ico');
+  const iconPng = path.join(__dirname, 'assets', 'icon.png');
 
-  if (fs.existsSync(assetIco)) {
-    return nativeImage.createFromPath(assetIco);
-  }
-  if (fs.existsSync(assetPng)) {
-    return nativeImage.createFromPath(assetPng);
-  }
-  if (fs.existsSync(publicSvg)) {
-    const img = nativeImage.createFromPath(publicSvg);
-    if (!img.isEmpty()) return img.resize({ width: 16, height: 16 });
-  }
+  try {
+    if (fs.existsSync(assetPng)) {
+      const img = nativeImage.createFromPath(assetPng);
+      if (!img.isEmpty()) return img;
+    }
+    if (fs.existsSync(assetIco)) {
+      const img = nativeImage.createFromPath(assetIco);
+      if (!img.isEmpty()) return img;
+    }
+    if (fs.existsSync(iconPng)) {
+      const img = nativeImage.createFromPath(iconPng);
+      if (!img.isEmpty()) return img.resize({ width: 32, height: 32 });
+    }
+  } catch (_) {}
 
   return nativeImage.createFromDataURL(FALLBACK_ICON_DATAURL);
 }
@@ -137,9 +141,9 @@ function setupTray(mainWindow) {
     tray = null;
   }
 
-  // Listen to window close event: intercept with event.preventDefault() to hide to tray only if tray is active
+  // Listen to window close event: intercept with event.preventDefault() to hide to tray/island unless explicitly quitting
   mainWindow.on('close', (event) => {
-    if (!isQuitting && tray) {
+    if (!isQuitting) {
       event.preventDefault();
       mainWindow.hide();
       return false;

@@ -10,7 +10,8 @@ import {
   Play,
   Volume2,
   Disc,
-  Sparkles
+  Sparkles,
+  GripVertical
 } from 'lucide-react';
 import { usePlayer } from '../context/PlayerContext';
 
@@ -34,6 +35,8 @@ export default function QueueDrawer() {
   const [playlistName, setPlaylistName] = useState('');
   const [showSaveInput, setShowSaveInput] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [dragIndex, setDragIndex] = useState(null);
+  const [dragOverIndex, setDragOverIndex] = useState(null);
 
   if (!isQueueOpen) return null;
 
@@ -151,22 +154,56 @@ export default function QueueDrawer() {
           ) : (
             queue.map((track, idx) => {
               const isCurrent = idx === queueIndex;
+              const isDragTarget = dragOverIndex === idx && dragIndex !== idx;
               return (
                 <div
                   key={`${track.id}-${idx}`}
+                  draggable
+                  onDragStart={(e) => {
+                    setDragIndex(idx);
+                    e.dataTransfer.effectAllowed = 'move';
+                  }}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    if (dragOverIndex !== idx) setDragOverIndex(idx);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    if (dragIndex !== null && dragIndex !== idx) {
+                      reorderQueue(dragIndex, idx);
+                    }
+                    setDragIndex(null);
+                    setDragOverIndex(null);
+                  }}
+                  onDragEnd={() => {
+                    setDragIndex(null);
+                    setDragOverIndex(null);
+                  }}
                   className="sketch-card"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     gap: '10px',
                     padding: '8px 10px',
-                    background: isCurrent ? 'rgba(239, 68, 68, 0.12)' : 'rgba(255, 255, 255, 0.03)',
-                    border: isCurrent ? '1.5px solid #ef4444' : '1px solid rgba(255, 255, 255, 0.08)',
-                    borderRadius: '8px'
+                    background: isCurrent ? 'rgba(207, 212, 234, 0.14)' : 'rgba(255, 255, 255, 0.03)',
+                    border: isDragTarget
+                      ? '1.5px dashed var(--atelier-lavender, #CFD4EA)'
+                      : isCurrent
+                      ? '1.5px solid var(--atelier-lavender, #CFD4EA)'
+                      : '1px solid rgba(255, 255, 255, 0.08)',
+                    borderRadius: '10px',
+                    opacity: dragIndex === idx ? 0.45 : 1,
+                    cursor: 'grab',
+                    transition: 'border-color 0.15s ease, background 0.15s ease'
                   }}
                 >
+                  {/* Drag Handle */}
+                  <div style={{ color: 'var(--graphite-muted)', display: 'flex', alignItems: 'center', cursor: 'grab' }} title="Drag to reorder">
+                    <GripVertical size={15} />
+                  </div>
+
                   {/* Status Indicator */}
-                  <div style={{ width: '24px', textAlign: 'center', color: isCurrent ? '#ef4444' : 'var(--graphite-muted)', fontSize: '0.8rem', fontWeight: 'bold' }}>
+                  <div style={{ width: '24px', textAlign: 'center', color: isCurrent ? 'var(--atelier-lavender, #CFD4EA)' : 'var(--graphite-muted)', fontSize: '0.8rem', fontWeight: 'bold' }}>
                     {isCurrent ? (
                       isPlaying ? <Volume2 size={16} className="animate-pulse" /> : <Play size={16} />
                     ) : (
@@ -194,7 +231,7 @@ export default function QueueDrawer() {
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap',
-                        color: isCurrent ? '#ef4444' : 'var(--graphite-main)'
+                        color: isCurrent ? 'var(--atelier-lavender, #CFD4EA)' : 'var(--graphite-main)'
                       }}
                     >
                       {track.title}

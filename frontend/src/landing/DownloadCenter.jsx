@@ -20,18 +20,19 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
       minOs: 'Android 8.0 (Oreo) or higher'
     },
     windows: {
-      version: '2.0.2',
+      version: '3.0.0-beta.1',
+      channel: 'LIQUID GLASS BETA',
       installer: {
-        filename: 'Dropify Setup 2.0.2.exe',
-        sizeFormatted: '128.9 MB',
-        sha256: '05FD37B08B0C72B4A70958851118F257E37791D09B657B4AD8C271F7404B0E6B',
-        downloadUrl: 'https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v2.0.2/Dropify%20Setup%202.0.2.exe'
+        filename: 'Dropify Setup 3.0.0-beta.1.exe',
+        sizeFormatted: '405.1 MB',
+        sha256: '8A7BB77F06DE46369D31CE1496E357C46A144B0B3257B1E527B478EFCFE37401',
+        downloadUrl: 'https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.0.0-beta.1/Dropify-Setup-3.0.0-beta.1.exe'
       },
       portable: {
-        filename: 'Dropify-Portable-2.0.2.exe',
-        sizeFormatted: '109.1 MB',
-        sha256: 'E3211562F661BA719A93C64E0A58E0DCFED7F5A7BEE591A16C3F06880D484AD0',
-        downloadUrl: 'https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v2.0.2/Dropify-Portable-2.0.2.exe'
+        filename: 'Dropify-Portable-3.0.0-beta.1.exe',
+        sizeFormatted: '266.9 MB',
+        sha256: '6D4039F0AFA027409BC0551EBBF9CECD606E0B257DB1774DEA1EF834109F2060',
+        downloadUrl: 'https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.0.0-beta.1/Dropify-Portable-3.0.0-beta.1.exe'
       },
       minOs: 'Windows 10 / 11 (64-bit)'
     }
@@ -243,12 +244,12 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
               <div className="download-platform-icon windows">
                 <Monitor size={32} />
               </div>
-              <span className="download-version-pill">v{releaseInfo.windows.version} STABLE</span>
+              <span className="download-version-pill">v{releaseInfo.windows.version} • LIQUID GLASS BETA</span>
             </div>
 
-            <h3 className="download-card-title">Dropify for Windows PC</h3>
+            <h3 className="download-card-title">Dropify for Windows PC (v3.0 Beta)</h3>
             <p className="download-card-desc">
-              Audiophile desktop app with 10-band DSP equalizer, Taskbar Thumbar buttons, Discord Rich Presence, and System Tray.
+              Redesigned with the Atelier Slate &amp; Liquid Glass Beta theme: 360° Rotary Dial, Dynamic Island Notch, Platinum Mist light mode, 10-band DSP EQ, and drag-to-reorder queue.
             </p>
 
             <div className="download-specs-table">

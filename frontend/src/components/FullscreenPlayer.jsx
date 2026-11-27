@@ -26,6 +26,7 @@ import {
 import { usePlayer } from '../context/PlayerContext';
 import { apiUrl } from '../config';
 import AmbientGlowCanvas from './AmbientGlowCanvas';
+import RotaryDial from './RotaryDial';
 
 function formatSeconds(sec) {
   if (!sec || isNaN(sec)) return '0:00';
@@ -65,6 +66,8 @@ export default function FullscreenPlayer() {
     isDownloadingMap,
     queue,
     setIsQueueOpen,
+    rotaryDialEnabled,
+    setRotaryDialEnabled,
     audioManager
   } = usePlayer();
 
@@ -166,12 +169,12 @@ export default function FullscreenPlayer() {
       const W = canvas.width;
       const H = canvas.height;
 
-      // 1. Charcoal Paper Base Fill
-      ctx.fillStyle = '#FAF7F2';
+      // 1. Atelier Smoked Titanium Base Fill
+      ctx.fillStyle = '#0B0B0D';
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Faint Graph Paper Grid Lines
-      ctx.strokeStyle = 'rgba(24, 24, 27, 0.07)';
+      // 2. Subtle Atelier Grid Lines
+      ctx.strokeStyle = 'rgba(207, 212, 234, 0.05)';
       ctx.lineWidth = 1;
       for (let gy = 0; gy < H; gy += 24) {
         ctx.beginPath();
@@ -187,7 +190,7 @@ export default function FullscreenPlayer() {
       }
 
       // 3. Central Baseline Axis
-      ctx.strokeStyle = 'rgba(24, 24, 27, 0.25)';
+      ctx.strokeStyle = 'rgba(207, 212, 234, 0.18)';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -229,26 +232,21 @@ export default function FullscreenPlayer() {
         const rw = Math.max(2, barWidth - 4);
         const rh = Math.max(4, barHeight);
 
-        // 3D Charcoal & Pop Spectrum Gradient
+        // Atelier Silver Lavender & Ice Blue Spectrum Gradient
         const barGrad = ctx.createLinearGradient(0, ry, 0, ry + rh);
-        barGrad.addColorStop(0, '#FF3366');   // Neon Crimson Top
-        barGrad.addColorStop(0.4, '#FFD600'); // Highlighter Yellow
-        barGrad.addColorStop(0.85, '#00D2FF'); // Cyan Aqua
-        barGrad.addColorStop(1, '#27272A');    // Charcoal Graphite Base
+        barGrad.addColorStop(0, '#F2F4F8');   // Ice White Top
+        barGrad.addColorStop(0.4, '#CFD4EA'); // Silver Lavender
+        barGrad.addColorStop(0.85, '#52A9FF'); // Atelier Ice Blue
+        barGrad.addColorStop(1, '#18191F');    // Smoked Slate Base
 
         ctx.fillStyle = barGrad;
         ctx.fillRect(rx, ry, rw, rh);
 
-        // Hand-drawn sketch outline
-        ctx.strokeStyle = '#18181B';
-        ctx.lineWidth = 1.2;
-        ctx.strokeRect(rx, ry, rw, rh);
-
-        // Charcoal Peak Cap
+        // Specular Cap
         const peakY = (H - 12) - peakArray[i] - 3;
         if (peakY < ry) {
-          ctx.fillStyle = '#18181B';
-          ctx.fillRect(rx, Math.max(4, peakY), rw, 2.5);
+          ctx.fillStyle = '#CFD4EA';
+          ctx.fillRect(rx, Math.max(4, peakY), rw, 2);
         }
       }
     };
@@ -263,6 +261,33 @@ export default function FullscreenPlayer() {
 
   return (
     <div className={`fullscreen-overlay ${activeTab === 'ambient' ? 'ambient-glow-theme' : ''}`}>
+      {/* Atelier 3.0 Blurred Album-Art Wallpaper */}
+      {albumArt && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: '-40px',
+            backgroundImage: `url(${albumArt})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            filter: 'blur(54px) saturate(150%) brightness(0.45)',
+            opacity: activeTab === 'ambient' ? 0.35 : 0.65,
+            pointerEvents: 'none',
+            zIndex: 0,
+            transition: 'background-image 0.6s ease, opacity 0.5s ease'
+          }}
+        />
+      )}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(circle at 50% 40%, rgba(11,11,13,0.45) 0%, rgba(11,11,13,0.88) 100%)',
+          pointerEvents: 'none',
+          zIndex: 0
+        }}
+      />
+
       {/* 6 Harmonic Orbital Ambient Glow Canvas (Echo Music AmbientGlowBackground) */}
       <AmbientGlowCanvas
         albumArt={albumArt}
@@ -403,37 +428,58 @@ export default function FullscreenPlayer() {
           </div>
         )}
 
-        {/* Left: Vintage Hand-Drawn Vinyl Turntable & Polaroid Metadata */}
-        <div className={`fullscreen-turntable-col ${activeTab === 'lyrics' ? 'mobile-hidden' : ''}`}>
-          <div className="turntable-wrapper">
-            <div className={`vinyl-disc ${isPlaying ? 'spinning' : ''}`}>
-              <div className="vinyl-label">
-                <img src={albumArt} alt={currentSong.title} className="vinyl-thumb" />
+        {/* Left: Atelier 3.0 360° Rotary Dial OR Hero Studio Cover Presentation */}
+        <div className={`fullscreen-artwork-col ${activeTab === 'lyrics' ? 'mobile-hidden' : ''}`} style={{ position: 'relative', zIndex: 2 }}>
+          {rotaryDialEnabled ? (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
+              <RotaryDial
+                progress={progress}
+                onSeek={seekTo}
+                albumArt={albumArt}
+                title={currentSong.title}
+                isPlaying={isPlaying}
+                size={290}
+              />
+              <button
+                type="button"
+                className="sketch-btn"
+                onClick={() => setRotaryDialEnabled(false)}
+                style={{ fontSize: '0.74rem', padding: '4px 12px', opacity: 0.8 }}
+              >
+                Switch to Square Cover
+              </button>
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
+              <div className="fullscreen-hero-art-wrapper">
+                {/* Ambient back reflection glow */}
+                <div
+                  className="fullscreen-art-back-glow"
+                  style={{ backgroundImage: `url(${albumArt})` }}
+                />
+                <img
+                  src={albumArt}
+                  alt={currentSong.title}
+                  className="fullscreen-hero-art-img"
+                />
               </div>
+              <button
+                type="button"
+                className="sketch-btn"
+                onClick={() => setRotaryDialEnabled(true)}
+                style={{ fontSize: '0.74rem', padding: '4px 12px', opacity: 0.8 }}
+              >
+                Switch to 360° Rotary Dial
+              </button>
             </div>
-            <div className="vinyl-spindle" />
+          )}
 
-            {/* Hand-Drawn Tonearm Needle */}
-            <div className={`sketch-tonearm ${isPlaying ? 'playing' : ''}`}>
-              <div className="tonearm-pivot" />
-              <div className="tonearm-rod" />
-              <div className="tonearm-head" />
-            </div>
-          </div>
-
-          <div className="sketch-card" style={{ width: '100%', maxWidth: '380px', padding: '16px', textAlign: 'center', position: 'relative' }}>
-            <div className="washi-tape-top" />
-            <h2 className="sketch-font-title" style={{ fontSize: '1.45rem', marginBottom: '4px' }}>
+          <div className="fullscreen-hero-meta">
+            <h2 className="fullscreen-hero-title" title={currentSong.title}>
               {currentSong.title}
             </h2>
-            <div className="sketch-font-hand" style={{ fontSize: '1.15rem', color: 'var(--graphite-muted)', marginBottom: '8px' }}>
+            <div className="fullscreen-hero-artist" title={currentSong.artist}>
               {currentSong.artist}
-            </div>
-
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '8px' }}>
-              <span className="gain-badge">320k Opus</span>
-              <span className="gain-badge">10-Band EQ</span>
-              <span className="gain-badge">Stationery Sync</span>
             </div>
           </div>
         </div>
@@ -558,21 +604,23 @@ export default function FullscreenPlayer() {
                   })}
                 </div>
               ) : (
-                <div style={{ textAlign: 'center', padding: '60px 20px' }}>
-                  <p className="sketch-font-hand" style={{ fontSize: '1.3rem', color: 'var(--graphite-muted)' }}>
-                    {lyricsData.plain || 'No synchronized lyrics available for this audio sketch.'}
+                <div className="fullscreen-lyrics-empty">
+                  <div className="lyrics-empty-glow-icon">
+                    <AlignLeft size={36} color="rgba(255, 255, 255, 0.4)" />
+                  </div>
+                  <p className="lyrics-empty-text">
+                    {lyricsData.plain || 'Immerse in the sound — Instrumental or unreleased lyrics.'}
                   </p>
                   <button
-                    className="sketch-btn sketch-btn-primary"
-                    style={{ marginTop: '16px' }}
+                    className="lyrics-subtle-search-btn"
                     onClick={() => {
                       const cleanHint = lyricsData?.cleanTitle || currentSong.title.replace(/[([|].*?[)\]]/g, '').trim();
                       setManualQuery(cleanHint);
                       setShowManualSearch(true);
                     }}
                   >
-                    <Search size={16} />
-                    <span>Search Lyrics Database</span>
+                    <Search size={14} />
+                    <span>Search lyrics catalog</span>
                   </button>
                 </div>
               )}
@@ -643,15 +691,22 @@ export default function FullscreenPlayer() {
       <div className="fullscreen-bottom-deck">
         <div className="seek-bar-container" style={{ maxWidth: '800px' }}>
           <span className="time-text sketch-font-mono">{formatSeconds(currentTime)}</span>
-          <input
-            type="range"
-            min="0"
-            max="100"
-            step="0.1"
-            value={progress || 0}
-            onChange={(e) => seekTo(parseFloat(e.target.value))}
-            className="seek-slider"
-          />
+          <div className="comet-seek-wrap">
+            <div className="comet-seek-track">
+              <div className="comet-seek-fill" style={{ width: `${Math.max(0, Math.min(100, progress || 0))}%` }}>
+                <span className="comet-seek-tip" />
+              </div>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              step="0.1"
+              value={progress || 0}
+              onChange={(e) => seekTo(parseFloat(e.target.value))}
+              className="seek-slider"
+            />
+          </div>
           <span className="time-text sketch-font-mono">{formatSeconds(duration)}</span>
         </div>
 
@@ -660,7 +715,7 @@ export default function FullscreenPlayer() {
             <SkipBack size={26} />
           </button>
           <button className="btn-control-play" style={{ width: '56px', height: '56px' }} onClick={togglePlayPause} aria-label="Play/Pause">
-            {isPlaying ? <Pause size={28} color="#ffffff" /> : <Play size={28} fill="#ffffff" color="#ffffff" style={{ marginLeft: '3px' }} />}
+            {isPlaying ? <Pause size={26} color="#0B0B0D" fill="#0B0B0D" /> : <Play size={26} fill="#0B0B0D" color="#0B0B0D" style={{ marginLeft: '3px' }} />}
           </button>
           <button className="btn-control" onClick={() => playNext(true)} aria-label="Next">
             <SkipForward size={26} />
