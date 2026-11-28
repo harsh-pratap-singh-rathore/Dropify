@@ -25,13 +25,13 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
       installer: {
         filename: 'Dropify Setup 3.0.0-beta.1.exe',
         sizeFormatted: '405.1 MB',
-        sha256: '8A7BB77F06DE46369D31CE1496E357C46A144B0B3257B1E527B478EFCFE37401',
+        sha256: 'C132B63234B911A19EF511BA2A752F56EE1F560FC745622EFB3415C517583F26',
         downloadUrl: 'https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.0.0-beta.1/Dropify-Setup-3.0.0-beta.1.exe'
       },
       portable: {
         filename: 'Dropify-Portable-3.0.0-beta.1.exe',
         sizeFormatted: '266.9 MB',
-        sha256: '6D4039F0AFA027409BC0551EBBF9CECD606E0B257DB1774DEA1EF834109F2060',
+        sha256: '4E58287025614ED4259F00B892EC34A57A3F728C5DB5220D810BB5455BFB4D9C',
         downloadUrl: 'https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.0.0-beta.1/Dropify-Portable-3.0.0-beta.1.exe'
       },
       minOs: 'Windows 10 / 11 (64-bit)'

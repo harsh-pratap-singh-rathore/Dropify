@@ -1,115 +1,63 @@
-# Dropify PC v3.0 & Website Liquid Glass Master Implementation Plan
+# Dropify PC — True Apple-Matched Liquid Glass Beta UI Plan (Echo Music Port)
 
-## 1. Goal Description
-Upgrade Dropify PC from v2.0.2 to **v3.0 ("Liquid Glass Beta / Atelier Edition")** to achieve 1:1 visual, token, and functional alignment with Dropify Android 3.0. In parallel, update the Dropify landing page website (`dropify/frontend/src/landing/`) to announce and distribute the Dropify PC v3.0 Beta with the new Atelier design system.
-
----
-
-## 2. Core Architectural & Aesthetic Upgrades
-
-### A. Color & Design Token Overhaul (Atelier Slate & Liquid Glass)
-* **Eliminate Neon Cyan:** Strip all `#00f0ff` / `#00e5ff` cyan borders, active pills, box shadows, and button highlights across the entire PC client.
-* **Smoked Titanium Dark Canvas:** `#0B0B0D` canvas background, `#18191F` card surface, `#1C1D23` frosted glass container with 18px backdrop blur.
-* **Obsidian AMOLED Canvas:** Pure `#000000` with high-contrast subtle zinc borders (`#22242C`).
-* **Platinum Mist Light Canvas:** Replace legacy beige/yellow paper (`#FAF7F2` + `#FFE500`) with **Platinum Mist (`#ECEEF2`)** cool-grey studio SaaS.
-* **Primary Accent:** **Silver Lavender (`#CFD4EA`)** and soft silver-white (`#F2F4F8`).
-* **Functional Accents:** Crimson (`#FF5A5F`), Ice Blue (`#52A9FF`), Emerald (`#22C55E`).
-
-### B. Top Navigation Bar Simplification
-* **De-clutter Navigation:** Reduce to 3 primary navigation tabs: `Home`, `Search`, and `Library`.
-* **Remove Trailing Icon Cluster:** Remove the 6 overlapping glass circle buttons (`Mic`, `Command`, `Download`, `Queue`, `DSP`, `Settings`) from the top bar.
-* **Audio & Tool Popover:** Move DSP Equalizer, Varispeed, Sleep Timer, and Keyboard Shortcuts into a unified secondary popover and the Settings view.
-* **Fix CSS Glitch:** Eliminate the concentric circular border overlap on icon buttons.
-
-### C. Dynamic Island / Top Notch Window
-* **Google AI-Style Perimeter Glow:** Replace flat colored borders with a subtle multi-color gradient border sheen that breathes when music plays.
-* **Liquid Expansion Physics:** Smooth CSS spring expansion from a 260px compact notch to a 480px media pill on hover; smooth collapse when mouse leaves.
-* **Spectrum Visualizer:** Replace harsh yellow/cyan bars with silver lavender audio-reactive bars synchronized with WebAudio FFT data.
-* **Controls & Interactions:** Ensure Play/Pause, Next, and expand/collapse actions respond immediately without lag.
-
-### D. Bottom Player Bar Streamlining
-* **Reorganize into a 3-Column Dock:**
-  * **Left (Metadata):** 48px rounded album art with subtle shadow, scrolling Track Title, Artist, and Heart favorite toggle.
-  * **Center (Playback & Seekbar):** Previous track, Play/Pause (capsule button with soft glow), Next track, and the **Tip-Glow Seekbar** (ultra-thin 3px rail with a glowing droplet handle and timestamps).
-  * **Right (Utilities):** Volume speaker icon with hover slider, Up Next Queue button with item count, and a single `•••` More Options trigger.
-* **Eliminate Clutter:** Remove 7 redundant buttons (`1x`, `Moon`, `Share`, `Lyrics`, `EQ`, `Fullscreen`, `Mini-settings`) from the primary horizontal bar.
-
-### E. Fullscreen Player & Lyrics Remap
-* **Retire Vinyl Turntable:** Replace the retro skeuomorphic vinyl record player with an immersive full-bleed blurred album-art wallpaper (`backdrop-filter: blur(48px) saturate(180%)`).
-* **360° Rotary Dial Scrubber:** Implement the circular rotary scrub wheel (`RotaryDial`) alongside the standard linear seekbar.
-* **Synchronized Lyrics Overhaul:** Add word-by-word karaoke highlighting, timing offset tuner (`±500ms`), and romanization toggle.
-
-### F. Queue & Playback Mechanics (Android 3.0 Parity)
-* **Draggable Reordering:** Enable drag-and-drop reordering for tracks in the Up Next queue sheet.
-* **Same-Vibe Radio Synthesis:** When clicking a track from Search results, clear the transient search list and immediately synthesize a dedicated radio queue anchored on the chosen track.
-* **Official Studio Catalog Search:** Filter YouTube Music search queries to prioritize official studio tracks and verified artist releases over fan videos.
-
-### G. Website & Download Center Update
-* **Update `releases.json`:** Add Windows PC v3.0 (Liquid Glass Beta) release metadata, installer link, portable link, and release notes.
-* **Update `DownloadCenter.jsx` & `HeroSection.jsx`:**
-  * Display Dropify PC v3.0 Beta card with Liquid Glass branding.
-  * Add features summary: "Liquid Glass Dock, Dynamic Island Notch, 10-Band DSP, 360° Rotary Dial".
-  * Update SHA-256 and file size displays.
+## 1. Root Cause: Why Previous PC UI Didn't Look Like Liquid Glass
+1. **Too Opaque:** Surfaces in `index.css` and `App.css` used `rgba(24, 25, 31, 0.82)` and `rgba(10, 11, 15, 0.96)`, which completely blocked background content instead of letting it refract through.
+2. **Flat Background:** A flat `#0B0B0D` body gives `backdrop-filter` nothing colorful or dynamic to blur/refract.
+3. **Missing Specular Rim & Lens Refraction:** Echo Music's Liquid Glass (`GlassEffect.kt` / Kyant0 `backdrop` v2.0.0 recipe) relies on **40% surface opacity**, **150% vibrancy saturation**, **edge lens refraction + chromatic aberration**, and an **angled 0.5px–1px specular highlight rim**.
 
 ---
 
-## 3. Proposed File Modifications
+## 2. Echo Music Liquid Glass Beta Recipe (1:1 CSS + SVG Port)
 
-### Component 1: PC Design Tokens & Theme Engine
-* **`dropify/frontend/src/index.css`** & **`dropify/frontend/src/App.css`**:
-  * Replace neon cyan rules with Atelier Slate palette (`#0B0B0D`, `#18191F`, `#1C1D23`, `#CFD4EA`).
-  * Rewrite Light Mode variables to Platinum Mist (`#ECEEF2`).
-  * Add Liquid Glass frosted container utility classes (`.atelier-glass`, `.liquid-dock`).
+### A. Core Liquid Glass Tokens (`dropify/frontend/src/index.css`)
+Ported directly from `Echo-Music-main/.../GlassEffect.kt` & `dropify-android/.../GlassEffect.kt`:
+* **Surface Tint & Opacity (40%):**
+  * Dark / Smoked Titanium / AMOLED: `rgba(18, 18, 18, 0.40)`
+  * Light (Platinum Mist): `rgba(250, 250, 250, 0.42)`
+* **Vibrancy & Blur (`glassSaturation(1f) = 1.5x`):**
+  * Small pills / Dock / Player Capsule: `backdrop-filter: blur(18px) saturate(155%) brightness(1.06);`
+  * Fullscreen Player (`PLAYER_BLUR_MULTIPLIER = 4x`): `backdrop-filter: blur(56px) saturate(165%);`
+* **Physical Glass Specular Rim (`Highlight.Default`):**
+  * Angled `135deg` `1px` mask-composite border gradient:
+    `linear-gradient(135deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.10) 38%, rgba(255,255,255,0.03) 62%, rgba(255,255,255,0.24) 100%)`
+  * Inner caustic sheen: `inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(0,0,0,0.25)`
+  * Soft ambient drop shadow: `0 18px 42px rgba(0,0,0,0.48)`
 
-### Component 2: Top Navigation & Desktop Chrome
-* **`dropify/frontend/src/components/Navbar.jsx`** (or main header in `App.jsx`):
-  * Remove redundant trailing icon clusters.
-  * Keep `Home`, `Search`, `Library` tabs.
-  * Add unified `Settings` / `Studio Tools` access point.
+### B. SVG Lens Refraction & Chromatic Aberration (`LiquidGlassDefs.jsx`)
+* Add a global hidden `<svg>` in `App.jsx` defining `#liquid-glass-lens`:
+  * Subtle radial edge displacement map (`<feDisplacementMap>`) + micro RGB chromatic channel separation on glass edges so scrolling cards behind the Floating Dock and Player Capsule visibly refract like real curved glass in Chromium/Electron.
 
-### Component 3: Dynamic Island Notch Window
-* **`dropify/frontend/src/components/DynamicIsland.jsx`**:
-  * Add perimeter ambient glow effect.
-  * Wire hover expand/collapse transitions with smooth easing.
-  * Connect silver-lavender visualizer bars to WebAudio analyzer.
-
-### Component 4: Bottom Player Bar & Scrubber
-* **`dropify/frontend/src/components/PlayerBar.jsx`**:
-  * Redesign into clean 3-column dock.
-  * Integrate tip-glow seekbar with live buffer and progress indicator.
-  * Consolidate extra controls into a `•••` popup menu.
-
-### Component 5: Fullscreen Player & Lyrics Engine
-* **`dropify/frontend/src/components/FullscreenPlayer.jsx`** & **`LyricsView.jsx`**:
-  * Replace vinyl turntable with full-bleed blurred art backdrop.
-  * Add 360° Rotary Dial component.
-  * Add word-by-word synced karaoke lyrics display with offset calibration slider.
-
-### Component 6: Search & Queue Logic
-* **`dropify/frontend/src/components/QueueSheet.jsx`** & **`App.jsx`**:
-  * Add drag-to-reorder capability.
-  * Implement Same-Vibe Radio queue creation when selecting songs from search.
-
-### Component 7: Landing Page & Download Center
-* **`dropify/frontend/public/releases.json`**:
-  * Bump Windows version to `3.0.0-beta.1` with Liquid Glass Beta details.
-* **`dropify/frontend/src/landing/DownloadCenter.jsx`** & **`HeroSection.jsx`**:
-  * Update download cards, badges, and feature highlights for PC 3.0 Beta.
+### C. Live Ambient Backdrop Layer (`App.jsx` + `App.css`)
+* Render a subtle, always-active ambient album-art + harmonic gradient mesh layer behind the scrolling content (`z-index: 0`, `opacity: 0.28`, `filter: blur(90px) saturate(160%)`).
+* As the user scrolls songs or plays music, this rich color field sits behind the 40% translucent Liquid Glass cards, Navbar, and Floating Player Capsule so the glass effect is immediately unmistakable.
 
 ---
 
-## 4. Verification Plan
+## 3. Component-by-Component Liquid Glass Remap
 
-### Automated Verification:
-* Run `npm run build` in `dropify/frontend` to verify TypeScript/JSX compilation with zero errors.
-* Verify `releases.json` validity using JSON schema parse test.
+### 1. Floating Liquid Glass Bottom Player Capsule (`PlayerBar.jsx` & `App.css`)
+* Convert the full-width flat `64px` bar into a **floating Liquid Glass capsule** (`bottom: 16px`, `max-width: 920px`, `border-radius: 28px`, `40%` translucent glass + specular rim + lens refraction) so scrolling content passes *underneath* and refracts through the player bar!
+* Keep the clean 3-column Atelier layout (Cover + Title/Heart | Transport + Tip-Glow Seekbar | Queue/Volume/`•••`).
 
-### Manual Verification:
-* Launch Dropify PC (`npm run electron:dev` or `npm run dev`) and verify:
-  1. No neon cyan artifacts exist anywhere in the app.
-  2. Dark theme matches Smoked Titanium (`#0B0B0D`); Light theme matches Platinum Mist (`#ECEEF2`).
-  3. Dynamic Island notch floats at top, expands smoothly on hover, and displays silver-lavender visualizer.
-  4. Bottom player bar is streamlined to 3 columns without button clutter.
-  5. Fullscreen player displays blurred art wallpaper and 360° Rotary Dial.
-  6. Queue supports drag reordering and search creates a dedicated radio queue.
-  7. Landing page download section offers Dropify PC v3.0 Liquid Glass Beta.
+### 2. Floating Liquid Glass Navbar & Active Pill (`Navbar.jsx` & `App.css`)
+* Style the top navigation bar with `.liquid-glass` (`40%` translucent glass, `blur(20px) saturate(160%)`, specular top/bottom hairline).
+* Give the active nav tab (`Home`, `Flow`, `Library`) a **Liquid Glass Pill** (`rgba(255,255,255,0.14)` + specular highlight + subtle radial glow) instead of a flat solid color block.
+* Give the Search input a recessed frosted glass pill (`rgba(255,255,255,0.06)` + inner hairline).
+
+### 3. Liquid Glass Track Cards (`TrackCard.jsx` & `App.css`)
+* Apply `.liquid-glass-card` (`40%` translucent surface, `18px` blur, angled specular border, hover lift + luminous radial bloom) to all Home, Search, and Library cards.
+
+### 4. Liquid Glass Modals, QueueDrawer & Dynamic Island (`DynamicIsland.css`, `QueueDrawer.jsx`, `SettingsModal.jsx`)
+* Upgrade `DynamicIsland` expanded HUD to `rgba(18, 18, 18, 0.55)` with `backdrop-filter: blur(24px) saturate(170%)` and angled specular glass rim.
+* Upgrade `QueueDrawer`, `SettingsModal`, `EqualizerModal`, and `ThemeSelectorModal` to `.liquid-glass-modal` (`44%` translucent surface, `28px` blur, specular rim).
+
+### 5. Fullscreen Player (`FullscreenPlayer.jsx`)
+* Full-bleed `4x` blurred album-art wallpaper (`blur(64px) saturate(170%)`).
+* Top pill tabs, action buttons, lyrics box, and bottom control deck rendered as clear **Liquid Glass** pills floating over the deep-blurred artwork.
+
+---
+
+## 4. Verification & Packaging Plan
+1. Run `npx oxlint --quiet` and `npm run build` in `dropify/frontend`.
+2. Rebuild Windows installer (`npm run dist:win` in `dropify/`), update `releases.json` & `DownloadCenter.jsx` checksums, and push to `origin main`.
+3. Clean-uninstall old Dropify and install the new Liquid Glass Beta build on PC.

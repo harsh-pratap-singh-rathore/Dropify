@@ -20,6 +20,7 @@ import MobileBottomNav from './components/MobileBottomNav';
 import LandingPage from './landing/LandingPage';
 import DynamicIsland from './components/DynamicIsland';
 import WindowsTitleBarButtons from './components/WindowsTitleBarButtons';
+import { LiquidGlassDefs, AmbientLiquidBackdrop } from './components/LiquidGlassDefs';
 import './App.css';
 
 function MainApp({ onBackToLanding }) {
@@ -251,25 +252,15 @@ function MainApp({ onBackToLanding }) {
         <header className="desktop-window-titlebar">
           <div className="desktop-titlebar-drag-area">
             <span className="desktop-titlebar-brand">DROPIFY PC</span>
-            <span className="desktop-titlebar-tag">DSP v2.0.2</span>
+            <span className="desktop-titlebar-tag">v3.0 LIQUID GLASS BETA</span>
           </div>
           <WindowsTitleBarButtons />
         </header>
       )}
 
-      {/* Liquid Ambient Glow Layer */}
-      {currentSong?.thumbnail && (
-        <div
-          className="ambient-glow"
-          style={{
-            backgroundImage: `radial-gradient(circle at 50% 20%, rgba(255, 51, 102, 0.10) 0%, rgba(7, 9, 14, 0.94) 75%), url(${currentSong.thumbnailHigh || currentSong.thumbnail})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            opacity: 0.25,
-            filter: 'blur(80px) saturate(160%)'
-          }}
-        />
-      )}
+      {/* Global SVG Optical Refraction Lens + Live Ambient Mesh Backdrop */}
+      <LiquidGlassDefs />
+      <AmbientLiquidBackdrop currentSong={currentSong} isPlaying={isPlaying} />
 
       {/* Top Floating Dynamic Island: Only in Web Browser mode; in Electron Desktop, the separate floating frameless window is used */}
       {!isElectron && <DynamicIsland standalone={false} />}
