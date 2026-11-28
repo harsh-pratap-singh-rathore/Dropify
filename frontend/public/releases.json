@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "Dropify",
-  "lastUpdated": "2026-11-28T09:04:53.971Z",
+  "lastUpdated": "2026-11-28T09:34:20.444Z",
   "channel": "stable",
   "platforms": {
     "android": {
@@ -13,10 +13,10 @@
       "filename": "dropify-v3.1.0.apk",
       "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.1.0.apk",
       "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.1.0/dropify-v3.1.0.apk",
-      "size": 4753615,
-      "fileSize": 4753615,
-      "sizeFormatted": "4.5 MB",
-      "sha256": "7345bd7d1b38ea000af4f5e086b4978f013b6a0dd471e2792d957898c1d6e363",
+      "size": 21535221,
+      "fileSize": 21535221,
+      "sizeFormatted": "20.5 MB",
+      "sha256": "73de7a04cdaddca89843a6e9d6ee31a71440201cd01a1de0e2e7fe0fff7b2946",
       "minSupportedVersion": "1.0.0",
       "minSdk": 26,
       "minOs": "Android 8.0 (Oreo) or higher",

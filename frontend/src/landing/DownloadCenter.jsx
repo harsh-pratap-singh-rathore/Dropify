@@ -14,8 +14,8 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
     android: {
       version: '3.1.0',
       filename: 'dropify-v3.1.0.apk',
-      sizeFormatted: '4.5 MB',
-      sha256: '7345BD7D1B38EA000AF4F5E086B4978F013B6A0DD471E2792D957898C1D6E363',
+      sizeFormatted: '20.5 MB',
+      sha256: '73DE7A04CDADDCA89843A6E9D6EE31A71440201CD01A1DE0E2E7FE0FFF7B2946',
       downloadUrl: '/downloads/dropify-v3.1.0.apk',
       minOs: 'Android 8.0 (Oreo) or higher'
     },
