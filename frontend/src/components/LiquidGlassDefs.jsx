@@ -1,43 +1,11 @@
 import React from 'react';
 
 /**
- * Global SVG Optical Refraction & Chromatic Aberration Filter + Live Ambient Mesh Backdrop
- * Ported from Echo Music's Apple-matched Liquid Glass Beta pipeline (GlassEffect.kt).
+ * Lightweight Ambient Backdrop Layer for Liquid Glass refraction
+ * Zero SVG turbulence shaders; uses GPU-friendly blurred art or static studio gradient mesh.
  */
 export function LiquidGlassDefs() {
-  return (
-    <svg
-      aria-hidden="true"
-      style={{
-        position: 'fixed',
-        width: 0,
-        height: 0,
-        pointerEvents: 'none',
-        visibility: 'hidden'
-      }}
-    >
-      <defs>
-        <filter id="liquid-glass-lens" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.012 0.012"
-            numOctaves="2"
-            seed="7"
-            result="noise"
-          />
-          <feGaussianBlur in="noise" stdDeviation="3" result="smoothNoise" />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="smoothNoise"
-            scale="6"
-            xChannelSelector="R"
-            yChannelSelector="G"
-            result="refracted"
-          />
-        </filter>
-      </defs>
-    </svg>
-  );
+  return null;
 }
 
 export function AmbientLiquidBackdrop({ currentSong, isPlaying }) {

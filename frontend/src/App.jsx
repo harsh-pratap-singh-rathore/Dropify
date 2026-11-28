@@ -28,6 +28,7 @@ function MainApp({ onBackToLanding }) {
   const [searchQuery, setSearchQuery] = useState('');
   const {
     currentSong,
+    isPlaying,
     togglePlayPause,
     seekTo,
     volume,

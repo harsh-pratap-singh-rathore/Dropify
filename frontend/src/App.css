@@ -2758,29 +2758,26 @@ body:has(.desktop-window-titlebar) .content-container {
 
 .ambient-liquid-art {
   position: absolute;
-  inset: -60px;
+  inset: -32px;
   background-size: cover;
   background-position: center;
-  filter: blur(88px) saturate(175%) brightness(0.65);
+  filter: blur(44px) saturate(155%) brightness(0.62);
   opacity: 0.42;
-  transition: background-image 0.8s ease, opacity 0.6s ease, transform 8s ease;
-  transform: scale(1.08);
+  transition: opacity 0.5s ease;
 }
 
 .ambient-liquid-backdrop.is-playing .ambient-liquid-art {
-  opacity: 0.54;
-  transform: scale(1.14);
+  opacity: 0.52;
 }
 
 .ambient-liquid-mesh {
   position: absolute;
-  inset: -20%;
+  inset: 0;
   background:
-    radial-gradient(circle at 22% 24%, rgba(207, 212, 234, 0.22) 0%, transparent 48%),
-    radial-gradient(circle at 78% 30%, rgba(82, 169, 255, 0.16) 0%, transparent 46%),
-    radial-gradient(circle at 50% 80%, rgba(165, 180, 252, 0.14) 0%, transparent 52%);
-  filter: blur(72px);
-  opacity: 0.85;
+    radial-gradient(circle at 22% 24%, rgba(207, 212, 234, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 78% 30%, rgba(82, 169, 255, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 50% 80%, rgba(165, 180, 252, 0.12) 0%, transparent 52%);
+  opacity: 0.9;
 }
 
 .ambient-liquid-vignette {
@@ -2820,9 +2817,9 @@ body:has(.desktop-window-titlebar) .content-container {
   max-width: 980px !important;
   height: 68px !important;
   padding: 0 22px !important;
-  background: var(--glass-surface, rgba(18, 18, 18, 0.40)) !important;
-  backdrop-filter: url(#liquid-glass-lens) blur(22px) saturate(165%) brightness(1.06) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(165%) brightness(1.06) !important;
+  background: var(--glass-surface, rgba(18, 18, 18, 0.42)) !important;
+  backdrop-filter: blur(18px) saturate(160%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) brightness(1.06) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 28px !important;
   box-shadow: var(--glass-inner-sheen, inset 0 1px 0 rgba(255, 255, 255, 0.28)), 0 20px 48px rgba(0, 0, 0, 0.55) !important;
