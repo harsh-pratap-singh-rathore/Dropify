@@ -344,22 +344,22 @@ const SPLASH_HTML = `data:text/html;charset=utf-8,${encodeURIComponent(`<!DOCTYP
 <meta charset="utf-8">
 <title>Dropify</title>
 <style>
-body { background: #07090e; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; user-select: none; }
+body { background: #131417; color: #F3F1ED; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; user-select: none; }
 .card { text-align: center; }
-.logo { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 14px; background: linear-gradient(135deg, #ff3366, #9933ff); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(255, 51, 102, 0.3); }
-.spinner { width: 26px; height: 26px; border: 2.5px solid rgba(255,255,255,0.12); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s infinite linear; margin: 18px auto 0; }
+.logo { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 14px; background: #1A1B1F; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+.spinner { width: 24px; height: 24px; border: 2px solid rgba(255,255,255,0.1); border-top-color: #E06D3B; border-radius: 50%; animation: spin 0.8s infinite linear; margin: 18px auto 0; }
 @keyframes spin { to { transform: rotate(360deg); } }
-h2 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.5px; }
-p { font-size: 13px; color: rgba(255,255,255,0.5); margin: 6px 0 0; }
+h2 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.5px; color: #F3F1ED; }
+p { font-size: 13px; color: rgba(243,241,237,0.52); margin: 6px 0 0; }
 </style>
 </head>
 <body>
 <div class="card">
   <div class="logo">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E06D3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
   </div>
   <h2>Dropify</h2>
-  <p>Audiophile Sound Engine</p>
+  <p>Anodized Studio Engine</p>
   <div class="spinner"></div>
 </div>
 </body>
@@ -382,7 +382,7 @@ function createMainWindow() {
     show: true,
     frame: false,
     transparent: false,
-    backgroundColor: '#0d0f14',
+    backgroundColor: '#131417',
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       backgroundThrottling: false,

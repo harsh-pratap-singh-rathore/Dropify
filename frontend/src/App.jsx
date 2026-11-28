@@ -19,7 +19,6 @@ import LibraryScreen from './screens/LibraryScreen';
 import TasteMixScreen from './screens/TasteMixScreen';
 import LandingPage from './landing/LandingPage';
 import DynamicIsland from './components/DynamicIsland';
-import { LiquidGlassDefs } from './components/LiquidGlassDefs';
 import './App.css';
 
 function MainApp({ onBackToLanding }) {
@@ -166,7 +165,6 @@ function MainApp({ onBackToLanding }) {
 
   return (
     <div className="studio-shell">
-      <LiquidGlassDefs />
       {bgArt && <div className="studio-ambient-bg" style={{ backgroundImage: `url(${bgArt})` }} />}
 
       {/* Integrated 46px Window Top Bar */}

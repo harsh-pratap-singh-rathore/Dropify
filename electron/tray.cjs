@@ -15,9 +15,18 @@ function setIsQuitting(val) {
   isQuitting = val;
 }
 
-// Fallback 16x16 purple circle PNG (Base64) in case file icon is missing
+// Fallback 16x16 dark graphite studio square PNG (Base64) in case asset file is missing
 const FALLBACK_ICON_DATAURL =
-  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAEKADAAQAAAABAAAAEAAAAAA0YuksAAAAXklEQVQ4T2NkoBAwUqifYQAD/1kYGRmR+AwMDHMYGBjOMDAwPMFhGkYNYBghm3vFGBgYvmHTj6IZm5/BhhBsAC4nkQ1BFcdpAgMDw1UUA4hyN8yB5BhkZ2bipgEB6qIWC9B+d8AAAAAElFTkSuQmCC';
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAH0lEQVR42mNgGGjAiC4+auCoAaMGjBowasCoAaQDAwAA//8AAQwAAQ==';
+
+function loadPngOrIco(filePath, resizeTo) {
+  if (!fs.existsSync(filePath)) return null;
+  // Read via buffer so Windows Shell_NotifyIconW never hits virtual ASAR path issues
+  const buf = fs.readFileSync(filePath);
+  const img = nativeImage.createFromBuffer(buf);
+  if (img.isEmpty()) return null;
+  return resizeTo ? img.resize(resizeTo) : img;
+}
 
 function getTrayIcon() {
   const assetPng = path.join(__dirname, 'assets', 'tray-icon.png');
@@ -25,18 +34,12 @@ function getTrayIcon() {
   const iconPng = path.join(__dirname, 'assets', 'icon.png');
 
   try {
-    if (fs.existsSync(assetPng)) {
-      const img = nativeImage.createFromPath(assetPng);
-      if (!img.isEmpty()) return img;
-    }
-    if (fs.existsSync(assetIco)) {
-      const img = nativeImage.createFromPath(assetIco);
-      if (!img.isEmpty()) return img;
-    }
-    if (fs.existsSync(iconPng)) {
-      const img = nativeImage.createFromPath(iconPng);
-      if (!img.isEmpty()) return img.resize({ width: 32, height: 32 });
-    }
+    const img32 = loadPngOrIco(assetPng, { width: 32, height: 32 });
+    if (img32) return img32;
+    const ico = loadPngOrIco(assetIco);
+    if (ico) return ico;
+    const fallback512 = loadPngOrIco(iconPng, { width: 32, height: 32 });
+    if (fallback512) return fallback512;
   } catch (_) {}
 
   return nativeImage.createFromDataURL(FALLBACK_ICON_DATAURL);

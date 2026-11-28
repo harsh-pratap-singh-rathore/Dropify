@@ -363,14 +363,14 @@ export default function FullscreenPlayer() {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '24px' }}>
-          <button type="button" className="liquid-btn-droplet prev-btn" onClick={playPrevious} aria-label="Previous track">
-            <SkipBack size={20} weight="fill" />
+          <button type="button" className="studio-icon-btn" style={{ width: '40px', height: '40px' }} onClick={playPrevious} aria-label="Previous track">
+            <SkipBack size={22} weight="fill" />
           </button>
-          <button type="button" className="liquid-btn-droplet play-btn-hero" onClick={togglePlayPause} aria-label={isPlaying ? 'Pause' : 'Play'}>
-            {isPlaying ? <Pause size={24} weight="fill" /> : <Play size={24} weight="fill" style={{ marginLeft: '2px' }} />}
+          <button type="button" className="console-play-btn" style={{ width: '48px', height: '48px' }} onClick={togglePlayPause} aria-label={isPlaying ? 'Pause' : 'Play'}>
+            {isPlaying ? <Pause size={22} weight="fill" /> : <Play size={22} weight="fill" style={{ marginLeft: '2px' }} />}
           </button>
-          <button type="button" className="liquid-btn-droplet next-btn" onClick={() => playNext(true)} aria-label="Next track">
-            <SkipForward size={20} weight="fill" />
+          <button type="button" className="studio-icon-btn" style={{ width: '40px', height: '40px' }} onClick={() => playNext(true)} aria-label="Next track">
+            <SkipForward size={22} weight="fill" />
           </button>
         </div>
       </footer>
