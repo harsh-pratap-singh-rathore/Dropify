@@ -6,7 +6,7 @@
 .win11-caption-buttons {
   display: inline-flex;
   align-items: stretch;
-  height: 38px;
+  height: 46px;
   margin: 0;
   padding: 0;
   -webkit-app-region: no-drag !important;
@@ -20,7 +20,7 @@
   align-items: center;
   justify-content: center;
   width: 46px;
-  height: 38px;
+  height: 46px;
   background: transparent;
   border: none;
   outline: none;

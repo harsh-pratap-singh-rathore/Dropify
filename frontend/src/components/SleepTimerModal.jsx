@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Moon, Clock, Check, VolumeX } from 'lucide-react';
+import { X, Moon, Clock, Check, SpeakerSlash } from '@phosphor-icons/react';
 import { usePlayer } from '../context/PlayerContext';
 
 export default function SleepTimerModal() {
@@ -23,85 +23,56 @@ export default function SleepTimerModal() {
     { label: 'End of Current Track', value: -1 }
   ];
 
-  const formatCountdown = (totalSec) => {
-    const m = Math.floor(totalSec / 60);
-    const s = totalSec % 60;
+  const formatCountdown = (sec) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   };
 
   return (
     <div className="modal-backdrop" onClick={() => setIsSleepTimerModalOpen(false)}>
-      <div
-        className="modal-content sketch-card sleep-timer-modal"
-        onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: '440px', width: '90%', padding: '22px' }}
-      >
-        {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '14px', borderBottom: '2px solid var(--paper-border)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ background: '#8b5cf6', color: '#fff', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Moon size={18} />
+      <div className="studio-modal" style={{ maxWidth: '400px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="studio-modal-header">
+          <div className="studio-modal-title-group">
+            <div className="studio-modal-icon">
+              <Moon size={17} />
             </div>
             <div>
-              <h2 className="sketch-font-hand" style={{ margin: 0, fontSize: '1.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                Sleep Timer
-              </h2>
-              <span className="sketch-font-mono" style={{ fontSize: '0.8rem', color: 'var(--graphite-muted)' }}>
-                Auto-Fade & Rest Mode
+              <h2 style={{ fontSize: '15px', fontWeight: 600 }}>Sleep Timer</h2>
+              <span className="tabular-mono" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                SMOOTH FADE-OUT & PAUSE
               </span>
             </div>
           </div>
-          <button className="btn-icon" onClick={() => setIsSleepTimerModalOpen(false)} aria-label="Close Timer">
-            <X size={18} />
+          <button type="button" className="studio-icon-btn" onClick={() => setIsSleepTimerModalOpen(false)} aria-label="Close">
+            <X size={16} />
           </button>
         </div>
 
-        {/* Active Countdown Card */}
         {sleepTimer.active && (
-          <div
-            className="sketch-card"
-            style={{
-              margin: '18px 0',
-              padding: '16px',
-              background: 'rgba(139, 92, 246, 0.1)',
-              border: '1.5px solid #8b5cf6',
-              textAlign: 'center'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: '#8b5cf6' }}>
-              <Clock size={18} />
-              <span className="sketch-font-mono" style={{ fontSize: '0.85rem', fontWeight: 600 }}>
-                {sleepTimer.pauseAtSongEnd ? 'Pauses at end of track' : 'Time Remaining'}
-              </span>
+          <div className="studio-card" style={{ padding: '14px', marginBottom: '14px', textAlign: 'center', borderColor: 'var(--accent-signal)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', color: 'var(--accent-signal)', fontSize: '12px', fontWeight: 600 }}>
+              <Clock size={14} />
+              <span>{sleepTimer.pauseAtSongEnd ? 'Stopping after current track' : 'Countdown active'}</span>
             </div>
-
             {!sleepTimer.pauseAtSongEnd && (
-              <div className="sketch-font-mono" style={{ fontSize: '2.4rem', fontWeight: 'bold', margin: '8px 0', color: '#8b5cf6' }}>
+              <div className="tabular-mono" style={{ fontSize: '28px', fontWeight: 700, margin: '6px 0' }}>
                 {formatCountdown(sleepTimer.remainingSeconds)}
               </div>
             )}
-
-            <button
-              className="sketch-btn"
-              onClick={clearSleepTimer}
-              style={{ marginTop: '8px', color: '#ef4444', borderColor: '#ef4444', fontSize: '0.85rem' }}
-            >
-              Turn Off Timer
+            <button type="button" className="studio-btn" onClick={clearSleepTimer} style={{ height: '28px', fontSize: '12px', color: 'var(--accent-like)' }}>
+              Cancel Timer
             </button>
           </div>
         )}
 
-        {/* Presets List */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: sleepTimer.active ? '10px' : '18px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           {presets.map((item) => {
-            const isSelected =
-              sleepTimer.active &&
-              (item.value === -1 ? sleepTimer.pauseAtSongEnd : sleepTimer.initialMinutes === item.value);
-
+            const isSelected = sleepTimer.active && (item.value === -1 ? sleepTimer.pauseAtSongEnd : sleepTimer.initialMinutes === item.value);
             return (
               <button
                 key={item.label}
-                className={`sketch-card ${isSelected ? 'selected-preset' : ''}`}
+                type="button"
                 onClick={() => {
                   startSleepTimer(item.value);
                   setIsSleepTimerModalOpen(false);
@@ -110,26 +81,26 @@ export default function SleepTimerModal() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '12px 16px',
-                  background: isSelected ? 'rgba(139, 92, 246, 0.18)' : 'rgba(255, 255, 255, 0.03)',
-                  border: isSelected ? '1.5px solid #8b5cf6' : '1px solid rgba(255, 255, 255, 0.08)',
-                  cursor: 'pointer',
-                  textAlign: 'left'
+                  padding: '10px 14px',
+                  borderRadius: '8px',
+                  background: isSelected ? 'var(--accent-signal-soft)' : 'var(--bg-surface)',
+                  border: `1px solid ${isSelected ? 'var(--accent-signal)' : 'var(--border-subtle)'}`,
+                  color: 'var(--text-primary)',
+                  fontSize: '13.5px',
+                  fontWeight: isSelected ? 600 : 500,
+                  cursor: 'pointer'
                 }}
               >
-                <span className="sketch-font-hand" style={{ fontSize: '1.15rem', color: isSelected ? '#8b5cf6' : 'var(--graphite-main)' }}>
-                  {item.label}
-                </span>
-                {isSelected && <Check size={18} color="#8b5cf6" />}
+                <span>{item.label}</span>
+                {isSelected && <Check size={15} color="var(--accent-signal)" />}
               </button>
             );
           })}
         </div>
 
-        {/* Note */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '16px', color: 'var(--graphite-muted)', fontSize: '0.78rem' }}>
-          <VolumeX size={14} />
-          <span>Fades out volume smoothly before stopping playback.</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '14px', color: 'var(--text-muted)', fontSize: '12px' }}>
+          <SpeakerSlash size={13} />
+          <span>Volume fades gradually over 3 seconds before stopping.</span>
         </div>
       </div>
     </div>

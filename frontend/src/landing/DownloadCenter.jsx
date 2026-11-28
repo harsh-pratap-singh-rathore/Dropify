@@ -25,13 +25,13 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
       installer: {
         filename: 'Dropify Setup 3.0.0-beta.1.exe',
         sizeFormatted: '405.1 MB',
-        sha256: '8D86741E14F851AB487E0CD20BF44EBC6881578CED6EF5BB17BB477F75182D33',
+        sha256: 'C4E8C80A2A49D14C519C67569FAB6E8DA0D5D62563D57DD34A6B3F927E928D5D',
         downloadUrl: 'https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.0.0-beta.1/Dropify-Setup-3.0.0-beta.1.exe'
       },
       portable: {
         filename: 'Dropify-Portable-3.0.0-beta.1.exe',
         sizeFormatted: '266.9 MB',
-        sha256: '7192034CB7C349095CEBA6CA0EECA1B32DF257AD292A928F31395F94A7E399F6',
+        sha256: '1DC562905D343B54503D726E852AD1EE12D2CE2BEB35AD40FBBF053CB3969EFE',
         downloadUrl: 'https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.0.0-beta.1/Dropify-Portable-3.0.0-beta.1.exe'
       },
       minOs: 'Windows 10 / 11 (64-bit)'
@@ -244,12 +244,12 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
               <div className="download-platform-icon windows">
                 <Monitor size={32} />
               </div>
-              <span className="download-version-pill">v{releaseInfo.windows.version} • LIQUID GLASS BETA</span>
+            <span className="download-version-pill">v{releaseInfo.windows.version} • ANODIZED STUDIO</span>
             </div>
 
             <h3 className="download-card-title">Dropify for Windows PC (v3.0 Beta)</h3>
             <p className="download-card-desc">
-              Redesigned with the Atelier Slate &amp; Liquid Glass Beta theme: 360° Rotary Dial, Dynamic Island Notch, Platinum Mist light mode, 10-band DSP EQ, and drag-to-reorder queue.
+              A–Z desktop-native 3-pane Anodized Studio interface with persistent sidebar rail, collapsible Queue/Lyrics inspector, 10-band EQ, Dynamic Island HUD, and zero AI clutter.
             </p>
 
             <div className="download-specs-table">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Dna, Disc, User, Calendar, ExternalLink, Sparkles } from 'lucide-react';
+import { X, Dna, Disc, User, Calendar, ArrowSquareOut, Info } from '@phosphor-icons/react';
 import { usePlayer } from '../context/PlayerContext';
 
 export default function SongDnaModal() {
@@ -9,121 +9,81 @@ export default function SongDnaModal() {
 
   return (
     <div className="modal-backdrop" onClick={() => setIsDnaOpen(false)}>
-      <div
-        className="modal-content sketch-card song-dna-modal"
-        onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: '640px', width: '92%', maxHeight: '88vh', overflowY: 'auto' }}
-      >
-        {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '16px', borderBottom: '2px solid var(--paper-border)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ background: '#ef4444', color: '#fff', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Dna size={18} />
+      <div className="studio-modal" style={{ maxWidth: '580px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="studio-modal-header">
+          <div className="studio-modal-title-group">
+            <div className="studio-modal-icon">
+              <Dna size={17} />
             </div>
             <div>
-              <h2 className="sketch-font-hand" style={{ margin: 0, fontSize: '1.6rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                Song DNA
-                <span className="sketch-badge" style={{ fontSize: '0.75rem', background: 'var(--highlighter-yellow)', color: '#000' }}>Backstory</span>
-              </h2>
-              <span className="sketch-font-mono" style={{ fontSize: '0.8rem', color: 'var(--graphite-muted)' }}>
-                Genius & Wikipedia Acoustic Backstory
+              <h2 style={{ fontSize: '15px', fontWeight: 600 }}>Track Liner Notes & DNA</h2>
+              <span className="tabular-mono" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                CREDITS, MEANING & ARCHIVE CONTEXT
               </span>
             </div>
           </div>
-          <button className="btn-icon" onClick={() => setIsDnaOpen(false)} aria-label="Close DNA">
-            <X size={18} />
+          <button type="button" className="studio-icon-btn" onClick={() => setIsDnaOpen(false)} aria-label="Close">
+            <X size={16} />
           </button>
         </div>
 
-        {/* Content */}
         {isLoadingDna ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px' }}>
-            <div className="animate-sketch-wobble" style={{ display: 'inline-block', padding: '12px 28px', background: 'var(--highlighter-yellow)', border: '2px solid var(--paper-border)', borderRadius: 'var(--sketch-radius-pill)' }}>
-              <span className="sketch-font-hand" style={{ fontSize: '1.2rem', fontWeight: 600 }}>Uncovering Track DNA...</span>
-            </div>
-            <p className="sketch-font-mono" style={{ fontSize: '0.85rem', color: 'var(--graphite-muted)', marginTop: '12px' }}>
-              Querying crowd-sourced annotations and encyclopedia archives...
-            </p>
+          <div style={{ padding: '48px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '13.5px' }}>
+            Loading track annotations and artist biography...
           </div>
         ) : dnaData ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '18px' }}>
-            {/* Track Info Card */}
-            <div className="sketch-card" style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '16px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                {currentSong?.thumbnailHigh || currentSong?.thumbnail ? (
-                  <img
-                    src={currentSong.thumbnailHigh || currentSong.thumbnail}
-                    alt={dnaData.title}
-                    style={{ width: '64px', height: '64px', borderRadius: '8px', objectFit: 'cover', border: '1.5px solid var(--paper-border)' }}
-                  />
-                ) : (
-                  <div style={{ width: '64px', height: '64px', borderRadius: '8px', background: 'var(--paper-border)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Disc size={28} />
-                  </div>
-                )}
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <h3 className="sketch-font-hand" style={{ margin: 0, fontSize: '1.35rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {dnaData.title}
-                  </h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px', flexWrap: 'wrap' }}>
-                    <span className="sketch-font-mono" style={{ fontSize: '0.85rem', color: '#ef4444', fontWeight: 600 }}>
-                      {dnaData.artist}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div className="studio-card" style={{ padding: '14px', display: 'flex', alignItems: 'center', gap: '14px' }}>
+              {currentSong?.thumbnailHigh || currentSong?.thumbnail ? (
+                <img
+                  src={currentSong.thumbnailHigh || currentSong.thumbnail}
+                  alt={dnaData.title}
+                  style={{ width: '58px', height: '58px', borderRadius: '6px', objectFit: 'cover', flexShrink: 0 }}
+                />
+              ) : (
+                <div style={{ width: '58px', height: '58px', borderRadius: '6px', background: 'var(--bg-surface-elevated)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Disc size={24} color="var(--text-muted)" />
+                </div>
+              )}
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: '15px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {dnaData.title}
+                </div>
+                <div style={{ fontSize: '13px', color: 'var(--accent-signal)', fontWeight: 500 }}>{dnaData.artist}</div>
+                <div style={{ display: 'flex', gap: '8px', marginTop: '4px', fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                  {dnaData.album && <span>{dnaData.album}</span>}
+                  {dnaData.releaseDate && (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <Calendar size={11} /> {dnaData.releaseDate}
                     </span>
-                    {dnaData.album && (
-                      <span className="sketch-badge" style={{ fontSize: '0.75rem' }}>
-                        <Disc size={10} style={{ marginRight: '4px' }} />
-                        {dnaData.album}
-                      </span>
-                    )}
-                    {dnaData.releaseDate && (
-                      <span className="sketch-badge" style={{ fontSize: '0.75rem' }}>
-                        <Calendar size={10} style={{ marginRight: '4px' }} />
-                        {dnaData.releaseDate}
-                      </span>
-                    )}
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
 
-            {/* About the Song */}
-            <div className="sketch-card" style={{ padding: '16px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                <Sparkles size={16} color="#ef4444" />
-                <h4 className="sketch-font-hand" style={{ margin: 0, fontSize: '1.2rem', color: '#ef4444' }}>
-                  About the Song
-                </h4>
+            <div className="studio-card" style={{ padding: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <Info size={14} /> About the Track
               </div>
-              <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: '1.6', color: 'var(--graphite-main)', whiteSpace: 'pre-line' }}>
+              <p style={{ fontSize: '13.5px', lineHeight: 1.6, color: 'var(--text-primary)', whiteSpace: 'pre-line' }}>
                 {dnaData.meaning}
               </p>
             </div>
 
-            {/* About the Artist */}
-            <div className="sketch-card" style={{ padding: '16px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                <User size={16} color="#3b82f6" />
-                <h4 className="sketch-font-hand" style={{ margin: 0, fontSize: '1.2rem', color: '#3b82f6' }}>
-                  About the Artist
-                </h4>
+            <div className="studio-card" style={{ padding: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <User size={14} /> About the Artist
               </div>
-              <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: '1.6', color: 'var(--graphite-main)', whiteSpace: 'pre-line' }}>
+              <p style={{ fontSize: '13.5px', lineHeight: 1.6, color: 'var(--text-primary)', whiteSpace: 'pre-line' }}>
                 {dnaData.bio}
               </p>
             </div>
 
-            {/* External Links */}
             {dnaData.geniusUrl && (
-              <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '6px' }}>
-                <a
-                  href={dnaData.geniusUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="sketch-btn"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem' }}
-                >
-                  <span>View on Genius</span>
-                  <ExternalLink size={14} />
+              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <a href={dnaData.geniusUrl} target="_blank" rel="noreferrer" className="studio-btn" style={{ textDecoration: 'none' }}>
+                  <span>Open on Genius</span>
+                  <ArrowSquareOut size={14} />
                 </a>
               </div>
             )}

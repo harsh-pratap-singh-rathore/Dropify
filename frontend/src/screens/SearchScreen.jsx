@@ -1,18 +1,21 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Search, Music, X, TrendingUp, Sparkles, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+  MagnifyingGlass,
+  Play,
+  Heart,
+  X
+} from '@phosphor-icons/react';
 import TrackCard from '../components/TrackCard';
 import { usePlayer } from '../context/PlayerContext';
 import { apiUrl } from '../config';
 
-const CHIPS = [
+const GENRE_FILTERS = [
   'Top Hits 2026',
   'Acoustic Chill',
-  'Deep Bass',
-  'Lo-Fi Chill',
-  'Indie Pop',
   'Deep Focus',
+  'Lo-Fi Beats',
+  'Indie Pop',
   'Synthwave',
-  'Phonk',
   'Bollywood Acoustic'
 ];
 
@@ -21,64 +24,23 @@ export default function SearchScreen({ initialQuery = '' }) {
   const [activeChip, setActiveChip] = useState('');
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [suggestions, setSuggestions] = useState([]);
-  const [showSuggestions, setShowSuggestions] = useState(false);
-  const debounceTimerRef = useRef(null);
-  const containerRef = useRef(null);
-  const { playSong } = usePlayer();
 
-  const executeSearch = (searchTerm) => {
-    if (!searchTerm || !searchTerm.trim()) return;
+  const { playSong, toggleLike, likedSongIds, currentSong } = usePlayer();
+
+  const executeSearch = (term) => {
+    if (!term || !term.trim()) return;
     setIsLoading(true);
-    setShowSuggestions(false);
-    fetch(apiUrl(`/api/search?q=${encodeURIComponent(searchTerm.trim())}`))
+    fetch(apiUrl(`/api/search?q=${encodeURIComponent(term.trim())}`))
       .then((res) => res.json())
       .then((data) => {
         setResults(Array.isArray(data) ? data : []);
         setIsLoading(false);
       })
-      .catch((err) => {
-        console.error('Search error:', err);
+      .catch(() => {
         setResults([]);
         setIsLoading(false);
       });
   };
-
-  // Live autocomplete suggestions fetcher
-  useEffect(() => {
-    if (debounceTimerRef.current) {
-      clearTimeout(debounceTimerRef.current);
-    }
-
-    if (!query.trim() || query.trim().length < 2) {
-      setSuggestions([]);
-      return;
-    }
-
-    debounceTimerRef.current = setTimeout(() => {
-      fetch(apiUrl(`/api/suggest?q=${encodeURIComponent(query.trim())}`))
-        .then((res) => res.json())
-        .then((items) => {
-          setSuggestions(Array.isArray(items) ? items.slice(0, 8) : []);
-        })
-        .catch(() => setSuggestions([]));
-    }, 150);
-
-    return () => {
-      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
-    };
-  }, [query]);
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setShowSuggestions(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   useEffect(() => {
     if (initialQuery) {
@@ -87,86 +49,59 @@ export default function SearchScreen({ initialQuery = '' }) {
     }
   }, [initialQuery]);
 
-  const handleChipClick = (chip) => {
-    setActiveChip(chip);
-    setQuery(chip);
-    executeSearch(chip);
-  };
-
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    executeSearch(query);
-  };
-
-  const handleSuggestionClick = (suggestText) => {
-    setQuery(suggestText);
-    executeSearch(suggestText);
-  };
+  const topResult = results[0] || null;
+  const topSongs = results.slice(1, 5);
+  const remainingResults = results.slice(5);
 
   return (
-    <div className="search-screen" ref={containerRef}>
-      <div className="search-header-area">
-        <form onSubmit={handleFormSubmit} className="search-main-input-wrapper sketch-card" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 20px', borderRadius: 'var(--sketch-radius-pill)' }}>
-          <Search size={22} className="search-icon-lg" />
-          <input
-            type="text"
-            placeholder="Search songs, artists, albums, or lyrics..."
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setShowSuggestions(true);
-            }}
-            onFocus={() => {
-              if (suggestions.length > 0) setShowSuggestions(true);
-            }}
-            className="search-main-input"
-            style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--graphite-main)' }}
-          />
-          {query && (
-            <button
-              type="button"
-              className="search-clear-btn"
-              onClick={() => {
-                setQuery('');
-                setSuggestions([]);
-              }}
-              title="Clear search"
-              style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--graphite-muted)' }}
-            >
-              <X size={18} />
-            </button>
-          )}
-          <button type="submit" className="sketch-btn sketch-btn-primary">
+    <div>
+      {/* Search Bar & Filter Pills */}
+      <div className="studio-page-header" style={{ marginBottom: '20px' }}>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            executeSearch(query);
+          }}
+          style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: '1 1 320px', maxWidth: '480px' }}
+        >
+          <div className="studio-omnibox" style={{ height: '36px' }}>
+            <MagnifyingGlass size={16} color="var(--text-muted)" />
+            <input
+              type="text"
+              placeholder="Search tracks, artists, albums..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            {query && (
+              <button
+                type="button"
+                className="studio-icon-btn"
+                style={{ width: '24px', height: '24px' }}
+                onClick={() => {
+                  setQuery('');
+                  setResults([]);
+                }}
+              >
+                <X size={13} />
+              </button>
+            )}
+          </div>
+          <button type="submit" className="studio-btn studio-btn-primary" style={{ height: '36px' }}>
             Search
           </button>
-
-          {/* Live Autocomplete Suggestions Overlay */}
-          {showSuggestions && suggestions.length > 0 && (
-            <div className="suggestions-dropdown" style={{ top: 'calc(100% + 12px)' }}>
-              <div style={{ padding: '4px 10px 8px', fontSize: '0.8rem', color: 'var(--graphite-muted)', fontFamily: 'var(--font-mono)' }}>
-                QUICK SUGGESTIONS:
-              </div>
-              {suggestions.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="suggestion-item"
-                  onClick={() => handleSuggestionClick(item)}
-                >
-                  <Search size={15} />
-                  <span>{item}</span>
-                  <ArrowRight size={14} style={{ marginLeft: 'auto', opacity: 0.5 }} />
-                </div>
-              ))}
-            </div>
-          )}
         </form>
 
-        <div className="category-chips-row" style={{ marginTop: '14px' }}>
-          {CHIPS.map((chip) => (
+        <div className="mood-segment-row">
+          {GENRE_FILTERS.map((chip) => (
             <button
               key={chip}
-              className={`category-chip ${activeChip === chip ? 'active' : ''}`}
-              onClick={() => handleChipClick(chip)}
+              type="button"
+              className={`mood-segment-btn ${activeChip === chip ? 'active' : ''}`}
+              onClick={() => {
+                setActiveChip(chip);
+                setQuery(chip);
+                executeSearch(chip);
+              }}
             >
               {chip}
             </button>
@@ -175,33 +110,118 @@ export default function SearchScreen({ initialQuery = '' }) {
       </div>
 
       {isLoading ? (
-        <div className="search-loading" style={{ textAlign: 'center', padding: '60px 20px', fontFamily: 'var(--font-body)', fontSize: '1.2rem', color: '#FF3366' }}>
-          <div style={{ display: 'inline-block', padding: '8px 24px', background: 'rgba(255, 51, 102, 0.1)', border: '1px solid rgba(255, 51, 102, 0.3)', borderRadius: '9999px', boxShadow: '0 0 16px rgba(255, 51, 102, 0.2)' }}>
-            Curating results from audio catalog...
-          </div>
+        <div style={{ padding: '48px 0', color: 'var(--text-muted)', fontSize: '13.5px' }}>
+          Searching catalog...
         </div>
       ) : results.length > 0 ? (
-        <div className="search-results-section">
-          <div className="section-title-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '18px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px' }}>
-            <Music size={22} color="#FF3366" />
-            <h2 className="sketch-font-title" style={{ fontSize: '1.6rem' }}>Search Results ({results.length})</h2>
-          </div>
-          <div className="shelf-grid">
-            {results.map((track) => (
-              <TrackCard
-                key={track.id}
-                song={track}
-                onPlay={(t) => playSong(t)}
-                queueContext={results}
-              />
-            ))}
-          </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+          {/* Top Result + Top 4 Songs Desktop Split */}
+          {topResult && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(260px, 320px) 1fr', gap: '20px', alignItems: 'stretch' }}>
+              <div
+                className="studio-card"
+                onClick={() => playSong(topResult)}
+                style={{ padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '14px', cursor: 'pointer' }}
+              >
+                <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+                  Top Match
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                  <img
+                    src={topResult.thumbnailHigh || topResult.thumbnail || `https://i.ytimg.com/vi/${topResult.id}/hqdefault.jpg`}
+                    alt={topResult.title}
+                    style={{ width: '88px', height: '88px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }}
+                  />
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {topResult.title}
+                    </div>
+                    <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>{topResult.artist}</div>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <button type="button" className="studio-btn studio-btn-primary" style={{ height: '32px' }}>
+                    <Play size={13} weight="fill" />
+                    <span>Play Now</span>
+                  </button>
+                </div>
+              </div>
+
+              {topSongs.length > 0 && (
+                <div className="studio-track-table">
+                  {topSongs.map((track, idx) => {
+                    const isCurrent = currentSong?.id === track.id;
+                    const isLiked = likedSongIds.has(track.id);
+                    return (
+                      <div
+                        key={track.id}
+                        className={`studio-table-row ${isCurrent ? 'is-current' : ''}`}
+                        style={{ gridTemplateColumns: '28px 42px 1fr 60px 40px' }}
+                        onClick={() => playSong(track)}
+                      >
+                        <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{idx + 1}</span>
+                        <img src={track.thumbnail || `https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`} alt={track.title} className="studio-table-thumb" />
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: isCurrent ? 'var(--accent-signal)' : 'var(--text-primary)' }}>
+                            {track.title}
+                          </div>
+                          <div style={{ fontSize: '12px', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {track.artist}
+                          </div>
+                        </div>
+                        <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'right' }}>
+                          {track.durationFormatted || '3:30'}
+                        </span>
+                        <button
+                          type="button"
+                          className="studio-icon-btn"
+                          style={{ width: '28px', height: '28px' }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleLike(track);
+                          }}
+                        >
+                          <Heart size={14} weight={isLiked ? 'fill' : 'regular'} color={isLiked ? 'var(--accent-like)' : 'currentColor'} />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Full Catalog Grid */}
+          {remainingResults.length > 0 && (
+            <section>
+              <div className="studio-shelf-header">
+                <div className="studio-shelf-title-wrap">
+                  <h2 className="studio-shelf-title">All Matches</h2>
+                  <span className="studio-shelf-meta">{results.length} results</span>
+                </div>
+              </div>
+              <div className="studio-grid">
+                {remainingResults.map((track) => (
+                  <TrackCard
+                    key={track.id}
+                    song={track}
+                    onPlay={(t) => playSong(t)}
+                    queueContext={results}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       ) : (
-        <div className="library-empty-state sketch-card">
-          <TrendingUp size={48} style={{ color: '#FF3366' }} />
-          <h3 className="sketch-font-title">Explore &amp; Discover Music</h3>
-          <p className="sketch-font-hand">Type any track or singer name, or click one of the quick genre chips above.</p>
+        <div className="studio-card" style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--text-muted)' }}>
+          <MagnifyingGlass size={32} style={{ marginBottom: '10px', opacity: 0.5 }} />
+          <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>
+            Search the catalog
+          </div>
+          <div style={{ fontSize: '13px' }}>
+            Type a track title or artist name above, or pick a curated category.
+          </div>
         </div>
       )}
     </div>

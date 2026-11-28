@@ -1,11 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Sparkles, Play, Flame, Disc3, Zap, Clock, ChevronLeft, ChevronRight, RotateCw, Compass } from 'lucide-react';
+import {
+  Play,
+  Pause,
+  CaretLeft,
+  CaretRight,
+  ArrowsClockwise,
+  SunHorizon,
+  Lightning,
+  MoonStars,
+  Waveform
+} from '@phosphor-icons/react';
 import TrackCard from '../components/TrackCard';
 import { usePlayer } from '../context/PlayerContext';
 import { apiUrl } from '../config';
 
 const CLIENT_FALLBACK_SECTIONS = {
-  'Global Hit Chartbusters': [
+  'Essential Rotation': [
     {
       id: 'BddP6PYo2gs',
       title: 'Kesariya - Brahmāstra',
@@ -34,7 +44,7 @@ const CLIENT_FALLBACK_SECTIONS = {
       thumbnailHigh: 'https://i.ytimg.com/vi/34Na4j8AVgA/hqdefault.jpg'
     }
   ],
-  'Acoustic Soul & Unplugged': [
+  'Acoustic Sessions': [
     {
       id: 'JGwWNGJdvx8',
       title: 'Shape of You',
@@ -54,7 +64,7 @@ const CLIENT_FALLBACK_SECTIONS = {
       thumbnailHigh: 'https://i.ytimg.com/vi/cl0a3i2wFcc/hqdefault.jpg'
     }
   ],
-  'Bollywood & Desi Melodies': [
+  'Midnight Favorites': [
     {
       id: '7-x3uDFvHf4',
       title: 'Apna Bana Le - Bhediya',
@@ -79,64 +89,28 @@ const CLIENT_FALLBACK_SECTIONS = {
 function ShelfSection({ sectionTitle, tracks, onPlayTrack }) {
   const rowRef = useRef(null);
 
-  const scrollLeft = () => {
-    if (rowRef.current) {
-      rowRef.current.scrollBy({ left: -380, behavior: 'smooth' });
-    }
+  const scrollBy = (offset) => {
+    rowRef.current?.scrollBy({ left: offset, behavior: 'smooth' });
   };
-
-  const scrollRight = () => {
-    if (rowRef.current) {
-      rowRef.current.scrollBy({ left: 380, behavior: 'smooth' });
-    }
-  };
-
-  const titleLower = sectionTitle.toLowerCase();
-  let icon = <Flame size={20} className="icon-glow" style={{ color: 'var(--pop-crimson)' }} />;
-  let badgeColor = 'var(--pop-crimson)';
-
-  if (titleLower.includes('recent')) {
-    icon = <Clock size={20} style={{ color: 'var(--pop-cyan)' }} />;
-    badgeColor = 'var(--pop-cyan)';
-  } else if (titleLower.includes('lo-fi') || titleLower.includes('night') || titleLower.includes('sleep') || titleLower.includes('doodle')) {
-    icon = <Disc3 size={20} style={{ color: 'var(--pop-violet)' }} />;
-    badgeColor = 'var(--pop-violet)';
-  } else if (titleLower.includes('acoustic') || titleLower.includes('soul') || titleLower.includes('unplugged') || titleLower.includes('guitar')) {
-    icon = <Sparkles size={20} style={{ color: 'var(--pop-amber)' }} />;
-    badgeColor = 'var(--pop-amber)';
-  } else if (titleLower.includes('energy') || titleLower.includes('anthem') || titleLower.includes('workout') || titleLower.includes('heat')) {
-    icon = <Zap size={20} style={{ color: 'var(--pop-crimson)' }} />;
-    badgeColor = 'var(--pop-crimson)';
-  } else if (titleLower.includes('sunset') || titleLower.includes('golden') || titleLower.includes('chill') || titleLower.includes('roadtrip')) {
-    icon = <Compass size={20} style={{ color: 'var(--pop-cyan)' }} />;
-    badgeColor = 'var(--pop-cyan)';
-  } else if (titleLower.includes('desi') || titleLower.includes('bollywood') || titleLower.includes('punjabi') || titleLower.includes('sufi')) {
-    icon = <Flame size={20} className="icon-glow" style={{ color: 'var(--pop-crimson)' }} />;
-    badgeColor = 'var(--pop-crimson)';
-  } else if (titleLower.includes('synthwave') || titleLower.includes('retro') || titleLower.includes('neon') || titleLower.includes('chart') || titleLower.includes('top') || titleLower.includes('global')) {
-    icon = <Disc3 size={20} style={{ color: 'var(--pop-violet)' }} />;
-    badgeColor = 'var(--pop-violet)';
-  }
 
   return (
-    <div className="home-shelf">
-      <div className="shelf-header">
-        <div className="shelf-title-row">
-          {icon}
-          <h2 className="shelf-title sketch-font-title">{sectionTitle}</h2>
-          <span className="shelf-count" style={{ borderColor: badgeColor }}>{tracks.length} tracks</span>
+    <section className="studio-shelf">
+      <div className="studio-shelf-header">
+        <div className="studio-shelf-title-wrap">
+          <h2 className="studio-shelf-title">{sectionTitle}</h2>
+          <span className="studio-shelf-meta">{tracks.length} tracks</span>
         </div>
-        <div className="shelf-scroll-controls">
-          <button className="shelf-nav-btn" onClick={scrollLeft} aria-label="Scroll left" title="Scroll left">
-            <ChevronLeft size={18} />
+        <div style={{ display: 'flex', gap: '4px' }}>
+          <button type="button" className="studio-icon-btn" onClick={() => scrollBy(-400)} aria-label="Scroll left">
+            <CaretLeft size={16} />
           </button>
-          <button className="shelf-nav-btn" onClick={scrollRight} aria-label="Scroll right" title="Scroll right">
-            <ChevronRight size={18} />
+          <button type="button" className="studio-icon-btn" onClick={() => scrollBy(400)} aria-label="Scroll right">
+            <CaretRight size={16} />
           </button>
         </div>
       </div>
 
-      <div className="shelf-row" ref={rowRef}>
+      <div className="studio-shelf-row" ref={rowRef}>
         {tracks.map((track) => (
           <TrackCard
             key={track.id}
@@ -146,16 +120,16 @@ function ShelfSection({ sectionTitle, tracks, onPlayTrack }) {
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
-function getCircadianInfo() {
+function getGreetingText() {
   const h = new Date().getHours();
-  if (h >= 5 && h < 12) return { greeting: 'Good Morning', moment: 'Morning Momentum ☕', mood: 'morning' };
-  if (h >= 12 && h < 17) return { greeting: 'Good Afternoon', moment: 'Deep Focus Flow ⚡', mood: 'afternoon' };
-  if (h >= 17 && h < 21) return { greeting: 'Good Evening', moment: 'Golden Hour Sunset 🌅', mood: 'evening' };
-  return { greeting: 'Late Night Notes', moment: 'Midnight Lo-Fi Chill 🌙', mood: 'night' };
+  if (h >= 5 && h < 12) return 'Good morning';
+  if (h >= 12 && h < 17) return 'Good afternoon';
+  if (h >= 17 && h < 21) return 'Good evening';
+  return 'Late night listening';
 }
 
 export default function HomeScreen({ onNavigateTaste }) {
@@ -163,8 +137,7 @@ export default function HomeScreen({ onNavigateTaste }) {
   const [isLoading, setIsLoading] = useState(false);
   const [activeMood, setActiveMood] = useState('all');
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const { playSong, currentSong, isPlaying, recentlyPlayed } = usePlayer();
-  const circadian = getCircadianInfo();
+  const { playSong, togglePlayPause, currentSong, isPlaying, recentlyPlayed } = usePlayer();
 
   const fetchFeed = (mood = null, refresh = false) => {
     if (refresh) setIsRefreshing(true);
@@ -173,7 +146,7 @@ export default function HomeScreen({ onNavigateTaste }) {
     const params = new URLSearchParams();
     if (mood && mood !== 'all') params.append('mood', mood);
     if (refresh) params.append('refresh', 'true');
-    params.append('_t', Date.now().toString()); // Cache buster
+    params.append('_t', Date.now().toString());
 
     fetch(apiUrl(`/api/home?${params.toString()}`))
       .then((res) => {
@@ -187,7 +160,7 @@ export default function HomeScreen({ onNavigateTaste }) {
         setIsLoading(false);
         setIsRefreshing(false);
       })
-      .catch((err) => {
+      .catch(() => {
         setIsLoading(false);
         setIsRefreshing(false);
       });
@@ -202,91 +175,97 @@ export default function HomeScreen({ onNavigateTaste }) {
     fetchFeed(moodKey, true);
   };
 
-  const handlePlayTrack = (track) => {
-    playSong(track);
-  };
-
   const MOOD_FILTERS = [
-    { id: 'all', label: 'All Mixes' },
-    { id: 'morning', label: 'Morning Coffee ☕' },
-    { id: 'afternoon', label: 'Focus Flow ⚡' },
-    { id: 'evening', label: 'Sunset Chill 🌅' },
-    { id: 'night', label: 'Midnight Lo-Fi 🌙' }
+    { id: 'all', label: 'All Mixes', icon: Waveform },
+    { id: 'morning', label: 'Morning Focus', icon: SunHorizon },
+    { id: 'afternoon', label: 'Deep Work', icon: Lightning },
+    { id: 'evening', label: 'Evening Chill', icon: MoonStars },
+    { id: 'night', label: 'Late Night', icon: MoonStars }
   ];
 
+  // Top Quick-Resume tiles (from recentlyPlayed or first section)
+  const fallbackPool = Object.values(sections).flat().filter(Boolean);
+  const quickResumeTracks = (recentlyPlayed?.length > 0 ? recentlyPlayed : fallbackPool).slice(0, 6);
+
   return (
-    <div className="home-screen">
-      {/* Translucent Hero Banner with Circadian Intelligence */}
-      <div className="hero-banner sketch-card">
-        <div className="hero-content">
-          <div className="hero-badge">
-            <Sparkles size={16} />
-            <span>Echo Brain • {circadian.moment}</span>
-          </div>
-          <h1 className="hero-title sketch-font-title">{circadian.greeting}! Welcome to Dropify Liquid Space</h1>
-          <p className="hero-desc sketch-font-hand">
-            Stream millions of tracks tailored to your circadian mood with studio 10-band DSP EQ,
-            synchronized high-fidelity lyrics, and liquid dynamic island controls.
-          </p>
+    <div>
+      {/* Clean Page Header & Mood Segments */}
+      <div className="studio-page-header">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <h1 className="studio-page-title">{getGreetingText()}</h1>
+          <button
+            type="button"
+            className="studio-btn"
+            style={{ height: '28px', padding: '0 10px', fontSize: '12px' }}
+            onClick={onNavigateTaste}
+          >
+            <Play size={12} weight="fill" />
+            <span>Taste Mix</span>
+          </button>
+        </div>
 
-          <div className="hero-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-            <button className="sketch-btn sketch-btn-primary" onClick={onNavigateTaste}>
-              <Play size={18} fill="#000000" color="#000000" />
-              <span>Open Taste Mix</span>
-            </button>
-
-            <button
-              className="sketch-btn"
-              onClick={() => fetchFeed(activeMood, true)}
-              disabled={isRefreshing}
-              title="Generate a brand new set of suggestions from Echo Music catalog"
-            >
-              <RotateCw size={16} className={isRefreshing ? 'spin-icon' : ''} />
-              <span>{isRefreshing ? 'Curating New Mix...' : 'Re-roll Suggestions'}</span>
-            </button>
-          </div>
+        <div className="mood-segment-row">
+          {MOOD_FILTERS.map((m) => {
+            const IconComp = m.icon;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                className={`mood-segment-btn ${activeMood === m.id ? 'active' : ''}`}
+                onClick={() => handleMoodSelect(m.id)}
+              >
+                <IconComp size={13} weight={activeMood === m.id ? 'fill' : 'regular'} />
+                <span>{m.label}</span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            className="studio-icon-btn"
+            onClick={() => fetchFeed(activeMood, true)}
+            disabled={isRefreshing}
+            title="Refresh Mixes"
+          >
+            <ArrowsClockwise size={15} className={isRefreshing ? 'spin-icon' : ''} />
+          </button>
         </div>
       </div>
 
-      {/* Circadian Mood Filter Chips */}
-      <div className="mood-chips-container" style={{ display: 'flex', gap: '10px', overflowX: 'auto', padding: '4px 2px' }}>
-        {MOOD_FILTERS.map((m) => (
-          <button
-            key={m.id}
-            className={`category-chip ${activeMood === m.id ? 'active' : ''}`}
-            onClick={() => handleMoodSelect(m.id)}
-          >
-            {m.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Recently Played Shelf */}
-      {recentlyPlayed && recentlyPlayed.length > 0 && (
-        <ShelfSection
-          sectionTitle="Recently Played"
-          tracks={recentlyPlayed}
-          onPlayTrack={handlePlayTrack}
-        />
+      {/* Quick Resume Compact Tiles */}
+      {quickResumeTracks.length > 0 && (
+        <section className="quick-resume-section">
+          <div className="quick-resume-grid">
+            {quickResumeTracks.map((track) => {
+              const isCurrent = currentSong?.id === track.id;
+              return (
+                <div
+                  key={track.id}
+                  className={`quick-resume-tile ${isCurrent ? 'playing' : ''}`}
+                  onClick={() => (isCurrent ? togglePlayPause() : playSong(track))}
+                >
+                  <img
+                    src={track.thumbnail || `https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`}
+                    alt={track.title}
+                    className="quick-resume-art"
+                  />
+                  <div className="quick-resume-meta">
+                    <div className="quick-resume-title">{track.title}</div>
+                    <div className="quick-resume-artist">{track.artist}</div>
+                  </div>
+                  <div style={{ color: isCurrent ? 'var(--accent-signal)' : 'var(--text-muted)', display: 'flex', alignItems: 'center' }}>
+                    {isCurrent && isPlaying ? <Pause size={15} weight="fill" /> : <Play size={15} weight="fill" />}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       )}
 
-      {/* Dynamic Juggled Shelves Grid */}
+      {/* Editorial Shelves */}
       {isLoading ? (
-        <div className="loading-grid">
-          {[1, 2, 3].map((n) => (
-            <div key={n} className="skeleton-shelf">
-              <div className="skeleton-title shimmer"></div>
-              <div className="shelf-row">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <div key={i} className="track-card glass-card skeleton-card shimmer">
-                    <div className="card-thumb-container shimmer"></div>
-                    <div className="skeleton-line shimmer" style={{ width: '80%', height: '14px', borderRadius: '4px' }}></div>
-                    <div className="skeleton-line shimmer" style={{ width: '50%', height: '12px', borderRadius: '4px' }}></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div style={{ color: 'var(--text-muted)', fontSize: '13px', padding: '24px 0' }}>
+          Loading studio catalog...
         </div>
       ) : (
         Object.entries(sections).map(([sectionTitle, tracks]) => {
@@ -296,7 +275,7 @@ export default function HomeScreen({ onNavigateTaste }) {
               key={sectionTitle}
               sectionTitle={sectionTitle}
               tracks={tracks}
-              onPlayTrack={handlePlayTrack}
+              onPlayTrack={(t) => playSong(t)}
             />
           );
         })

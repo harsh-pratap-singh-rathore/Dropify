@@ -1,5 +1,11 @@
 import React, { useMemo } from 'react';
-import { X, Sliders, Activity, Disc, RotateCcw, Volume2, Sparkles } from 'lucide-react';
+import {
+  X,
+  SlidersHorizontal,
+  ArrowCounterClockwise,
+  WaveSine,
+  ArrowsLeftRight
+} from '@phosphor-icons/react';
 import { usePlayer } from '../context/PlayerContext';
 
 const PRESETS = {
@@ -27,36 +33,29 @@ export default function EqualizerModal() {
     setCrossfadeDuration
   } = usePlayer();
 
-  // Detect current active preset
   const activePreset = useMemo(() => {
-    for (const [name, presetGains] of Object.entries(PRESETS)) {
-      if (presetGains.every((g, i) => Math.abs(g - (eqGains[i] || 0)) < 0.1)) {
-        return name;
-      }
+    for (const [name, gains] of Object.entries(PRESETS)) {
+      if (gains.every((g, i) => Math.abs(g - (eqGains[i] || 0)) < 0.1)) return name;
     }
     return 'Custom';
   }, [eqGains]);
 
-  // Generate SVG Bézier curve points for dynamic DSP response curve
   const { curvePath, areaPath, nodePoints } = useMemo(() => {
-    const W = 520;
-    const H = 100;
-    const padX = 26;
-    const usableW = W - padX * 2;
-    const stepX = usableW / (FREQ_LABELS.length - 1);
-    const midY = H / 2; // 0 dB line
+    const W = 540;
+    const H = 110;
+    const padX = 24;
+    const stepX = (W - padX * 2) / (FREQ_LABELS.length - 1);
+    const midY = H / 2;
 
     const pts = (eqGains || []).map((gain, i) => {
       const x = padX + i * stepX;
-      // -12dB to +12dB mapped to Y
-      const clampedGain = Math.max(-12, Math.min(12, gain || 0));
-      const y = midY - (clampedGain / 12) * (midY - 10);
-      return { x, y, gain: clampedGain };
+      const clamped = Math.max(-12, Math.min(12, gain || 0));
+      const y = midY - (clamped / 12) * (midY - 12);
+      return { x, y, gain: clamped };
     });
 
     if (pts.length === 0) return { curvePath: '', areaPath: '', nodePoints: [] };
 
-    // Build smooth cubic Bézier spline
     let path = `M ${pts[0].x} ${pts[0].y}`;
     for (let i = 0; i < pts.length - 1; i++) {
       const p0 = pts[i];
@@ -66,207 +65,155 @@ export default function EqualizerModal() {
     }
 
     const area = `${path} L ${pts[pts.length - 1].x} ${H} L ${pts[0].x} ${H} Z`;
-
     return { curvePath: path, areaPath: area, nodePoints: pts };
   }, [eqGains]);
 
   if (!isEqOpen) return null;
 
-  const handleApplyPreset = (presetName) => {
-    const gains = PRESETS[presetName];
-    if (gains) {
-      gains.forEach((val, idx) => updateEqGain(idx, val));
-    }
-  };
-
-  const handleResetFlat = () => {
-    handleApplyPreset('Flat');
+  const applyPreset = (name) => {
+    const gains = PRESETS[name];
+    if (gains) gains.forEach((v, idx) => updateEqGain(idx, v));
   };
 
   return (
     <div className="modal-backdrop" onClick={() => setIsEqOpen(false)}>
-      <div className="modal-content eq-modal-content" onClick={(e) => e.stopPropagation()}>
-        <div className="washi-tape-top" />
-        
-        <div className="modal-header">
-          <div className="modal-title">
-            <Sliders size={20} />
-            <span className="sketch-font-title">10-Band Parametric DSP Engine</span>
+      <div className="studio-modal" style={{ maxWidth: '640px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="studio-modal-header">
+          <div className="studio-modal-title-group">
+            <div className="studio-modal-icon">
+              <SlidersHorizontal size={17} />
+            </div>
+            <div>
+              <h2 style={{ fontSize: '15px', fontWeight: 600 }}>10-Band Parametric DSP</h2>
+              <span className="tabular-mono" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                REAL-TIME BIQUAD PEAKING FILTER CHAIN
+              </span>
+            </div>
           </div>
-          <button className="btn-icon" onClick={() => setIsEqOpen(false)} aria-label="Close Equalizer">
-            <X size={18} />
+          <button type="button" className="studio-icon-btn" onClick={() => setIsEqOpen(false)} aria-label="Close">
+            <X size={16} />
           </button>
         </div>
 
-        {/* Master Toggle, Preset Chips & Reset */}
-        <div className="eq-top-bar">
-          <div className="toggle-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span className="label-bold sketch-font-hand">DSP Status:</span>
-              <button
-                className={`sketch-btn ${isEqualizerEnabled ? 'sketch-btn-primary' : ''}`}
-                style={{ padding: '4px 12px', fontSize: '0.9rem' }}
-                onClick={() => setIsEqualizerEnabled(!isEqualizerEnabled)}
-              >
-                {isEqualizerEnabled ? 'Active (10-Band Biquad)' : 'Bypassed'}
-              </button>
+        {/* Enable & Preset Bar */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', gap: '10px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className={`studio-toggle ${isEqualizerEnabled ? 'on' : ''}`} onClick={() => setIsEqualizerEnabled(!isEqualizerEnabled)}>
+              <div className="studio-toggle-thumb" />
             </div>
-
-            <button
-              className="sketch-btn"
-              style={{ padding: '4px 10px', fontSize: '0.85rem' }}
-              onClick={handleResetFlat}
-              title="Reset all bands to 0dB Flat"
-            >
-              <RotateCcw size={13} />
-              <span>Reset</span>
-            </button>
+            <span style={{ fontSize: '13px', fontWeight: 600 }}>
+              {isEqualizerEnabled ? 'DSP Enabled' : 'Bypassed'}
+            </span>
           </div>
 
-          <div className="presets-list" style={{ marginTop: '4px' }}>
-            {Object.keys(PRESETS).map((pName) => {
-              const isActive = activePreset === pName;
-              return (
-                <button
-                  key={pName}
-                  className={`category-chip ${isActive ? 'active' : ''}`}
-                  style={{ padding: '4px 12px', fontSize: '0.92rem' }}
-                  onClick={() => handleApplyPreset(pName)}
-                >
-                  {pName}
-                </button>
-              );
-            })}
-          </div>
+          <button type="button" className="studio-btn" style={{ height: '28px', padding: '0 10px', fontSize: '12px' }} onClick={() => applyPreset('Flat')}>
+            <ArrowCounterClockwise size={13} />
+            <span>Reset Flat</span>
+          </button>
         </div>
 
-        {/* Dynamic Interactive SVG Frequency Response Curve */}
-        <div className="eq-graph-container" style={{ position: 'relative', width: '100%', height: '110px', minHeight: '100px', flexShrink: 0, background: '#ffffff', border: '2px solid var(--paper-border)', borderRadius: '12px', overflow: 'hidden', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.05)' }}>
-          <svg
-            viewBox="0 0 520 100"
-            preserveAspectRatio="none"
-            style={{ width: '100%', height: '100%', display: 'block' }}
-          >
+        <div className="mood-segment-row" style={{ marginBottom: '14px' }}>
+          {Object.keys(PRESETS).map((name) => (
+            <button
+              key={name}
+              type="button"
+              className={`mood-segment-btn ${activePreset === name ? 'active' : ''}`}
+              onClick={() => applyPreset(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+
+        {/* Matte Studio Frequency Response Graph */}
+        <div style={{ position: 'relative', height: '112px', background: '#111215', border: '1px solid var(--border-subtle)', borderRadius: '10px', overflow: 'hidden', marginBottom: '16px' }}>
+          <svg viewBox="0 0 540 110" preserveAspectRatio="none" style={{ width: '100%', height: '100%', display: 'block' }}>
             <defs>
-              <linearGradient id="eqDspGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#FF3366" stopOpacity="0.45" />
-                <stop offset="60%" stopColor="#FF9900" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="#FFD600" stopOpacity="0.02" />
+              <linearGradient id="studioEqArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#E06D3B" stopOpacity="0.30" />
+                <stop offset="100%" stopColor="#E06D3B" stopOpacity="0.01" />
               </linearGradient>
             </defs>
-
-            {/* Grid Reference Lines (+12dB, 0dB, -12dB) */}
-            <line x1="0" y1="14" x2="520" y2="14" stroke="#E4E4E7" strokeWidth="1" strokeDasharray="3 3" />
-            <line x1="0" y1="50" x2="520" y2="50" stroke="#71717A" strokeWidth="1.5" strokeDasharray="4 2" />
-            <line x1="0" y1="86" x2="520" y2="86" stroke="#E4E4E7" strokeWidth="1" strokeDasharray="3 3" />
-
-            {/* Area Fill Under Curve */}
-            {isEqualizerEnabled && (
-              <path d={areaPath} fill="url(#eqDspGrad)" style={{ transition: 'all 0.12s ease' }} />
-            )}
-
-            {/* Glowing Frequency Response Spline */}
-            <path
-              d={curvePath}
-              fill="none"
-              stroke={isEqualizerEnabled ? '#FF3366' : '#A1A1AA'}
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              style={{ transition: 'all 0.12s ease' }}
-            />
-
-            {/* Node Points */}
+            <line x1="0" y1="16" x2="540" y2="16" stroke="rgba(255,255,255,0.06)" strokeWidth="1" strokeDasharray="3 3" />
+            <line x1="0" y1="55" x2="540" y2="55" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+            <line x1="0" y1="94" x2="540" y2="94" stroke="rgba(255,255,255,0.06)" strokeWidth="1" strokeDasharray="3 3" />
+            {isEqualizerEnabled && <path d={areaPath} fill="url(#studioEqArea)" />}
+            <path d={curvePath} fill="none" stroke={isEqualizerEnabled ? '#E06D3B' : '#555'} strokeWidth="2" strokeLinecap="round" />
             {nodePoints.map((node, i) => (
               <circle
                 key={i}
                 cx={node.x}
                 cy={node.y}
-                r={isEqualizerEnabled ? '4.5' : '3'}
-                fill={isEqualizerEnabled ? '#FF3366' : '#71717A'}
-                stroke="#ffffff"
+                r="3.5"
+                fill={isEqualizerEnabled ? '#F3F1ED' : '#666'}
+                stroke="#111215"
                 strokeWidth="1.5"
-                style={{ transition: 'all 0.12s ease' }}
               />
             ))}
           </svg>
-
-          {/* Reference dB Legends */}
-          <span style={{ position: 'absolute', top: '4px', left: '6px', fontSize: '0.68rem', fontFamily: 'var(--font-mono)', color: '#A1A1AA' }}>+12dB</span>
-          <span style={{ position: 'absolute', top: '42px', left: '6px', fontSize: '0.68rem', fontFamily: 'var(--font-mono)', color: '#71717A', fontWeight: 700 }}>0dB</span>
-          <span style={{ position: 'absolute', bottom: '4px', left: '6px', fontSize: '0.68rem', fontFamily: 'var(--font-mono)', color: '#A1A1AA' }}>-12dB</span>
+          <span className="tabular-mono" style={{ position: 'absolute', top: '4px', left: '8px', fontSize: '10px', color: '#6A6C73' }}>+12dB</span>
+          <span className="tabular-mono" style={{ position: 'absolute', bottom: '4px', left: '8px', fontSize: '10px', color: '#6A6C73' }}>-12dB</span>
         </div>
 
-        {/* 10-Band EQ Touch-Scrollable Sliders Grid */}
-        <div className="eq-bands-scroll-wrap">
-          <div className="eq-bands-grid">
-            {eqGains.map((gain, index) => {
-              const gainFormatted = gain > 0 ? `+${gain}` : `${gain}`;
-              return (
-                <div key={FREQ_LABELS[index]} className="eq-slider-col">
-                  <span className="gain-badge-compact">{gainFormatted}</span>
-                  <div className="vertical-slider-wrap">
-                    <input
-                      type="range"
-                      min="-12"
-                      max="12"
-                      step="0.5"
-                      value={gain}
-                      disabled={!isEqualizerEnabled}
-                      onChange={(e) => updateEqGain(index, parseFloat(e.target.value))}
-                      className="eq-vertical-slider"
-                      style={{ writingMode: 'vertical-lr', direction: 'rtl' }}
-                      aria-label={`${FREQ_LABELS[index]} gain`}
-                    />
-                  </div>
-                  <span className="freq-label">{FREQ_LABELS[index]}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Advanced Acoustic Matrixing: Mid/Side Stereo Widener & Crossfade */}
-        <div className="eq-addons-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
-          <div className="sketch-card" style={{ padding: '12px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', fontFamily: 'var(--font-hand)', fontSize: '1.05rem', fontWeight: 700 }}>
-              <Activity size={16} />
-              <span>Mid/Side Stereo Widener</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        {/* 10 Vertical Fader Sliders */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: '6px', padding: '12px', background: 'var(--bg-surface)', borderRadius: '10px', border: '1px solid var(--border-subtle)', marginBottom: '16px' }}>
+          {eqGains.map((gain, idx) => (
+            <div key={FREQ_LABELS[idx]} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
+              <span className="tabular-mono" style={{ fontSize: '10.5px', color: gain !== 0 ? 'var(--accent-signal)' : 'var(--text-muted)' }}>
+                {gain > 0 ? `+${gain}` : gain}
+              </span>
               <input
                 type="range"
-                min="0"
-                max="2.0"
-                step="0.05"
-                value={stereoWidth}
-                onChange={(e) => updateStereoWidth(parseFloat(e.target.value))}
-                className="seek-slider"
-                style={{ flex: 1 }}
-              />
-              <span className="sketch-font-mono" style={{ fontSize: '0.85rem', fontWeight: 700 }}>{stereoWidth.toFixed(2)}x</span>
-            </div>
-            <span className="sketch-font-hand" style={{ fontSize: '0.8rem', color: 'var(--graphite-muted)' }}>Acoustic soundstage matrix</span>
-          </div>
-
-          <div className="sketch-card" style={{ padding: '12px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', fontFamily: 'var(--font-hand)', fontSize: '1.05rem', fontWeight: 700 }}>
-              <Disc size={16} />
-              <span>Crossfade Mix</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <input
-                type="range"
-                min="0"
-                max="8"
+                min="-12"
+                max="12"
                 step="0.5"
-                value={crossfadeDuration}
-                onChange={(e) => setCrossfadeDuration(parseFloat(e.target.value))}
-                className="seek-slider"
-                style={{ flex: 1 }}
+                value={gain}
+                disabled={!isEqualizerEnabled}
+                onChange={(e) => updateEqGain(idx, parseFloat(e.target.value))}
+                style={{ writingMode: 'vertical-lr', direction: 'rtl', height: '108px', accentColor: 'var(--accent-signal)', cursor: 'pointer' }}
+                aria-label={FREQ_LABELS[idx]}
               />
-              <span className="sketch-font-mono" style={{ fontSize: '0.85rem', fontWeight: 700 }}>{crossfadeDuration}s</span>
+              <span className="tabular-mono" style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>{FREQ_LABELS[idx]}</span>
             </div>
-            <span className="sketch-font-hand" style={{ fontSize: '0.8rem', color: 'var(--graphite-muted)' }}>Equal-power crossfade transition</span>
+          ))}
+        </div>
+
+        {/* Stereo Width & Crossfade */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="studio-card" style={{ padding: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 600 }}>
+                <WaveSine size={14} /> Stereo Widener
+              </span>
+              <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--accent-signal)' }}>{stereoWidth.toFixed(2)}x</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="2.0"
+              step="0.05"
+              value={stereoWidth}
+              onChange={(e) => updateStereoWidth(parseFloat(e.target.value))}
+              style={{ width: '100%', accentColor: 'var(--accent-signal)' }}
+            />
+          </div>
+
+          <div className="studio-card" style={{ padding: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 600 }}>
+                <ArrowsLeftRight size={14} /> Crossfade
+              </span>
+              <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--accent-signal)' }}>{crossfadeDuration}s</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="8"
+              step="0.5"
+              value={crossfadeDuration}
+              onChange={(e) => setCrossfadeDuration(parseFloat(e.target.value))}
+              style={{ width: '100%', accentColor: 'var(--accent-signal)' }}
+            />
           </div>
         </div>
       </div>

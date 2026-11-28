@@ -195,8 +195,8 @@ export default function DynamicIsland({ standalone = false }) {
     // Window canvas is fixed (440x220) at screen top center
   }, [standalone, isExpanded, Boolean(currentSong)]);
 
-  // Strict Dropify Android OG Palette: Coral Red #FF3366
-  const accentColor = '#FF3366';
+  // Anodized Studio Palette: Braun Signal Amber #E06D3B
+  const accentColor = '#E06D3B';
 
   // Dispatch player actions
   const handlePlayPause = useCallback((e) => {
@@ -436,7 +436,7 @@ export default function DynamicIsland({ standalone = false }) {
             </div>
 
             {/* Lightning Accent Spark */}
-            <Zap size={10} className="island-lightning-badge" color="#FF3366" fill="#FF3366" />
+            <Zap size={10} className="island-lightning-badge" color="#E06D3B" fill="#E06D3B" />
 
             {/* Compact Track Meta (Title & Artist) */}
             <div
@@ -629,7 +629,7 @@ export default function DynamicIsland({ standalone = false }) {
                 onClick={handleToggleLike}
                 title={isLiked ? 'Remove from Favorites' : 'Add to Favorites'}
               >
-                <Heart size={18} fill={isLiked ? '#ff3366' : 'none'} color={isLiked ? '#ff3366' : 'rgba(255,255,255,0.7)'} />
+                <Heart size={18} fill={isLiked ? '#D94848' : 'none'} color={isLiked ? '#D94848' : 'rgba(255,255,255,0.7)'} />
               </button>
             </div>
 

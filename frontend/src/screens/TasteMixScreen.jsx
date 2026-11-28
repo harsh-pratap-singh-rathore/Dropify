@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, RefreshCw, Play, Clock, ShieldCheck, Zap } from 'lucide-react';
-import TrackCard from '../components/TrackCard';
+import {
+  Play,
+  ArrowsClockwise,
+  Sparkle
+} from '@phosphor-icons/react';
 import { usePlayer } from '../context/PlayerContext';
 import { apiUrl } from '../config';
 
 export default function TasteMixScreen() {
   const [tasteData, setTasteData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const { playSong } = usePlayer();
+  const { playSong, currentSong } = usePlayer();
 
   const fetchTasteMix = () => {
     setIsLoading(true);
@@ -17,10 +20,7 @@ export default function TasteMixScreen() {
         setTasteData(data);
         setIsLoading(false);
       })
-      .catch((err) => {
-        console.error('Taste mix fetch error:', err);
-        setIsLoading(false);
-      });
+      .catch(() => setIsLoading(false));
   };
 
   useEffect(() => {
@@ -28,73 +28,89 @@ export default function TasteMixScreen() {
   }, []);
 
   const handlePlayAll = () => {
-    if (tasteData && tasteData.tracks && tasteData.tracks.length > 0) {
-      playSong(tasteData.tracks[0], tasteData.tracks);
+    if (tasteData?.tracks?.length > 0) {
+      playSong(tasteData.tracks[0], tasteData.tracks, 0, true);
     }
   };
 
   return (
-    <div className="taste-screen">
-      {/* Echo Brain Status Dashboard */}
-      <div className="hero-banner sketch-card" style={{ marginBottom: '32px' }}>
-        <div className="hero-content">
-          <div className="hero-badge">
-            <Sparkles size={16} />
-            <span>Echo Brain • Circadian Taste Profile ({tasteData?.timeOfDay || 'Active'})</span>
+    <div>
+      {/* Clean Editorial Header */}
+      <div className="studio-page-header" style={{ paddingBottom: '16px', borderBottom: '1px solid var(--border-subtle)' }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+            <Sparkle size={14} weight="fill" color="var(--accent-signal)" />
+            <span className="tabular-mono" style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              Circadian Taste Profile
+            </span>
           </div>
-          <h1 className="hero-title sketch-font-title">{tasteData?.title || 'Personalized Taste Mix'}</h1>
-          <p className="hero-desc sketch-font-hand">{tasteData?.description}</p>
+          <h1 className="studio-page-title">{tasteData?.title || 'Personalized Taste Mix'}</h1>
+          {tasteData?.description && (
+            <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>{tasteData.description}</p>
+          )}
+        </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', margin: '8px 0' }}>
-            <div className="sketch-card" style={{ padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-              <Clock size={15} color="#FF3366" />
-              <span>Play Weight: <strong>2.0x</strong></span>
-            </div>
-            <div className="sketch-card" style={{ padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-              <Zap size={15} color="#10b981" />
-              <span>Skip Penalty: <strong>-3.0</strong></span>
-            </div>
-            <div className="sketch-card" style={{ padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-              <ShieldCheck size={15} color="#FFB800" />
-              <span>Liked Bonus: <strong>+5.0</strong></span>
-            </div>
-          </div>
-
-          <div className="hero-actions">
-            <button className="sketch-btn sketch-btn-primary" onClick={handlePlayAll} disabled={isLoading}>
-              <Play size={18} fill="#000000" />
-              <span>Play Entire Mix</span>
-            </button>
-            <button className="btn-icon" onClick={fetchTasteMix} title="Regenerate Smart Mix" disabled={isLoading}>
-              <RefreshCw size={18} className={isLoading ? 'spin-slow' : ''} />
-            </button>
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span className="studio-telemetry-badge">PLAY 2.0X • LIKE +5.0 • SKIP -3.0</span>
+          <button type="button" className="studio-icon-btn" onClick={fetchTasteMix} disabled={isLoading} title="Regenerate Mix">
+            <ArrowsClockwise size={16} className={isLoading ? 'spin-icon' : ''} />
+          </button>
+          <button type="button" className="studio-btn studio-btn-primary" onClick={handlePlayAll} disabled={isLoading || !tasteData?.tracks?.length}>
+            <Play size={13} weight="fill" />
+            <span>Play Mix</span>
+          </button>
         </div>
       </div>
 
-      {/* Generated Tracklist */}
       {isLoading ? (
-        <div className="search-loading" style={{ textAlign: 'center', padding: '60px 20px', fontFamily: 'var(--font-body)', fontSize: '1.2rem', color: '#FF3366' }}>
-          <div style={{ display: 'inline-block', padding: '8px 24px', background: 'rgba(255, 51, 102, 0.1)', border: '1px solid rgba(255, 51, 102, 0.3)', borderRadius: '9999px', boxShadow: '0 0 16px rgba(255, 51, 102, 0.2)' }}>
-            Recalibrating taste vectors and synthesizing seeds...
-          </div>
+        <div style={{ padding: '48px 0', color: 'var(--text-muted)', fontSize: '13px' }}>
+          Synthesizing mix from your listening rotation...
         </div>
       ) : tasteData?.tracks?.length > 0 ? (
-        <div className="shelf-grid">
-          {tasteData.tracks.map((track) => (
-            <TrackCard
-              key={track.id}
-              song={track}
-              onPlay={(t) => playSong(t, tasteData.tracks)}
-              queueContext={tasteData.tracks}
-            />
-          ))}
+        <div className="studio-track-table" style={{ marginTop: '18px' }}>
+          <div className="studio-table-header">
+            <span>#</span>
+            <span></span>
+            <span>Title</span>
+            <span>Artist</span>
+            <span style={{ textAlign: 'right' }}>Time</span>
+            <span></span>
+          </div>
+          {tasteData.tracks.map((track, idx) => {
+            const isCurrent = currentSong?.id === track.id;
+            return (
+              <div
+                key={track.id}
+                className={`studio-table-row ${isCurrent ? 'is-current' : ''}`}
+                onClick={() => playSong(track, tasteData.tracks, idx, true)}
+              >
+                <span className="tabular-mono" style={{ fontSize: '12px', color: isCurrent ? 'var(--accent-signal)' : 'var(--text-muted)' }}>
+                  {idx + 1}
+                </span>
+                <img
+                  src={track.thumbnail || `https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`}
+                  alt={track.title}
+                  className="studio-table-thumb"
+                />
+                <span style={{ fontSize: '13.5px', fontWeight: 600, color: isCurrent ? 'var(--accent-signal)' : 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {track.title}
+                </span>
+                <span style={{ fontSize: '13px', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {track.artist}
+                </span>
+                <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'right' }}>
+                  {track.durationFormatted || '3:30'}
+                </span>
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <Play size={14} weight="fill" color="var(--text-muted)" />
+                </div>
+              </div>
+            );
+          })}
         </div>
       ) : (
-        <div className="library-empty-state sketch-card">
-          <Sparkles size={44} style={{ color: 'var(--graphite-main)' }} />
-          <h3 className="sketch-font-title">No Listening History Yet</h3>
-          <p className="sketch-font-hand">Play or like a few songs to initialize your sketch taste matrix.</p>
+        <div className="studio-card" style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--text-muted)', marginTop: '18px' }}>
+          Play or like a few tracks to initialize your Taste Mix.
         </div>
       )}
     </div>

@@ -1,5 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { X, ChevronUp, ChevronDown, Play, Pause, Heart, Radio, Sparkles } from 'lucide-react';
+import {
+  X,
+  CaretUp,
+  CaretDown,
+  Play,
+  Pause,
+  Heart,
+  Radio
+} from '@phosphor-icons/react';
 import { usePlayer } from '../context/PlayerContext';
 import { apiUrl } from '../config';
 
@@ -8,17 +16,15 @@ export default function MusicFlowModal() {
   const [feed, setFeed] = useState([]);
   const [flowIndex, setFlowIndex] = useState(0);
 
-  // Load initial discovery feed
   useEffect(() => {
     if (!isMusicFlowOpen) return;
-
     fetch(apiUrl('/api/taste/mix?count=25'))
-      .then(res => res.json())
-      .then(data => {
-        if (data.tracks && data.tracks.length > 0) {
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.tracks?.length > 0) {
           setFeed(data.tracks);
           setFlowIndex(0);
-          playSong(data.tracks[0], data.tracks, 0);
+          playSong(data.tracks[0], data.tracks, 0, true);
         }
       })
       .catch(() => {});
@@ -26,95 +32,94 @@ export default function MusicFlowModal() {
 
   if (!isMusicFlowOpen) return null;
 
-  const currentFlowTrack = feed[flowIndex] || currentSong;
-  const isLiked = currentFlowTrack ? likedSongIds.has(currentFlowTrack.id) : false;
-
-  const handleNext = () => {
-    if (flowIndex + 1 < feed.length) {
-      const nextIdx = flowIndex + 1;
-      setFlowIndex(nextIdx);
-      playSong(feed[nextIdx], feed, nextIdx);
-    }
-  };
-
-  const handlePrev = () => {
-    if (flowIndex > 0) {
-      const prevIdx = flowIndex - 1;
-      setFlowIndex(prevIdx);
-      playSong(feed[prevIdx], feed, prevIdx);
-    }
-  };
-
+  const track = feed[flowIndex] || currentSong;
+  const isLiked = track ? likedSongIds.has(track.id) : false;
   const currentLine = lyricsData.lines?.[activeLyricIndex]?.text || '';
   const nextLine = lyricsData.lines?.[activeLyricIndex + 1]?.text || '';
 
   return (
-    <div className="fullscreen-overlay" style={{ zIndex: 3500 }}>
-      {/* Top Header */}
-      <div className="fullscreen-header musicflow-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--highlighter-yellow)', padding: '4px 14px', border: '1.5px solid var(--paper-border)', borderRadius: 'var(--sketch-radius-pill)' }}>
-          <Radio size={16} />
-          <span className="sketch-font-hand" style={{ fontSize: '1rem', fontWeight: 700 }}>Music Flow • Notebook Journal</span>
+    <div className="studio-fullscreen" style={{ zIndex: 3500 }}>
+      <header className="fullscreen-header-bar">
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 12px', background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-pill)', fontSize: '12.5px', fontWeight: 600 }}>
+          <Radio size={14} color="var(--accent-signal)" />
+          <span>Music Flow</span>
         </div>
-        <button className="btn-icon" onClick={() => setIsMusicFlowOpen(false)}>
-          <X size={20} />
+        <button type="button" className="studio-icon-btn" onClick={() => setIsMusicFlowOpen(false)} aria-label="Close">
+          <X size={18} />
         </button>
-      </div>
+      </header>
 
-      {/* Central Flow Stage */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '24px', padding: '24px' }}>
-        {/* Synchronized Lyrics First Overlay */}
-        <div style={{ maxWidth: '600px', textAlign: 'center', minHeight: '60px' }}>
+        <div style={{ maxWidth: '580px', textAlign: 'center', minHeight: '54px' }}>
           {currentLine ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div className="highlighter-mark sketch-font-hand" style={{ fontSize: '1.8rem', fontWeight: 700 }}>{currentLine}</div>
-              {nextLine && <div className="sketch-font-hand" style={{ fontSize: '1.25rem', color: 'var(--graphite-muted)' }}>{nextLine}</div>}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <div style={{ fontSize: '20px', fontWeight: 600, color: 'var(--text-primary)' }}>{currentLine}</div>
+              {nextLine && <div style={{ fontSize: '15px', color: 'var(--text-muted)' }}>{nextLine}</div>}
             </div>
           ) : (
-            <div className="sketch-font-hand" style={{ fontSize: '1.25rem', color: 'var(--graphite-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-              <Sparkles size={16} />
-              <span>Enjoy the acoustic momentum</span>
-            </div>
+            <div style={{ fontSize: '13.5px', color: 'var(--text-muted)' }}>Continuous studio discovery radio</div>
           )}
         </div>
 
-        {/* Center Artwork as Polaroid */}
-        <div className="polaroid-frame" style={{ width: '280px', cursor: 'pointer' }} onClick={togglePlayPause}>
-          <div className="washi-tape-top" />
-          <div style={{ position: 'relative', width: '100%', aspectRatio: '1/1', overflow: 'hidden', borderRadius: 'var(--sketch-radius-sm)', border: '1.5px solid var(--paper-border)' }}>
+        <div className="studio-card" style={{ width: '280px', padding: '14px', cursor: 'pointer' }} onClick={togglePlayPause}>
+          <div style={{ position: 'relative', width: '100%', aspectRatio: '1/1', overflow: 'hidden', borderRadius: '8px', marginBottom: '12px' }}>
             <img
-              src={currentFlowTrack?.thumbnail || ''}
-              alt={currentFlowTrack?.title}
+              src={track?.thumbnailHigh || track?.thumbnail || ''}
+              alt={track?.title}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
-            <div style={{ position: 'absolute', inset: 0, background: 'rgba(250,247,242,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: !isPlaying ? 1 : 0, transition: 'opacity 0.2s ease' }}>
-              <div className="play-glyph-btn" style={{ width: '56px', height: '56px' }}>
-                {isPlaying ? <Pause size={28} /> : <Play size={28} fill="#18181B" style={{ marginLeft: '3px' }} />}
+            {!isPlaying && (
+              <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div className="console-play-btn" style={{ width: '48px', height: '48px' }}>
+                  <Play size={20} weight="fill" style={{ marginLeft: '2px' }} />
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
-          <div style={{ marginTop: '12px', textAlign: 'center' }}>
-            <h2 className="sketch-font-title" style={{ fontSize: '1.35rem', marginBottom: '2px' }}>{currentFlowTrack?.title}</h2>
-            <p className="sketch-font-hand" style={{ fontSize: '1.05rem', color: 'var(--graphite-muted)' }}>{currentFlowTrack?.artist}</p>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: '15px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{track?.title}</div>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '2px' }}>{track?.artist}</div>
           </div>
         </div>
 
-        {/* Actions & Navigation Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          <button className="btn-icon" onClick={handlePrev} disabled={flowIndex === 0} title="Previous Flow">
-            <ChevronUp size={22} />
-          </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <button
-            className={`card-like-btn ${isLiked ? 'liked' : ''}`}
-            onClick={() => currentFlowTrack && toggleLike(currentFlowTrack)}
-            title={isLiked ? 'Unlike' : 'Like'}
-            style={{ padding: '8px' }}
+            type="button"
+            className="studio-icon-btn"
+            disabled={flowIndex === 0}
+            onClick={() => {
+              const prev = flowIndex - 1;
+              setFlowIndex(prev);
+              playSong(feed[prev], feed, prev, true);
+            }}
           >
-            <Heart size={26} fill={isLiked ? '#ef4444' : 'none'} color={isLiked ? '#ef4444' : 'var(--graphite-main)'} />
+            <CaretUp size={20} />
           </button>
-          <button className="btn-icon" onClick={handleNext} disabled={flowIndex >= feed.length - 1} title="Next Flow">
-            <ChevronDown size={22} />
+
+          <button type="button" className="console-play-btn" onClick={togglePlayPause}>
+            {isPlaying ? <Pause size={16} weight="fill" /> : <Play size={16} weight="fill" style={{ marginLeft: '2px' }} />}
+          </button>
+
+          <button
+            type="button"
+            className="studio-icon-btn"
+            onClick={() => track && toggleLike(track)}
+          >
+            <Heart size={20} weight={isLiked ? 'fill' : 'regular'} color={isLiked ? 'var(--accent-like)' : 'currentColor'} />
+          </button>
+
+          <button
+            type="button"
+            className="studio-icon-btn"
+            disabled={flowIndex >= feed.length - 1}
+            onClick={() => {
+              const next = flowIndex + 1;
+              setFlowIndex(next);
+              playSong(feed[next], feed, next, true);
+            }}
+          >
+            <CaretDown size={20} />
           </button>
         </div>
       </div>

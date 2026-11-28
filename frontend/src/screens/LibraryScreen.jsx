@@ -1,16 +1,31 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, ListMusic, Plus, Play, Clock, Download, Trash2, WifiOff } from 'lucide-react';
-import TrackCard from '../components/TrackCard';
+import {
+  Heart,
+  ClockCounterClockwise,
+  DownloadSimple,
+  Playlist,
+  Plus,
+  Play,
+  Trash,
+  WifiSlash,
+  X
+} from '@phosphor-icons/react';
 import { usePlayer } from '../context/PlayerContext';
 import { apiUrl } from '../config';
 
-export default function LibraryScreen() {
+export default function LibraryScreen({ activeSubTab, setActiveSubTab }) {
   const [library, setLibrary] = useState({ likedSongs: [], playlists: [] });
-  const [activeTab, setActiveTab] = useState('liked'); // 'liked', 'recent', 'playlists', or 'downloads'
+  const [localTab, setLocalTab] = useState(activeSubTab || 'liked');
   const [newPlaylistName, setNewPlaylistName] = useState('');
   const [showCreateModal, setShowCreateModal] = useState(false);
+
+  const activeTab = activeSubTab || localTab;
+  const setTab = setActiveSubTab || setLocalTab;
+
   const {
     playSong,
+    currentSong,
+    toggleLike,
     recentlyPlayed,
     downloadedSongs,
     removeDownloadedSong,
@@ -21,8 +36,8 @@ export default function LibraryScreen() {
   const fetchLibrary = () => {
     fetch(apiUrl('/api/library'))
       .then((res) => res.json())
-      .then((data) => setLibrary(data))
-      .catch((err) => console.error('Library fetch error:', err));
+      .then((data) => setLibrary(data || { likedSongs: [], playlists: [] }))
+      .catch(() => {});
   };
 
   useEffect(() => {
@@ -32,7 +47,6 @@ export default function LibraryScreen() {
   const handleCreatePlaylist = (e) => {
     e.preventDefault();
     if (!newPlaylistName.trim()) return;
-
     fetch(apiUrl('/api/library/playlist'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -44,49 +58,101 @@ export default function LibraryScreen() {
         setShowCreateModal(false);
         fetchLibrary();
       })
-      .catch((err) => console.error('Playlist creation error:', err));
+      .catch(() => {});
   };
 
-  return (
-    <div className="library-screen">
-      <div className="library-header sketch-card">
-        <div className="library-tabs">
-          <button
-            className={`sketch-btn ${activeTab === 'liked' ? 'sketch-btn-primary' : ''}`}
-            onClick={() => setActiveTab('liked')}
+  const renderTrackTable = (tracks, queueContext, showRemoveDownload = false) => (
+    <div className="studio-track-table">
+      <div className="studio-table-header">
+        <span>#</span>
+        <span></span>
+        <span>Title</span>
+        <span>Artist</span>
+        <span style={{ textAlign: 'right' }}>Time</span>
+        <span></span>
+      </div>
+      {tracks.map((track, idx) => {
+        const isCurrent = currentSong?.id === track.id;
+        return (
+          <div
+            key={`${track.id}-${idx}`}
+            className={`studio-table-row ${isCurrent ? 'is-current' : ''}`}
+            onClick={() => playSong(track, queueContext, idx, true)}
           >
-            <Heart size={16} fill={activeTab === 'liked' ? '#ef4444' : 'none'} color={activeTab === 'liked' ? '#ef4444' : 'var(--graphite-main)'} />
+            <span className="tabular-mono" style={{ fontSize: '12px', color: isCurrent ? 'var(--accent-signal)' : 'var(--text-muted)' }}>
+              {idx + 1}
+            </span>
+            <img
+              src={track.thumbnail || `https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`}
+              alt={track.title}
+              className="studio-table-thumb"
+            />
+            <span style={{ fontSize: '13.5px', fontWeight: 600, color: isCurrent ? 'var(--accent-signal)' : 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {track.title}
+            </span>
+            <span style={{ fontSize: '13px', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {track.artist}
+            </span>
+            <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'right' }}>
+              {track.durationFormatted || '3:30'}
+            </span>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px' }} onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className="studio-icon-btn"
+                style={{ width: '28px', height: '28px' }}
+                onClick={() => {
+                  toggleLike(track);
+                  setTimeout(fetchLibrary, 250);
+                }}
+                title="Toggle Like"
+              >
+                <Heart size={14} weight={activeTab === 'liked' ? 'fill' : 'regular'} color={activeTab === 'liked' ? 'var(--accent-like)' : 'currentColor'} />
+              </button>
+              {showRemoveDownload && (
+                <button
+                  type="button"
+                  className="studio-icon-btn"
+                  style={{ width: '28px', height: '28px', color: 'var(--accent-like)' }}
+                  onClick={() => removeDownloadedSong(track.id)}
+                  title="Delete offline file"
+                >
+                  <Trash size={14} />
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <div>
+      {/* Header Tabs */}
+      <div className="studio-page-header">
+        <div className="mood-segment-row">
+          <button type="button" className={`mood-segment-btn ${activeTab === 'liked' ? 'active' : ''}`} onClick={() => setTab('liked')}>
+            <Heart size={13} weight={activeTab === 'liked' ? 'fill' : 'regular'} />
             <span>Liked ({library.likedSongs?.length || 0})</span>
           </button>
-
-          <button
-            className={`sketch-btn ${activeTab === 'recent' ? 'sketch-btn-primary' : ''}`}
-            onClick={() => setActiveTab('recent')}
-          >
-            <Clock size={16} />
+          <button type="button" className={`mood-segment-btn ${activeTab === 'recent' ? 'active' : ''}`} onClick={() => setTab('recent')}>
+            <ClockCounterClockwise size={13} />
             <span>Recent ({recentlyPlayed?.length || 0})</span>
           </button>
-
-          <button
-            className={`sketch-btn ${activeTab === 'playlists' ? 'sketch-btn-primary' : ''}`}
-            onClick={() => setActiveTab('playlists')}
-          >
-            <ListMusic size={16} />
+          <button type="button" className={`mood-segment-btn ${activeTab === 'playlists' ? 'active' : ''}`} onClick={() => setTab('playlists')}>
+            <Playlist size={13} />
             <span>Playlists ({library.playlists?.length || 0})</span>
           </button>
-
-          <button
-            className={`sketch-btn ${activeTab === 'downloads' ? 'sketch-btn-primary' : ''}`}
-            onClick={() => setActiveTab('downloads')}
-          >
-            <Download size={16} />
-            <span>Downloads ({downloadedSongs?.length || 0})</span>
+          <button type="button" className={`mood-segment-btn ${activeTab === 'downloads' ? 'active' : ''}`} onClick={() => setTab('downloads')}>
+            <DownloadSimple size={13} />
+            <span>Offline ({downloadedSongs?.length || 0})</span>
           </button>
         </div>
 
         {activeTab === 'playlists' && (
-          <button className="sketch-btn sketch-btn-primary" onClick={() => setShowCreateModal(true)}>
-            <Plus size={16} />
+          <button type="button" className="studio-btn studio-btn-primary" onClick={() => setShowCreateModal(true)}>
+            <Plus size={14} weight="bold" />
             <span>New Playlist</span>
           </button>
         )}
@@ -94,170 +160,93 @@ export default function LibraryScreen() {
 
       {activeTab === 'liked' && (
         library.likedSongs?.length > 0 ? (
-          <div className="shelf-grid">
-            {library.likedSongs.map((track) => (
-              <TrackCard
-                key={track.id}
-                song={track}
-                onPlay={(t) => playSong(t, library.likedSongs)}
-                queueContext={library.likedSongs}
-              />
-            ))}
-          </div>
+          renderTrackTable(library.likedSongs, library.likedSongs)
         ) : (
-          <div className="library-empty-state sketch-card">
-            <Heart size={44} style={{ color: '#ef4444' }} />
-            <h3 className="sketch-font-title">Your Liked Notebook</h3>
-            <p className="sketch-font-hand">Songs you like while listening will be jotted down here for quick replay.</p>
+          <div className="studio-card" style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--text-muted)' }}>
+            <Heart size={32} style={{ marginBottom: '10px', opacity: 0.5 }} />
+            <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>No Liked Songs Yet</div>
+            <div style={{ fontSize: '13px' }}>Tracks you heart during playback will appear here.</div>
           </div>
         )
       )}
 
       {activeTab === 'recent' && (
-        recentlyPlayed && recentlyPlayed.length > 0 ? (
-          <div className="shelf-grid">
-            {recentlyPlayed.map((track) => (
-              <TrackCard
-                key={track.id}
-                song={track}
-                onPlay={(t) => playSong(t, recentlyPlayed)}
-                queueContext={recentlyPlayed}
-              />
-            ))}
-          </div>
+        recentlyPlayed?.length > 0 ? (
+          renderTrackTable(recentlyPlayed, recentlyPlayed)
         ) : (
-          <div className="library-empty-state sketch-card">
-            <Clock size={44} style={{ color: 'var(--pop-cyan)' }} />
-            <h3 className="sketch-font-title">No Recent Tracks Yet</h3>
-            <p className="sketch-font-hand">Tracks you play will be automatically remembered here so you can jump right back in.</p>
+          <div className="studio-card" style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--text-muted)' }}>
+            <ClockCounterClockwise size={32} style={{ marginBottom: '10px', opacity: 0.5 }} />
+            <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>No Recent Playback</div>
+            <div style={{ fontSize: '13px' }}>Your recently played history will populate automatically.</div>
           </div>
         )
       )}
 
       {activeTab === 'playlists' && (
         library.playlists?.length > 0 ? (
-          <div className="shelf-grid">
+          <div className="studio-grid">
             {library.playlists.map((pl) => (
-              <div key={pl.id} className="polaroid-frame" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div className="washi-tape-top" />
-                <div style={{ width: '100%', height: '140px', background: 'var(--paper-card-subtle)', border: '1.5px solid var(--paper-border)', borderRadius: 'var(--sketch-radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <ListMusic size={42} style={{ color: 'var(--graphite-main)' }} />
+              <div key={pl.id} className="studio-track-card">
+                <div className="studio-card-art-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Playlist size={38} color="var(--text-muted)" />
+                  {pl.songs?.length > 0 && (
+                    <button
+                      type="button"
+                      className="studio-card-play-fab"
+                      onClick={() => playSong(pl.songs[0], pl.songs, 0, true)}
+                    >
+                      <Play size={15} weight="fill" />
+                    </button>
+                  )}
                 </div>
-                <div className="playlist-info">
-                  <h3 className="sketch-font-title" style={{ fontSize: '1.25rem' }}>{pl.name}</h3>
-                  <span className="sketch-font-mono" style={{ fontSize: '0.85rem', color: 'var(--graphite-muted)' }}>{pl.songs?.length || 0} tracks</span>
+                <div className="studio-card-info">
+                  <div className="studio-card-title">{pl.name}</div>
+                  <div className="studio-card-artist">{pl.songs?.length || 0} tracks</div>
                 </div>
-                {pl.songs?.length > 0 && (
-                  <button
-                    className="sketch-btn"
-                    onClick={() => playSong(pl.songs[0], pl.songs)}
-                    title="Play Playlist"
-                    style={{ marginTop: 'auto' }}
-                  >
-                    <Play size={16} fill="#18181B" />
-                    <span>Play Book</span>
-                  </button>
-                )}
               </div>
             ))}
           </div>
         ) : (
-          <div className="library-empty-state sketch-card">
-            <ListMusic size={44} style={{ color: 'var(--graphite-secondary)' }} />
-            <h3 className="sketch-font-title">Create Your First Sketchbook</h3>
-            <p className="sketch-font-hand">Organize your favorite audio doodles into custom sketchbooks.</p>
+          <div className="studio-card" style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--text-muted)' }}>
+            <Playlist size={32} style={{ marginBottom: '10px', opacity: 0.5 }} />
+            <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>No Custom Playlists</div>
+            <div style={{ fontSize: '13px' }}>Create a playlist to organize your favorite tracks.</div>
           </div>
         )
       )}
 
       {activeTab === 'downloads' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {/* Offline Mode banner and storage stats */}
-          <div className="sketch-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', flexWrap: 'wrap', gap: '16px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: isOfflineMode ? '#ef4444' : 'rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
-                {isOfflineMode ? <WifiOff size={22} /> : <Download size={22} />}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div className="studio-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', gap: '16px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'var(--bg-surface-elevated)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: isOfflineMode ? 'var(--accent-like)' : 'var(--text-primary)' }}>
+                {isOfflineMode ? <WifiSlash size={18} /> : <DownloadSimple size={18} />}
               </div>
               <div>
-                <h4 className="sketch-font-title" style={{ margin: 0, fontSize: '1.1rem' }}>
-                  Offline Playback Mode
-                </h4>
-                <p className="sketch-font-hand" style={{ margin: 0, fontSize: '0.92rem', color: 'var(--graphite-muted)' }}>
-                  {isOfflineMode
-                    ? 'Only downloaded tracks will play. Internet streaming disabled.'
-                    : 'Stream normally, or play downloaded tracks offline without internet.'}
-                </p>
+                <div style={{ fontSize: '14px', fontWeight: 600 }}>Offline Playback Mode</div>
+                <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                  {isOfflineMode ? 'Playing local cached tracks only.' : 'Cache tracks locally for playback without internet.'}
+                </div>
               </div>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <div style={{ textAlign: 'right' }}>
-                <span className="sketch-font-mono" style={{ fontSize: '0.85rem', color: 'var(--graphite-muted)' }}>
-                  Total Offline Storage
-                </span>
-                <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--pop-cyan)' }}>
-                  {(downloadedSongs.reduce((acc, s) => acc + (s.size || 0), 0) / (1024 * 1024)).toFixed(1)} MB
-                </div>
+              <div className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+                {(downloadedSongs.reduce((acc, s) => acc + (s.size || 0), 0) / (1024 * 1024)).toFixed(1)} MB stored
               </div>
-
-              <button
-                type="button"
-                className={`sketch-btn ${isOfflineMode ? 'sketch-btn-primary' : ''}`}
-                onClick={() => setIsOfflineMode(!isOfflineMode)}
-                style={isOfflineMode ? { background: '#ef4444', borderColor: '#ef4444', color: '#fff' } : undefined}
-              >
-                {isOfflineMode ? 'Mode: Active' : 'Enable Offline Mode'}
-              </button>
+              <div className={`studio-toggle ${isOfflineMode ? 'on' : ''}`} onClick={() => setIsOfflineMode(!isOfflineMode)}>
+                <div className="studio-toggle-thumb" />
+              </div>
             </div>
           </div>
 
-          {downloadedSongs?.length > 0 ? (
-            <div className="shelf-grid">
-              {downloadedSongs.map((track) => (
-                <div key={track.id} style={{ position: 'relative' }}>
-                  <TrackCard
-                    song={track}
-                    onPlay={(t) => playSong(t, downloadedSongs)}
-                    queueContext={downloadedSongs}
-                  />
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (confirm(`Remove "${track.title}" from offline downloads?`)) {
-                        removeDownloadedSong(track.id);
-                      }
-                    }}
-                    title="Delete downloaded song"
-                    style={{
-                      position: 'absolute',
-                      top: '10px',
-                      right: '10px',
-                      width: '28px',
-                      height: '28px',
-                      borderRadius: '50%',
-                      background: 'rgba(0, 0, 0, 0.75)',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      color: '#ef4444',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer',
-                      zIndex: 5
-                    }}
-                  >
-                    <Trash2 size={13} />
-                  </button>
-                </div>
-              ))}
-            </div>
+          {downloadedSongs.length > 0 ? (
+            renderTrackTable(downloadedSongs, downloadedSongs, true)
           ) : (
-            <div className="library-empty-state sketch-card">
-              <Download size={44} style={{ color: 'var(--pop-yellow)' }} />
-              <h3 className="sketch-font-title">No Offline Downloads Yet</h3>
-              <p className="sketch-font-hand">
-                Click the download icon on any song or in the player bar to save tracks for offline listening anywhere, anytime.
-              </p>
+            <div className="studio-card" style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--text-muted)' }}>
+              <DownloadSimple size={32} style={{ marginBottom: '10px', opacity: 0.5 }} />
+              <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>No Offline Tracks</div>
+              <div style={{ fontSize: '13px' }}>Use the Download Offline option in any track menu to store audio locally.</div>
             </div>
           )}
         </div>
@@ -265,28 +254,25 @@ export default function LibraryScreen() {
 
       {showCreateModal && (
         <div className="modal-backdrop" onClick={() => setShowCreateModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <h3 className="sketch-font-title" style={{ fontSize: '1.5rem', color: '#ffffff' }}>Create New Playlist</h3>
-            <form onSubmit={handleCreatePlaylist} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div className="studio-modal" style={{ maxWidth: '380px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="studio-modal-header">
+              <span style={{ fontSize: '15px', fontWeight: 600 }}>Create Playlist</span>
+              <button type="button" className="studio-icon-btn" onClick={() => setShowCreateModal(false)}>
+                <X size={16} />
+              </button>
+            </div>
+            <form onSubmit={handleCreatePlaylist} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <input
                 type="text"
-                placeholder="Playlist name (e.g. Midnight Chill)..."
+                className="studio-input"
+                placeholder="Playlist name..."
                 value={newPlaylistName}
                 onChange={(e) => setNewPlaylistName(e.target.value)}
                 autoFocus
-                style={{ padding: '12px 18px', background: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: '9999px', outline: 'none', fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: '#ffffff' }}
               />
-              <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  className="sketch-btn"
-                  onClick={() => setShowCreateModal(false)}
-                >
-                  Cancel
-                </button>
-                <button type="submit" className="sketch-btn sketch-btn-primary">
-                  Create Playlist
-                </button>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                <button type="button" className="studio-btn" onClick={() => setShowCreateModal(false)}>Cancel</button>
+                <button type="submit" className="studio-btn studio-btn-primary">Create</button>
               </div>
             </form>
           </div>
