@@ -67,8 +67,8 @@ export default function LibraryScreen({ activeSubTab, setActiveSubTab }) {
         <span>#</span>
         <span></span>
         <span>Title</span>
-        <span>Artist</span>
-        <span style={{ textAlign: 'right' }}>Time</span>
+        <span className="col-artist-header">Artist</span>
+        <span className="col-time-header" style={{ textAlign: 'right' }}>Time</span>
         <span></span>
       </div>
       {tracks.map((track, idx) => {
@@ -87,13 +87,18 @@ export default function LibraryScreen({ activeSubTab, setActiveSubTab }) {
               alt={track.title}
               className="studio-table-thumb"
             />
-            <span style={{ fontSize: '13.5px', fontWeight: 600, color: isCurrent ? 'var(--accent-signal)' : 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              {track.title}
-            </span>
-            <span style={{ fontSize: '13px', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '13.5px', fontWeight: 600, color: isCurrent ? 'var(--accent-signal)' : 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {track.title}
+              </div>
+              <div className="mobile-inline-artist" style={{ fontSize: '11.5px', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {track.artist}
+              </div>
+            </div>
+            <span className="col-artist-cell" style={{ fontSize: '13px', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {track.artist}
             </span>
-            <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'right' }}>
+            <span className="tabular-mono col-time-cell" style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'right' }}>
               {track.durationFormatted || '3:30'}
             </span>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px' }} onClick={(e) => e.stopPropagation()}>

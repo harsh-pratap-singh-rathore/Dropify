@@ -12,6 +12,7 @@ import {
 import { usePlayer } from '../context/PlayerContext';
 import { apiUrl } from '../config';
 import WindowsTitleBarButtons from './WindowsTitleBarButtons';
+import dropifyLogo from '../assets/brand/dropify_logo.png';
 
 export default function StudioTopBar({ setActiveTab, onSearch, onBackToLanding }) {
   const [query, setQuery] = useState('');
@@ -140,19 +141,19 @@ export default function StudioTopBar({ setActiveTab, onSearch, onBackToLanding }
       {/* Left Brand Lockup */}
       <div className="studio-topbar-left">
         <div className="studio-brand-lockup" onClick={() => setActiveTab('home')}>
-          <img src="/assets/dropify_logo.png" alt="Dropify" className="studio-brand-logo" />
-          <span className="studio-brand-name">Dropify</span>
+          <img src={dropifyLogo} alt="Dropify" className="studio-brand-logo" />
+          <span className="studio-brand-name font-editorial">Dropify</span>
         </div>
         {onBackToLanding && !isElectron && (
           <button
             type="button"
-            className="studio-btn"
-            style={{ height: '24px', padding: '0 8px', fontSize: '11px' }}
+            className="studio-btn topbar-back-site-btn"
+            style={{ height: '26px', padding: '0 9px', fontSize: '11px' }}
             onClick={onBackToLanding}
             title="Return to Website"
           >
             <ArrowLeft size={12} weight="bold" />
-            <span>Site</span>
+            <span className="topbar-site-label">Site</span>
           </button>
         )}
       </div>

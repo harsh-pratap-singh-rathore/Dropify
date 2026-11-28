@@ -58,11 +58,11 @@ export default function SearchScreen({ initialQuery = '' }) {
       {/* Search Bar & Filter Pills */}
       <div className="studio-page-header" style={{ marginBottom: '20px' }}>
         <form
+          className="search-header-form"
           onSubmit={(e) => {
             e.preventDefault();
             executeSearch(query);
           }}
-          style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: '1 1 320px', maxWidth: '480px' }}
         >
           <div className="studio-omnibox" style={{ height: '36px' }}>
             <MagnifyingGlass size={16} color="var(--text-muted)" />
@@ -115,28 +115,27 @@ export default function SearchScreen({ initialQuery = '' }) {
         </div>
       ) : results.length > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-          {/* Top Result + Top 4 Songs Desktop Split */}
+          {/* Top Result + Top 4 Songs Desktop Split (Responsive on Mobile) */}
           {topResult && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(260px, 320px) 1fr', gap: '20px', alignItems: 'stretch' }}>
+            <div className="search-top-results-split">
               <div
-                className="studio-card"
-                onClick={() => playSong(topResult)}
-                style={{ padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '14px', cursor: 'pointer' }}
+                className="studio-card search-top-match-card"
+                onClick={() => playSong(topResult, results, 0, true)}
               >
                 <div style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
                   Top Match
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
                   <img
                     src={topResult.thumbnailHigh || topResult.thumbnail || `https://i.ytimg.com/vi/${topResult.id}/hqdefault.jpg`}
                     alt={topResult.title}
-                    style={{ width: '88px', height: '88px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }}
+                    style={{ width: '82px', height: '82px', borderRadius: '12px', objectFit: 'cover', flexShrink: 0 }}
                   />
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div className="font-editorial" style={{ fontSize: '19px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {topResult.title}
                     </div>
-                    <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>{topResult.artist}</div>
+                    <div style={{ fontSize: '13px', color: 'var(--text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{topResult.artist}</div>
                   </div>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -155,21 +154,20 @@ export default function SearchScreen({ initialQuery = '' }) {
                     return (
                       <div
                         key={track.id}
-                        className={`studio-table-row ${isCurrent ? 'is-current' : ''}`}
-                        style={{ gridTemplateColumns: '28px 42px 1fr 60px 40px' }}
-                        onClick={() => playSong(track)}
+                        className={`studio-table-row search-quick-row ${isCurrent ? 'is-current' : ''}`}
+                        onClick={() => playSong(track, results, idx + 1, true)}
                       >
-                        <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{idx + 1}</span>
+                        <span className="tabular-mono col-rank" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{idx + 1}</span>
                         <img src={track.thumbnail || `https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`} alt={track.title} className="studio-table-thumb" />
                         <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: isCurrent ? 'var(--accent-signal)' : 'var(--text-primary)' }}>
+                          <div style={{ fontSize: '13.5px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: isCurrent ? 'var(--accent-signal)' : 'var(--text-primary)' }}>
                             {track.title}
                           </div>
                           <div style={{ fontSize: '12px', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             {track.artist}
                           </div>
                         </div>
-                        <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'right' }}>
+                        <span className="tabular-mono col-time" style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'right' }}>
                           {track.durationFormatted || '3:30'}
                         </span>
                         <button

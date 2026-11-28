@@ -12,5 +12,15 @@ export default defineConfig({
         changeOrigin: true
       }
     }
+  },
+  preview: {
+    port: 4173,
+    proxy: {
+      '/api': {
+        target: 'https://dropify-backend-wy9v.onrender.com',
+        changeOrigin: true,
+        secure: true
+      }
+    }
   }
 })

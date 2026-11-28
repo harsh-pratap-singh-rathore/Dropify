@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Download, Play, Menu, X, Sun, Moon } from 'lucide-react';
 import dropifyLogo from '../assets/brand/dropify_logo.png';
 import useTheme from './useTheme';
@@ -11,8 +11,18 @@ export default function Navbar({ onLaunchWebPlayer, theme: propTheme, toggleThem
   const theme = propTheme || themeHook.theme;
   const toggleTheme = propToggleTheme || themeHook.toggleTheme;
 
-  const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
+  const toggleMobileMenu = () => setMobileMenuOpen((prev) => !prev);
   const closeMobileMenu = () => setMobileMenuOpen(false);
+
+  // Close mobile menu automatically on Escape key
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
 
   return (
     <header className="landing-nav-wrapper">
@@ -25,8 +35,9 @@ export default function Navbar({ onLaunchWebPlayer, theme: propTheme, toggleThem
 
         {/* Concise Desktop Links */}
         <div className="nav-links-desktop">
+          <a href="#remapped-home" className="nav-link">Player</a>
           <a href="#features" className="nav-link">Features</a>
-          <a href="#experience" className="nav-link">Experience</a>
+          <a href="#downloads" className="nav-link">Downloads</a>
           <a href="#faq" className="nav-link">FAQ</a>
         </div>
 
@@ -36,8 +47,8 @@ export default function Navbar({ onLaunchWebPlayer, theme: propTheme, toggleThem
             type="button"
             className="liquid-btn-droplet nav-droplet-btn"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to Platinum Mist Light Mode' : 'Switch to Obsidian Dark Mode'}
-            title={theme === 'dark' ? 'Switch to Platinum Mist Light Mode' : 'Switch to Obsidian Dark Mode'}
+            aria-label={theme === 'dark' ? 'Switch to Platinum Mist Light Mode' : 'Switch to Smoked Titanium Dark Mode'}
+            title={theme === 'dark' ? 'Switch to Platinum Mist Light Mode' : 'Switch to Smoked Titanium Dark Mode'}
           >
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
@@ -50,7 +61,7 @@ export default function Navbar({ onLaunchWebPlayer, theme: propTheme, toggleThem
               title="Launch Dropify Web Player"
             >
               <Play size={13} fill="currentColor" />
-              <span>Player</span>
+              <span>Web Player</span>
             </button>
           )}
 
@@ -78,60 +89,72 @@ export default function Navbar({ onLaunchWebPlayer, theme: propTheme, toggleThem
             className="liquid-btn-droplet nav-mobile-toggle"
             onClick={toggleMobileMenu}
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Drawer Menu (Liquid Glass Capsule) */}
+      {/* Mobile Drawer Scrim & Menu (Opaque Smoked Glass so underlying text never bleeds through) */}
       {mobileMenuOpen && (
-        <div className="mobile-nav-menu liquid-glass with-refraction">
-          <div className="mobile-drawer-brand">
-            <img src={dropifyLogo} alt="Dropify Logo" className="mobile-drawer-logo" />
-            <div>
-              <div className="mobile-drawer-title">Dropify</div>
-              <div className="mobile-drawer-sub">v3.1.0 Liquid Glass Beta</div>
+        <>
+          <div className="mobile-drawer-scrim" onClick={closeMobileMenu} aria-hidden="true" />
+          <div className="mobile-nav-menu liquid-glass liquid-glass-strong">
+            <div className="mobile-drawer-brand">
+              <img src={dropifyLogo} alt="Dropify Logo" className="mobile-drawer-logo" />
+              <div>
+                <div className="mobile-drawer-title">Dropify</div>
+                <div className="mobile-drawer-sub">v3.1.0 Liquid Glass Beta</div>
+              </div>
             </div>
-          </div>
 
-          <a href="#features" className="mobile-nav-link" onClick={closeMobileMenu}>Features</a>
-          <a href="#experience" className="mobile-nav-link" onClick={closeMobileMenu}>Experience</a>
-          <a href="#downloads" className="mobile-nav-link" onClick={closeMobileMenu}>Downloads</a>
-          <a href="#faq" className="mobile-nav-link" onClick={closeMobileMenu}>FAQ</a>
+            <div className="mobile-nav-links-group">
+              <a href="#remapped-home" className="mobile-nav-link" onClick={closeMobileMenu}>Live Player Sandbox</a>
+              <a href="#features" className="mobile-nav-link" onClick={closeMobileMenu}>Features</a>
+              <a href="#experience" className="mobile-nav-link" onClick={closeMobileMenu}>Experience</a>
+              <a href="#downloads" className="mobile-nav-link" onClick={closeMobileMenu}>Downloads</a>
+              <a href="#faq" className="mobile-nav-link" onClick={closeMobileMenu}>FAQ</a>
+            </div>
 
-          <button
-            type="button"
-            className="mobile-nav-link theme-toggle-mobile"
-            onClick={toggleTheme}
-          >
-            <span>{theme === 'dark' ? 'Obsidian Dark Mode' : 'Platinum Mist Light'}</span>
-            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
-
-          <div className="mobile-drawer-divider" />
-
-          {onLaunchWebPlayer && (
             <button
               type="button"
-              onClick={() => { closeMobileMenu(); onLaunchWebPlayer(); }}
-              className="lg-btn lg-btn-glass"
-              style={{ width: '100%' }}
+              className="theme-toggle-mobile"
+              onClick={toggleTheme}
             >
-              <Play size={16} fill="currentColor" />
-              <span>Launch Web Player</span>
+              <span>{theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}</span>
+              <span className="theme-toggle-pill-badge">
+                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+                <span>{theme === 'dark' ? 'Dark' : 'Light'}</span>
+              </span>
             </button>
-          )}
-          <a
-            href="#downloads"
-            className="lg-btn lg-btn-crimson"
-            style={{ width: '100%' }}
-            onClick={closeMobileMenu}
-          >
-            <Download size={16} />
-            <span>Download Dropify (v3.1.0)</span>
-          </a>
-        </div>
+
+            <div className="mobile-drawer-divider" />
+
+            <div className="mobile-drawer-actions">
+              {onLaunchWebPlayer && (
+                <button
+                  type="button"
+                  onClick={() => { closeMobileMenu(); onLaunchWebPlayer(); }}
+                  className="lg-btn lg-btn-glass"
+                  style={{ width: '100%' }}
+                >
+                  <Play size={16} fill="currentColor" />
+                  <span>Launch Web Player</span>
+                </button>
+              )}
+              <a
+                href="#downloads"
+                className="lg-btn lg-btn-crimson"
+                style={{ width: '100%' }}
+                onClick={closeMobileMenu}
+              >
+                <Download size={16} />
+                <span>Download Dropify (v3.1.0)</span>
+              </a>
+            </div>
+          </div>
+        </>
       )}
     </header>
   );

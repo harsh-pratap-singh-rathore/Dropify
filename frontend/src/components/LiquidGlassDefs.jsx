@@ -2,15 +2,14 @@ import React from 'react';
 
 /**
  * ============================================================================
- * LIQUID GLASS: SVG OPTICAL REFRACTION LENS (LOCKED SKILL SPECIFICATION)
+ * LIQUID GLASS BETA: SVG OPTICAL REFRACTION LENS
  * ============================================================================
- * Parameters locked by /liquid-glass specification:
- *  - baseFrequency: 0.009 0.009
- *  - stdDeviation: 20
- *  - scale: 48
+ * Provides controlled optical lens displacement for isolated droplet buttons
+ * and meniscus edge rings without distorting readable body typography.
  */
 export function LiquidGlassDefs({
   id = 'liquid-lens-filter',
+  edgeId = 'liquid-edge-lens',
   roughness = 0.009,
   smoothness = 20,
   refractionScale = 48
@@ -57,6 +56,36 @@ export function LiquidGlassDefs({
             result="refractedBackdrop"
           />
         </filter>
+
+        <filter
+          id={edgeId}
+          x="-10%"
+          y="-10%"
+          width="120%"
+          height="120%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.009 0.009"
+            numOctaves="2"
+            seed="7"
+            result="edgeNoise"
+          />
+          <feGaussianBlur
+            in="edgeNoise"
+            stdDeviation="16"
+            result="smoothedEdgeNormals"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="smoothedEdgeNormals"
+            scale="12"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="refractedEdge"
+          />
+        </filter>
       </defs>
     </svg>
   );
@@ -66,12 +95,14 @@ export function LiquidGlassCard({
   children,
   className = '',
   withRefraction = true,
+  strong = false,
   style = {},
   ...props
 }) {
   const classes = [
     'liquid-glass',
     withRefraction ? 'with-refraction' : '',
+    strong ? 'liquid-glass-strong' : '',
     className
   ]
     .filter(Boolean)
@@ -125,10 +156,7 @@ export function LiquidGlassPlayButton({
 }
 
 export function AmbientLiquidBackdrop({ currentSong }) {
-  const art =
-    currentSong?.thumbnailHigh ||
-    currentSong?.thumbnail ||
-    (currentSong?.id ? `https://i.ytimg.com/vi/${currentSong.id}/hqdefault.jpg` : null);
+  const art = currentSong?.thumbnailHigh || currentSong?.thumbnail || (currentSong?.id ? `https://i.ytimg.com/vi/${currentSong.id}/hqdefault.jpg` : null);
 
   return (
     <div aria-hidden="true" className="ambient-liquid-backdrop">
@@ -144,5 +172,3 @@ export function AmbientLiquidBackdrop({ currentSong }) {
     </div>
   );
 }
-
-export default LiquidGlassCard;

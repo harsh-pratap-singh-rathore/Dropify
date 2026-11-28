@@ -67,8 +67,8 @@ export default function LandingPage({ onLaunchWebPlayer }) {
       {/* Hero Section with Obsidian-Crimson Emblem & Latest v3.1.0 Screenshots */}
       <HeroSection onLaunchWebPlayer={onLaunchWebPlayer} downloadTracker={downloadTracker} />
 
-      {/* Live Interactive Liquid Glass Sandbox */}
-      <RemappedHomeShowcase />
+      {/* Live Interactive 4-Track Liquid Glass Sandbox */}
+      <RemappedHomeShowcase onLaunchWebPlayer={onLaunchWebPlayer} />
 
       {/* Brand Philosophy */}
       <BrandPromise />

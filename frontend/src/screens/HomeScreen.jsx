@@ -70,13 +70,13 @@ const CLIENT_FALLBACK_SECTIONS = {
   ],
   'Midnight Favorites': [
     {
-      id: '7-x3uDFvHf4',
-      title: 'Apna Bana Le - Bhediya',
-      artist: 'Arijit Singh, Sachin-Jigar',
-      duration: 261,
-      durationFormatted: '4:21',
-      thumbnail: 'https://i.ytimg.com/vi/7-x3uDFvHf4/mqdefault.jpg',
-      thumbnailHigh: 'https://i.ytimg.com/vi/7-x3uDFvHf4/hqdefault.jpg'
+      id: 'reBEkYrqMhA',
+      title: 'Gerua',
+      artist: 'Pritam, Arijit Singh & Antara Mitra',
+      duration: 346,
+      durationFormatted: '5:46',
+      thumbnail: 'https://i.ytimg.com/vi/reBEkYrqMhA/mqdefault.jpg',
+      thumbnailHigh: 'https://i.ytimg.com/vi/reBEkYrqMhA/maxresdefault.jpg'
     },
     {
       id: '7wtfhZwyrcc',
@@ -90,103 +90,103 @@ const CLIENT_FALLBACK_SECTIONS = {
   ]
 };
 
-// Curated Spotlight Artists matching Dropify v3.1 Android Build
+// Curated Spotlight Artists with genuine full-bleed artist thumbnails
 const CURATED_SPOTLIGHT_ARTISTS = [
   {
     name: 'AUR',
     role: 'Your Rotation',
     accent: '#22C55E',
     verified: true,
-    avatar: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150&auto=format&fit=crop&q=80'
+    avatar: 'https://i.ytimg.com/vi/Y5m3FAxatX4/maxresdefault.jpg'
   },
   {
     name: 'Djo',
     role: 'DECIDE • 2022',
-    accent: '#3B82F6',
+    accent: '#52A9FF',
     verified: true,
-    avatar: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=150&auto=format&fit=crop&q=80'
+    avatar: 'https://i.ytimg.com/vi/Kf5pXDhx5Vc/maxresdefault.jpg'
   },
   {
     name: 'Banjaare & Roni',
     role: 'Your Rotation',
     accent: '#F59E0B',
     verified: true,
-    avatar: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=150&auto=format&fit=crop&q=80'
+    avatar: 'https://i.ytimg.com/vi/IaLk90h1-oo/maxresdefault.jpg'
   },
   {
     name: 'Alka Yagnik',
     role: 'Top in India',
-    accent: '#FF2D55',
+    accent: '#FF5A5F',
     verified: true,
-    avatar: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=150&auto=format&fit=crop&q=80'
+    avatar: 'https://i.ytimg.com/vi/7JeUKrefauA/maxresdefault.jpg'
   },
   {
     name: 'Arijit Singh',
     role: 'Essential Hits',
     accent: '#10B981',
     verified: true,
-    avatar: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=150&auto=format&fit=crop&q=80'
+    avatar: 'https://i.ytimg.com/vi/BddP6PYo2gs/maxresdefault.jpg'
   },
   {
     name: 'Anirudh',
     role: 'Top Composer',
     accent: '#8B5CF6',
     verified: true,
-    avatar: 'https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=150&auto=format&fit=crop&q=80'
+    avatar: 'https://i.ytimg.com/vi/V7LwfY5U5WI/maxresdefault.jpg'
   }
 ];
 
-// Curated Heavy Rotation Tracks matching Dropify v3.1 Android Build
+// Genuine Playable Heavy Rotation Tracks (100% real YouTube IDs & full-bleed covers)
 const CURATED_HEAVY_ROTATION = [
   {
     rank: '01',
-    id: 'mat_jao_aur',
+    id: 'ABHNd25mmuo',
     title: 'Mat Jao',
     artist: 'AUR',
-    duration: 228,
-    durationFormatted: '3:48',
-    thumbnail: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300&auto=format&fit=crop&q=80',
-    thumbnailHigh: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80'
+    duration: 298,
+    durationFormatted: '4:58',
+    thumbnail: 'https://i.ytimg.com/vi/ABHNd25mmuo/maxresdefault.jpg',
+    thumbnailHigh: 'https://i.ytimg.com/vi/ABHNd25mmuo/maxresdefault.jpg'
   },
   {
     rank: '02',
-    id: 'end_of_beginning_djo',
+    id: 'Kf5pXDhx5Vc',
     title: 'End of Beginning',
     artist: 'Djo',
     duration: 160,
     durationFormatted: '2:40',
-    thumbnail: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=300&auto=format&fit=crop&q=80',
-    thumbnailHigh: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80'
+    thumbnail: 'https://i.ytimg.com/vi/Kf5pXDhx5Vc/maxresdefault.jpg',
+    thumbnailHigh: 'https://i.ytimg.com/vi/Kf5pXDhx5Vc/maxresdefault.jpg'
   },
   {
     rank: '03',
-    id: 'barsaat_banjaare',
+    id: 'IaLk90h1-oo',
     title: 'Barsaat',
     artist: 'Banjaare & Roni',
-    duration: 206,
-    durationFormatted: '3:26',
-    thumbnail: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=300&auto=format&fit=crop&q=80',
-    thumbnailHigh: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=80'
+    duration: 186,
+    durationFormatted: '3:06',
+    thumbnail: 'https://i.ytimg.com/vi/IaLk90h1-oo/maxresdefault.jpg',
+    thumbnailHigh: 'https://i.ytimg.com/vi/IaLk90h1-oo/maxresdefault.jpg'
   },
   {
     rank: '04',
-    id: 'tu_hai_kahan_aur',
+    id: 'Y5m3FAxatX4',
     title: 'Tu hai kahan',
     artist: 'AUR',
-    duration: 252,
-    durationFormatted: '4:12',
-    thumbnail: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&auto=format&fit=crop&q=80',
-    thumbnailHigh: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80'
+    duration: 264,
+    durationFormatted: '4:24',
+    thumbnail: 'https://i.ytimg.com/vi/Y5m3FAxatX4/maxresdefault.jpg',
+    thumbnailHigh: 'https://i.ytimg.com/vi/Y5m3FAxatX4/maxresdefault.jpg'
   },
   {
     rank: '05',
-    id: 'chaleya_anirudh',
+    id: 'V7LwfY5U5WI',
     title: 'Chaleya - Jawan',
     artist: 'Arijit Singh, Anirudh',
     duration: 200,
     durationFormatted: '3:20',
-    thumbnail: 'https://i.ytimg.com/vi/V7LwfY5U5WI/mqdefault.jpg',
-    thumbnailHigh: 'https://i.ytimg.com/vi/V7LwfY5U5WI/hqdefault.jpg'
+    thumbnail: 'https://i.ytimg.com/vi/V7LwfY5U5WI/maxresdefault.jpg',
+    thumbnailHigh: 'https://i.ytimg.com/vi/V7LwfY5U5WI/maxresdefault.jpg'
   }
 ];
 
@@ -230,14 +230,12 @@ function ShelfSection({ sectionTitle, tracks, onPlayTrack }) {
 
 export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearchArtist }) {
   const [sections, setSections] = useState(CLIENT_FALLBACK_SECTIONS);
-  const [isLoading, setIsLoading] = useState(false);
   const [activeMood, setActiveMood] = useState('all');
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const { playSong, togglePlayPause, currentSong, isPlaying, recentlyPlayed, toggleLike, likedSongIds } = usePlayer();
+  const { playSong, togglePlayPause, currentSong, isPlaying, toggleLike, likedSongIds } = usePlayer();
 
   const fetchFeed = (mood = null, refresh = false) => {
     if (refresh) setIsRefreshing(true);
-    else setIsLoading(true);
 
     const params = new URLSearchParams();
     if (mood && mood !== 'all') params.append('mood', mood);
@@ -253,11 +251,9 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
         if (data && typeof data === 'object' && !data.error && Object.keys(data).length > 0) {
           setSections(data);
         }
-        setIsLoading(false);
         setIsRefreshing(false);
       })
       .catch(() => {
-        setIsLoading(false);
         setIsRefreshing(false);
       });
   };
@@ -277,8 +273,8 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
       ...Object.values(sections).flat().filter(Boolean)
     ];
     if (allTracks.length === 0) return;
-    const randomTrack = allTracks[Math.floor(Math.random() * allTracks.length)];
-    playSong(randomTrack);
+    const randomIdx = Math.floor(Math.random() * allTracks.length);
+    playSong(allTracks[randomIdx], allTracks, randomIdx, true);
   };
 
   const MOOD_FILTERS = [
@@ -291,10 +287,9 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
 
   return (
     <div className="remapped-home-root">
-      {/* 1. TOP 2x2 BENTO QUICK-PLAY GRID (Matching Screenshot 3) */}
+      {/* 1. TOP 2x2 BENTO QUICK-PLAY GRID */}
       <section className="home-bento-section">
         <div className="home-bento-grid">
-          {/* Card 1: Instant Shuffle */}
           <button
             type="button"
             className="home-bento-card bento-card-purple liquid-glass"
@@ -309,7 +304,6 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
             </div>
           </button>
 
-          {/* Card 2: My Playlists */}
           <button
             type="button"
             className="home-bento-card bento-card-green liquid-glass"
@@ -324,20 +318,19 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
             </div>
           </button>
 
-          {/* Card 3: End of Beginning (Djo) */}
           <button
             type="button"
-            className={`home-bento-card bento-card-track liquid-glass ${currentSong?.title === 'End of Beginning' ? 'active-playing' : ''}`}
+            className={`home-bento-card bento-card-track liquid-glass ${currentSong?.id === CURATED_HEAVY_ROTATION[1].id ? 'active-playing' : ''}`}
             onClick={() => {
               const track = CURATED_HEAVY_ROTATION[1];
-              if (currentSong?.title === 'End of Beginning') togglePlayPause();
-              else playSong(track);
+              if (currentSong?.id === track.id) togglePlayPause();
+              else playSong(track, CURATED_HEAVY_ROTATION, 1, true);
             }}
           >
             <div className="bento-track-thumb-box">
               <img src={CURATED_HEAVY_ROTATION[1].thumbnail} alt="End of Beginning" />
               <div className="bento-play-overlay">
-                {currentSong?.title === 'End of Beginning' && isPlaying ? (
+                {currentSong?.id === CURATED_HEAVY_ROTATION[1].id && isPlaying ? (
                   <Pause size={14} weight="fill" />
                 ) : (
                   <Play size={14} weight="fill" />
@@ -350,20 +343,19 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
             </div>
           </button>
 
-          {/* Card 4: Mat Jao (AUR) */}
           <button
             type="button"
-            className={`home-bento-card bento-card-track liquid-glass ${currentSong?.title === 'Mat Jao' ? 'active-playing' : ''}`}
+            className={`home-bento-card bento-card-track liquid-glass ${currentSong?.id === CURATED_HEAVY_ROTATION[0].id ? 'active-playing' : ''}`}
             onClick={() => {
               const track = CURATED_HEAVY_ROTATION[0];
-              if (currentSong?.title === 'Mat Jao') togglePlayPause();
-              else playSong(track);
+              if (currentSong?.id === track.id) togglePlayPause();
+              else playSong(track, CURATED_HEAVY_ROTATION, 0, true);
             }}
           >
             <div className="bento-track-thumb-box">
               <img src={CURATED_HEAVY_ROTATION[0].thumbnail} alt="Mat Jao" />
               <div className="bento-play-overlay">
-                {currentSong?.title === 'Mat Jao' && isPlaying ? (
+                {currentSong?.id === CURATED_HEAVY_ROTATION[0].id && isPlaying ? (
                   <Pause size={14} weight="fill" />
                 ) : (
                   <Play size={14} weight="fill" />
@@ -378,7 +370,7 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
         </div>
       </section>
 
-      {/* 2. SPOTLIGHT ARTISTS SECTION (Matching Screenshot 3) */}
+      {/* 2. SPOTLIGHT ARTISTS SECTION */}
       <section className="home-spotlight-section">
         <div className="home-section-header-row">
           <h2 className="home-section-title font-editorial">Spotlight Artists</h2>
@@ -407,27 +399,27 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
         </div>
       </section>
 
-      {/* 3. HEAVY ROTATION TOP 5 (Matching Screenshot 3) */}
+      {/* 3. HEAVY ROTATION TOP 5 */}
       <section className="home-heavy-rotation-section">
         <div className="home-section-header-row">
           <h2 className="home-section-title font-editorial">Heavy Rotation</h2>
           <span className="home-section-tag-mono">TOP 5</span>
         </div>
 
-        <div className="heavy-rotation-card-container liquid-glass with-refraction">
+        <div className="heavy-rotation-card-container liquid-glass">
           <div className="heavy-rotation-list">
-            {CURATED_HEAVY_ROTATION.map((track) => {
-              const isCurrent = currentSong?.title === track.title || currentSong?.id === track.id;
+            {CURATED_HEAVY_ROTATION.map((track, idx) => {
+              const isCurrent = currentSong?.id === track.id;
               const isTrackPlaying = isCurrent && isPlaying;
               const isLiked = likedSongIds?.has(track.id);
 
               return (
                 <div
-                  key={track.rank}
+                  key={track.id}
                   className={`heavy-track-row ${isCurrent ? 'active' : ''}`}
                   onClick={() => {
                     if (isCurrent) togglePlayPause();
-                    else playSong(track);
+                    else playSong(track, CURATED_HEAVY_ROTATION, idx, true);
                   }}
                 >
                   <span className="heavy-track-rank">{track.rank}</span>
@@ -460,7 +452,7 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
                     <Heart
                       size={18}
                       weight={isLiked ? 'fill' : 'regular'}
-                      color={isLiked ? '#FF2D55' : 'currentColor'}
+                      color={isLiked ? '#FF5A5F' : 'currentColor'}
                     />
                   </button>
 
@@ -470,7 +462,7 @@ export default function HomeScreen({ onNavigateTaste, onNavigateLibrary, onSearc
                     onClick={(e) => {
                       e.stopPropagation();
                       if (isCurrent) togglePlayPause();
-                      else playSong(track);
+                      else playSong(track, CURATED_HEAVY_ROTATION, idx, true);
                     }}
                     aria-label={isTrackPlaying ? 'Pause' : 'Play'}
                   >

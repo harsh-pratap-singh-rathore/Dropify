@@ -229,7 +229,6 @@ function MainApp({ onBackToLanding }) {
       <SpeedPitchModal />
       <ShareModal />
       <SettingsModal onOpenEq={() => setIsEqOpen(true)} />
-      {!isElectron && <DynamicIsland standalone={false} />}
     </div>
   );
 }
