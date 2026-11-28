@@ -15,28 +15,28 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
     bento: {
       image: screenshotHome,
       title: "Atelier Swiping Hero Home",
-      alt: "Dropify v3.0 Atelier Slate Home Screen with Swiping Hero Cards",
+      alt: "Dropify v3.1.0 Atelier Slate Home Screen with Swiping Hero Cards",
       badge1: "Swiping Hero Cards",
       badge2: "Liquid Glass 4-Tab Dock"
     },
     turntable: {
       image: screenshotTurntable,
       title: "360° Rotary Dial & Blurred Art",
-      alt: "Dropify v3.0 Blurred Album Art Player and 360° Dial",
+      alt: "Dropify v3.1.0 Blurred Album Art Player and 360° Dial",
       badge1: "Blurred Art Wallpaper",
       badge2: "Luminous Seekbar Glow"
     },
     artists: {
       image: screenshotHome,
       title: "Dynamic Artists & Official Catalog",
-      alt: "Dropify v3.0 Dynamic India & Global Artists",
+      alt: "Dropify v3.1.0 Dynamic India & Global Artists",
       badge1: "Official Music Catalog",
       badge2: "Top India + Global"
     },
     lyrics: {
       image: screenshotLyrics,
       title: "Live Draggable Queue & Lyrics",
-      alt: "Dropify v3.0 Draggable Queue and Synced Lyrics",
+      alt: "Dropify v3.1.0 Draggable Queue and Synced Lyrics",
       badge1: "Drag-to-Reorder Queue",
       badge2: "Synced Lyrics + Radio"
     }
@@ -52,7 +52,7 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
           <div className="hero-content">
             <div className="hero-pill-badge">
               <span className="hero-dot"></span>
-              <span>DROPIFY V3.0 // ATELIER SLATE & LIQUID GLASS</span>
+              <span>DROPIFY V3.1 // LIQUID GLASS BETA</span>
             </div>
 
             <h1 className="hero-heading">
@@ -67,13 +67,13 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
             </div>
 
             <p className="hero-description">
-              Dropify v3.0 introduces a redesigned Home Screen with tall swiping Hero Cards, a refractive Liquid Glass Dock, Mini-Player &amp; Fullscreen Player over blurred album-art wallpaper, a luminous tip-glow seekbar, official YouTube Music catalog search, and a live drag-to-reorder queue.
+              Dropify v3.1 introduces the glossy Obsidian-Crimson icon, locked Liquid Glass optical refraction, buttery 120fps adaptive motion, seamless multi-provider synced lyrics, HD 360° dial playback, pull-to-refresh mixes, and hardened zero-ANR offline downloads.
             </p>
 
             <div className="hero-actions">
               <a href="#downloads" className="neo-btn neo-btn-primary">
                 <Download size={18} />
-                <span>Download Dropify (v3.0)</span>
+                <span>Download Dropify (v3.1.0)</span>
               </a>
 
               {onLaunchWebPlayer && (

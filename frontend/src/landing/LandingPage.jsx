@@ -16,6 +16,7 @@ import FaqSection from './FaqSection';
 import FinalCta from './FinalCta';
 import Footer from './Footer';
 import ChecksumModal from './ChecksumModal';
+import { LiquidGlassDefs } from '../components/LiquidGlassDefs';
 
 export default function LandingPage({ onLaunchWebPlayer }) {
   const [checksumModalOpen, setChecksumModalOpen] = useState(false);
@@ -45,6 +46,7 @@ export default function LandingPage({ onLaunchWebPlayer }) {
 
   return (
     <div className={`dropify-landing ${theme === 'dark' ? 'dark' : ''}`} data-theme={theme}>
+      <LiquidGlassDefs />
       {/* Top Sticky Navigation */}
       <Navbar onLaunchWebPlayer={onLaunchWebPlayer} theme={theme} toggleTheme={toggleTheme} />
 

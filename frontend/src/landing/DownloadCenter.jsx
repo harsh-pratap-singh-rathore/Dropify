@@ -12,11 +12,11 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
   };
   const [releaseInfo, setReleaseInfo] = useState({
     android: {
-      version: '3.0',
-      filename: 'dropify-v3.0.apk',
-      sizeFormatted: '20.3 MB',
-      sha256: 'B2E3AD96A0E694B6B9F66D432A9087297E8BB00DB2F03377612307F9FC929EC0',
-      downloadUrl: '/downloads/dropify-v3.0.apk',
+      version: '3.1.0',
+      filename: 'dropify-v3.1.0.apk',
+      sizeFormatted: '4.5 MB',
+      sha256: '7345BD7D1B38EA000AF4F5E086B4978F013B6A0DD471E2792D957898C1D6E363',
+      downloadUrl: '/downloads/dropify-v3.1.0.apk',
       minOs: 'Android 8.0 (Oreo) or higher'
     },
     windows: {

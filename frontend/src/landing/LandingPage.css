@@ -344,13 +344,17 @@ html, body {
 }
 
 .neo-btn-primary {
-  background: var(--color-sunset);
+  background: linear-gradient(135deg, #161822 0%, #9E1324 100%);
+  border-color: rgba(255, 255, 255, 0.24);
   color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 26px rgba(158, 19, 36, 0.28);
 }
 
 .neo-btn-primary:hover {
-  background: linear-gradient(135deg, #FF1C55 0%, #FF4D52 100%);
+  background: linear-gradient(135deg, #1F2230 0%, #C8192E 100%);
+  border-color: rgba(255, 255, 255, 0.42);
   color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 14px 32px rgba(200, 25, 46, 0.38);
 }
 
 .neo-btn-secondary {
@@ -380,20 +384,22 @@ html, body {
   box-shadow: 1px 1px 0px var(--color-black);
 }
 
-/* Neo-Brutalist Cards */
+/* Liquid Glass Cards */
 .neo-card {
-  background-color: var(--color-card);
-  border: var(--border-thick);
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur, 2px)) saturate(var(--liquid-glass-saturate, 124%));
+  backdrop-filter: url(#liquid-lens-filter) blur(var(--liquid-glass-blur, 2px)) saturate(var(--liquid-glass-saturate, 124%));
+  border: 1px solid var(--liquid-glass-border, rgba(20, 22, 29, 0.14));
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-md);
-  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: var(--liquid-glass-inner-sheen, inset 0 1.5px 0.5px rgba(255, 255, 255, 0.65)), var(--shadow-md);
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s ease;
   position: relative;
   overflow: hidden;
 }
 
 .neo-card:hover {
   transform: translate(-3px, -3px);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--liquid-glass-inner-sheen, inset 0 1.5px 0.5px rgba(255, 255, 255, 0.8)), var(--shadow-xl);
 }
 
 /* Washi Tape / Accent Tab Decoration */
@@ -434,12 +440,12 @@ html, body {
   max-width: 1160px;
   width: 100%;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: var(--border-thick);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: url(#liquid-lens-filter) blur(var(--liquid-glass-blur, 2px)) saturate(var(--liquid-glass-saturate, 124%));
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur, 2px)) saturate(var(--liquid-glass-saturate, 124%));
+  border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--liquid-glass-inner-sheen, inset 0 1.5px 0.5px rgba(255, 255, 255, 0.85)), var(--shadow-md);
   padding: 10px 20px;
   display: flex;
   align-items: center;
@@ -2950,12 +2956,18 @@ html, body {
    AMOLED DARK MODE COMPONENT OVERRIDES
    ========================================================================== */
 
-/* 1. Navbar & Mobile Navigation */
+/* 1. Navbar & Mobile Navigation — Liquid Glass Beta Optical Spec */
 [data-theme="dark"] .landing-nav,
 .dark .landing-nav {
-  background: rgba(10, 10, 14, 0.88);
-  border-color: #2B2B38;
-  box-shadow: var(--shadow-md);
+  background: rgba(18, 20, 29, 0.35);
+  backdrop-filter: url(#liquid-lens-filter) blur(var(--liquid-glass-blur, 2px)) saturate(var(--liquid-glass-saturate, 124%));
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur, 2px)) saturate(var(--liquid-glass-saturate, 124%));
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.38),
+    inset 0 -1.5px 1px rgba(0, 0, 0, 0.42),
+    inset 0 0 var(--edge-meniscus-depth, 33px) rgba(255, 255, 255, 0.08),
+    var(--shadow-md);
 }
 
 [data-theme="dark"] .nav-brand,
@@ -3035,14 +3047,24 @@ html, body {
 
 [data-theme="dark"] .neo-card,
 .dark .neo-card {
-  background-color: #0D0D12;
-  border-color: #2B2B38;
+  background: rgba(18, 20, 29, 0.28);
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur, 2px)) saturate(var(--liquid-glass-saturate, 124%));
+  backdrop-filter: url(#liquid-lens-filter) blur(var(--liquid-glass-blur, 2px)) saturate(var(--liquid-glass-saturate, 124%));
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.26),
+    inset 0 -1.5px 1px rgba(0, 0, 0, 0.45),
+    inset 0 0 28px rgba(255, 255, 255, 0.04),
+    var(--shadow-md);
 }
 
 [data-theme="dark"] .neo-card:hover,
 .dark .neo-card:hover {
-  border-color: #404054;
-  box-shadow: 0 0 20px rgba(255, 51, 102, 0.1), 8px 8px 0px #000000;
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.38),
+    0 0 24px rgba(195, 20, 42, 0.16),
+    var(--shadow-xl);
 }
 
 /* 3. Hero Section */
