@@ -195,24 +195,24 @@ export default function PlayerBar() {
               <Shuffle size={16} />
             </button>
 
-            <button className="btn-control" onClick={playPrevious} title="Previous (Shift+Left)">
-              <SkipBack size={18} />
+            <button className="liquid-btn-droplet" style={{ width: '34px', height: '34px' }} onClick={playPrevious} title="Previous (Shift+Left)">
+              <SkipBack size={15} />
             </button>
 
             <button
-              className="btn-control-play"
+              className="liquid-btn-droplet play-btn-hero"
               onClick={togglePlayPause}
               title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
             >
               {isPlaying ? (
-                <Pause size={18} color="#000000" />
+                <Pause size={18} color="#ffffff" fill="#ffffff" />
               ) : (
-                <Play size={18} fill="#000000" color="#000000" style={{ marginLeft: '2px' }} />
+                <Play size={18} fill="#ffffff" color="#ffffff" style={{ marginLeft: '2px' }} />
               )}
             </button>
 
-            <button className="btn-control" onClick={() => playNext(true)} title="Next (Shift+Right)">
-              <SkipForward size={18} />
+            <button className="liquid-btn-droplet" style={{ width: '34px', height: '34px' }} onClick={() => playNext(true)} title="Next (Shift+Right)">
+              <SkipForward size={15} />
             </button>
 
             <button

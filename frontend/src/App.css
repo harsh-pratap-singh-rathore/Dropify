@@ -2724,8 +2724,8 @@ body:has(.desktop-window-titlebar) .navbar-container {
   border-right: none !important;
   border-top: none !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-  background: var(--glass-surface, rgba(18, 18, 18, 0.40)) !important;
-  backdrop-filter: blur(22px) saturate(165%) brightness(1.06) !important;
+  background: rgba(20, 22, 30, 0.58) !important;
+  backdrop-filter: blur(22px) saturate(165%) brightness(1.05) !important;
   -webkit-backdrop-filter: blur(22px) saturate(165%) brightness(1.06) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 8px 28px rgba(0, 0, 0, 0.35) !important;
   padding: 0 24px !important;
@@ -2815,17 +2815,22 @@ body:has(.desktop-window-titlebar) .content-container {
   justify-content: space-between !important;
   width: calc(100% - 36px) !important;
   max-width: 980px !important;
-  height: 68px !important;
+  height: 76px !important;
   padding: 0 22px !important;
-  background: var(--glass-surface, rgba(18, 18, 18, 0.42)) !important;
-  backdrop-filter: blur(18px) saturate(160%) brightness(1.06) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(160%) brightness(1.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(20, 22, 30, 0.58) !important;
+  backdrop-filter: url(#liquid-lens-filter) blur(20px) saturate(170%) brightness(1.05) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%) brightness(1.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
   border-radius: 28px !important;
-  box-shadow: var(--glass-inner-sheen, inset 0 1px 0 rgba(255, 255, 255, 0.28)), 0 20px 48px rgba(0, 0, 0, 0.55) !important;
+  box-shadow: inset 0 1.5px 0.5px rgba(255, 255, 255, 0.45), 0 24px 60px rgba(0, 0, 0, 0.55) !important;
   position: relative !important;
   box-sizing: border-box !important;
   overflow: visible !important;
+}
+
+[data-theme="light"] .player-bar.desktop-docked-player {
+  background: rgba(246, 248, 252, 0.72) !important;
+  border: 1px solid rgba(17, 19, 24, 0.12) !important;
 }
 
 .player-bar.desktop-docked-player::before {
@@ -2833,13 +2838,26 @@ body:has(.desktop-window-titlebar) .content-container {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
-  background: var(--glass-rim);
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.18) 35%, rgba(255,255,255,0.02) 65%, rgba(255,255,255,0.40) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  z-index: 1;
+  z-index: 10;
+}
+
+.player-bar.desktop-docked-player::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 9;
+  box-shadow:
+    inset 0 0 33px rgba(255, 255, 255, 0.18),
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35);
 }
 
 .player-dock-progress-track {

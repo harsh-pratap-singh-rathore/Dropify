@@ -710,15 +710,15 @@ export default function FullscreenPlayer() {
           <span className="time-text sketch-font-mono">{formatSeconds(duration)}</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
-          <button className="btn-control" onClick={playPrevious} aria-label="Previous">
-            <SkipBack size={26} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
+          <button className="liquid-btn-droplet" style={{ width: '48px', height: '48px' }} onClick={playPrevious} aria-label="Previous">
+            <SkipBack size={22} />
           </button>
-          <button className="btn-control-play" style={{ width: '56px', height: '56px' }} onClick={togglePlayPause} aria-label="Play/Pause">
-            {isPlaying ? <Pause size={26} color="#0B0B0D" fill="#0B0B0D" /> : <Play size={26} fill="#0B0B0D" color="#0B0B0D" style={{ marginLeft: '3px' }} />}
+          <button className="liquid-btn-droplet play-btn-hero" style={{ width: '64px', height: '64px' }} onClick={togglePlayPause} aria-label="Play/Pause">
+            {isPlaying ? <Pause size={26} color="#ffffff" fill="#ffffff" /> : <Play size={26} fill="#ffffff" color="#ffffff" style={{ marginLeft: '3px' }} />}
           </button>
-          <button className="btn-control" onClick={() => playNext(true)} aria-label="Next">
-            <SkipForward size={26} />
+          <button className="liquid-btn-droplet" style={{ width: '48px', height: '48px' }} onClick={() => playNext(true)} aria-label="Next">
+            <SkipForward size={22} />
           </button>
         </div>
       </div>
