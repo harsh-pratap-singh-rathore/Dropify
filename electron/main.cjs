@@ -769,7 +769,7 @@ app.on('will-quit', () => {
     dynamicIslandWindow = null;
   }
 
-  if (backendProcess) {
+  if (typeof backendProcess !== 'undefined' && backendProcess) {
     try {
       backendProcess.kill();
     } catch (_) {}

@@ -750,8 +750,8 @@ class AudioManager {
       }
     };
 
-    // Buffer timeout: if native stream does not buffer within 3s (mobile) / 4s (desktop), fallback to YouTube
-    const timeoutMs = isMobile ? 3000 : 4000;
+    // Buffer timeout: allow sufficient time for direct high-res stream resolution before falling back to YouTube
+    const timeoutMs = isMobile ? 5000 : 12000;
     this.bufferTimeout = setTimeout(() => {
       if (this.playRequestId !== requestId) return;
       if (this.currentMode === 'audio' && current.readyState < 2) {

@@ -171,143 +171,51 @@ body:has(.dynamic-island-standalone-root) #root {
   letter-spacing: 0.02em;
 }
 
-/* Frosted Liquid Glass Surface Specification (Specular Rim + Meniscus Curvature + Frosted Backing) */
+/* Clean Frosted Glass Surface Specification (Opaque-Frosted, Zero Lag) */
 .liquid-glass {
   position: relative;
-  background: var(--glass-frosted, rgba(20, 22, 30, 0.56));
-  backdrop-filter: url(#liquid-lens-filter) blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  box-shadow: inset 0 1.5px 0.5px rgba(255, 255, 255, 0.45), 0 24px 60px rgba(0, 0, 0, 0.55);
-  border-radius: 28px;
-  overflow: visible;
-  transform: none !important;
-  transition: border-color 0.15s ease, background 0.15s ease !important;
-}
-
-.liquid-glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.18) 35%, rgba(255,255,255,0.02) 65%, rgba(255,255,255,0.40) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.liquid-glass::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 9;
-  box-shadow:
-    inset 0 0 33px rgba(255, 255, 255, 0.20),
-    inset 0 1.5px 3px rgba(255, 255, 255, 0.58),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.35);
+  background: rgba(22, 24, 32, 0.84);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 40px rgba(0, 0, 0, 0.55);
+  border-radius: 22px;
 }
 
 [data-theme="light"] .liquid-glass {
-  background: rgba(246, 248, 252, 0.68);
-  border-color: rgba(17, 19, 24, 0.12);
+  background: rgba(242, 244, 248, 0.88);
+  border-color: rgba(17, 19, 24, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 32px rgba(17, 19, 24, 0.08);
 }
 
-/* Isolated Liquid Droplet Buttons (Prev, Play, Next, FABs) */
-.liquid-btn-droplet {
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  position: relative;
-  border-radius: 50%;
-  user-select: none;
-  transform: none !important;
-  backdrop-filter: url(#liquid-lens-filter) blur(12px) saturate(185%) brightness(1.12);
-  -webkit-backdrop-filter: blur(12px) saturate(185%) brightness(1.12);
-  background: rgba(255, 255, 255, 0.12);
-  border: 1.2px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
-  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.72), 0 8px 20px rgba(0, 0, 0, 0.40);
-  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.liquid-btn-droplet::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  padding: 1.5px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.25) 40%, rgba(0,0,0,0.2) 65%, rgba(255,255,255,0.65) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.liquid-btn-droplet:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.60);
-  box-shadow: inset 0 1.5px 1px #ffffff, 0 10px 24px rgba(0, 0, 0, 0.50);
-}
-
-.liquid-btn-droplet:active {
-  transform: scale(0.96) !important;
-}
-
-.liquid-btn-droplet.play-btn-hero {
-  width: 48px;
-  height: 48px;
-  background: rgba(255, 255, 255, 0.22);
-  border: 1.5px solid rgba(255, 255, 255, 0.65);
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-    0 14px 34px rgba(0, 0, 0, 0.58),
-    0 0 22px rgba(207, 212, 234, 0.28);
-}
-
-/* Tier 2 Frosted Glass Cards (Lightweight: no SVG lens shader on scrolling grid) */
+/* Tier 2 Frosted Cards (Zero backdrop-filter on scrolling cards for 120fps UI) */
 .sketch-card {
   position: relative;
-  background: rgba(24, 26, 34, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(26, 28, 36, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--sketch-radius);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 24px rgba(255, 255, 255, 0.04), var(--sketch-shadow-sm);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  box-shadow: var(--sketch-shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+[data-theme="amoled"] .sketch-card {
+  background: rgba(16, 17, 22, 0.94);
 }
 [data-theme="light"] .sketch-card {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(17, 19, 24, 0.10);
-}
-.sketch-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: var(--glass-rim);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 1;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 19, 24, 0.09);
 }
 .sketch-card:hover {
-  border-color: rgba(255, 255, 255, 0.26);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), var(--sketch-shadow-hover);
+  border-color: rgba(207, 212, 234, 0.25);
+  box-shadow: var(--sketch-shadow-hover);
 }
 
 .modal-content.sketch-card {
-  background: rgba(20, 22, 30, 0.72) !important;
-  backdrop-filter: blur(24px) saturate(170%) brightness(1.04) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(170%) brightness(1.04) !important;
+  background: rgba(22, 24, 32, 0.88) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
 }
 [data-theme="light"] .modal-content.sketch-card {
-  background: rgba(248, 250, 252, 0.82) !important;
+  background: rgba(245, 247, 250, 0.92) !important;
 }
 
 .sketch-btn {
