@@ -6,40 +6,36 @@ export default function FaqSection() {
 
   const faqs = [
     {
-      q: "What is Dropify?",
-      a: "Dropify is a crafted, ad-free music player available as a native Android app, a Windows desktop app, and an interactive web player. It combines high-definition streaming with a 2D tactile design system, rotating vinyl turntable, synchronized lyrics, and a 10-band graphic equalizer."
+      q: 'What is Dropify?',
+      a: 'Dropify is an ad-free, open-source music player available for Android (Liquid Glass Beta), Windows PC (Anodized Studio), and Web. It brings studio-grade 320k Opus streaming, a 360° HD rotary dial, box-free synced lyrics, and a 10-band graphic equalizer together with zero ads or subscriptions.'
     },
     {
-      q: "What is new in Dropify v3.1?",
-      a: "Dropify v3.1 introduces the new Glossy Obsidian-Crimson emblem, Liquid Glass Beta optical refraction UI, adaptive 60–120Hz silky animations, box-free integrated synced lyrics backed by verified LRCLIB + NetEase + Lyrics.ovh matching, HD 360° dial art, pull-to-refresh home mixes, and zero-ANR offline downloads."
+      q: 'What is new in Dropify v3.1.0?',
+      a: 'Dropify v3.1.0 introduces the glossy Obsidian-Crimson chrome emblem, full Liquid Glass optical refraction across cards and droplet buttons, the Soria editorial serif typography system, box-free fluid lyrics backed by LRCLIB + NetEase + Lyrics.ovh matching, HD 360° dial playback, pull-to-refresh mixes, and zero-ANR offline downloads.'
     },
     {
-      q: "Is Dropify truly 100% free with no ads?",
-      a: "Yes. Dropify is completely free and contains no audio advertisements, commercial video banners, or paid subscription tiers. You get the full listening experience without interruptions."
+      q: 'Is Dropify truly 100% free with zero ads?',
+      a: 'Yes. Dropify contains no audio advertisements, video banners, or subscription paywalls. Every audiophile feature—offline storage, 10-band EQ, varispeed, and lossless-feel Opus streams—is completely unlocked.'
     },
     {
-      q: "Where does the music come from?",
-      a: "Dropify streams music via high-fidelity YouTube Music audio streams (using 320k Opus audio codecs) resolved dynamically through our backend streaming proxy. This gives you access to a catalog of millions of songs, covers, remixes, and soundscapes."
+      q: 'How do I install the Android APK (v3.1.0)?',
+      a: "Download dropify-v3.1.0.apk directly to your Android phone (4.5 MB). Tap the downloaded APK in your browser or Files app, allow 'Install unknown apps' for that source if prompted once, and confirm Install."
     },
     {
-      q: "How do I install the Android APK?",
-      a: "Download the dropify-v3.1.0.apk file directly onto your Android device. When you tap to open it, Android may ask permission to 'Install unknown apps' from your browser or file manager. Enable this one-time permission, confirm the install prompt, and Dropify will be installed on your home screen."
+      q: 'How do I install Dropify on Windows PC (v3.0 Beta)?',
+      a: "Download Dropify Setup 3.0.0-beta.1.exe (or Dropify-Portable-3.0.0-beta.1.exe if you prefer running without installation) for the 3-pane Anodized Studio desktop app. If Windows SmartScreen appears on the unsigned open-source binary, click 'More info' → 'Run anyway'."
     },
     {
-      q: "How do I install the Windows desktop application?",
-      a: "Download Dropify Setup 2.0.2.exe and run the installer. You can also choose Dropify-Portable-2.0.2.exe if you prefer a standalone executable that runs immediately without installation. If Windows SmartScreen displays an alert, simply click 'More info' and 'Run anyway'."
+      q: 'Can I still use Dropify directly in my web browser?',
+      a: "Yes! Click 'Player' in the top bar (or 'Launch Web Player' in the hero section) anytime to open the Dropify Web Studio directly inside any modern desktop or mobile browser."
     },
     {
-      q: "Can I still listen to music directly in my web browser?",
-      a: "Yes! While our native Android and Windows applications offer the best performance, background playback, and system controls, you can also launch the Dropify Web Player directly in any modern desktop or mobile browser by clicking 'Web Player' in the navigation bar."
+      q: 'Does Dropify support offline music downloads?',
+      a: 'Yes! Dropify v3.1.0 features hardened zero-ANR background downloading so you can save favorite tracks locally and keep listening even without an active internet connection.'
     },
     {
-      q: "Does Dropify work without an internet connection?",
-      a: "Yes! Dropify v2.0.2 includes Offline Downloads and full Offline Mode reverse-engineered from Echo Music. You can download your favorite tracks directly to local storage to listen anytime without internet access."
-    },
-    {
-      q: "How do future updates work?",
-      a: "When a new version is compiled, updated APKs and Windows installers are published to this official website and the GitHub repository. You can simply download and install the new version over your existing installation without losing your playlists or favorites."
+      q: 'How do future updates work?',
+      a: 'Both Android and Windows builds check the central Dropify release manifest (/api/updates) automatically. Whenever a new signed release publishes, you receive an in-app update notification while keeping all playlists and liked tracks safe.'
     }
   ];
 
@@ -51,10 +47,10 @@ export default function FaqSection() {
     <section id="faq" className="landing-section">
       <div className="landing-container">
         <div className="section-header">
-          <div className="section-tag cyan">Common Questions</div>
-          <h2 className="section-title">Frequently Asked Questions</h2>
+          <div className="section-tag liquid-glass">Common Questions</div>
+          <h2 className="section-title font-editorial">Frequently Asked Questions</h2>
           <p className="section-subtitle">
-            Everything you need to know about Dropify, supported platforms, and installation.
+            Everything you need to know about Dropify v3.1, supported platforms, and safe installation.
           </p>
         </div>
 
@@ -62,15 +58,16 @@ export default function FaqSection() {
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div key={idx} className={`faq-item ${isOpen ? 'open' : ''}`}>
+              <div key={idx} className={`liquid-glass faq-item ${isOpen ? 'open' : ''}`}>
                 <button
+                  type="button"
                   className="faq-trigger"
                   onClick={() => toggleFaq(idx)}
                   aria-expanded={isOpen}
                 >
                   <span>{faq.q}</span>
-                  <span className="faq-chevron">
-                    <ChevronDown size={18} />
+                  <span className="liquid-btn-droplet faq-chevron">
+                    <ChevronDown size={17} />
                   </span>
                 </button>
                 {isOpen && (

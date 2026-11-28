@@ -6,192 +6,194 @@ export default function PlatformShowcase() {
   const [activePlatform, setActivePlatform] = useState('android'); // 'android' | 'windows'
 
   const eqBands = [
-    { freq: '32Hz', gain: '+2dB', height: '65%' },
-    { freq: '64Hz', gain: '+3dB', height: '78%' },
-    { freq: '125Hz', gain: '+1.5dB', height: '58%' },
-    { freq: '250Hz', gain: '0dB', height: '45%' },
-    { freq: '500Hz', gain: '-1dB', height: '38%' },
-    { freq: '1kHz', gain: '+0.5dB', height: '52%' },
-    { freq: '2kHz', gain: '+1.5dB', height: '62%' },
-    { freq: '4kHz', gain: '+2.5dB', height: '74%' },
-    { freq: '8kHz', gain: '+3dB', height: '82%' },
-    { freq: '16kHz', gain: '+2dB', height: '68%' }
+    { freq: '32Hz', height: '65%' },
+    { freq: '64Hz', height: '78%' },
+    { freq: '125Hz', height: '58%' },
+    { freq: '250Hz', height: '45%' },
+    { freq: '500Hz', height: '38%' },
+    { freq: '1kHz', height: '52%' },
+    { freq: '2kHz', height: '62%' },
+    { freq: '4kHz', height: '74%' },
+    { freq: '8kHz', height: '82%' },
+    { freq: '16kHz', height: '68%' }
   ];
 
   return (
     <section id="platforms" className="landing-section">
       <div className="landing-container">
         <div className="section-header">
-          <div className="section-tag pink">Two Dedicated Native Experiences</div>
-          <h2 className="section-title">Built specifically for your device.</h2>
+          <div className="section-tag liquid-glass">Two Native Experiences</div>
+          <h2 className="section-title font-editorial">Engineered specifically for your OS.</h2>
           <p className="section-subtitle">
-            Whether on your Android smartphone or your Windows workstation, Dropify delivers a dedicated listening experience tuned to the OS.
+            Native Android Kotlin with Jetpack Compose Liquid Glass, and an architectural 3-pane Electron workstation built for Windows PC.
           </p>
         </div>
 
-        {/* Platform Toggle Tabs */}
+        {/* Platform Switcher */}
         <div className="platform-tabs-nav">
           <button
-            className={`platform-tab-button ${activePlatform === 'android' ? 'active' : ''}`}
+            type="button"
+            className={`platform-tab-button liquid-glass ${activePlatform === 'android' ? 'active' : ''}`}
             onClick={() => setActivePlatform('android')}
           >
-            <Smartphone size={20} />
-            <span>Android (APK)</span>
+            <Smartphone size={19} />
+            <span>Android APK (v3.1.0)</span>
           </button>
           <button
-            className={`platform-tab-button ${activePlatform === 'windows' ? 'active' : ''}`}
+            type="button"
+            className={`platform-tab-button liquid-glass ${activePlatform === 'windows' ? 'active' : ''}`}
             onClick={() => setActivePlatform('windows')}
           >
-            <Monitor size={20} />
-            <span>Windows PC (Desktop)</span>
+            <Monitor size={19} />
+            <span>Windows PC (v3.0 Beta)</span>
           </button>
         </div>
 
-        {/* Tab Content 1: Android */}
+        {/* Tab 1: Android v3.1.0 */}
         {activePlatform === 'android' && (
-          <div className="platform-card-wrapper">
+          <div className="platform-card-wrapper liquid-glass with-refraction">
             <div className="platform-grid">
               <div className="platform-info-col">
                 <div className="platform-badge-row">
-                  <span className="platform-meta-tag" style={{ background: 'var(--color-green-light)', color: '#065F46' }}>
+                  <span className="platform-meta-tag platform-meta-accent-green">
                     ANDROID 8.0+ (API 26+)
                   </span>
                   <span className="platform-meta-tag platform-meta-tag-neutral">
-                    ARM64 & ARMv7
+                    UNIVERSAL APK • 4.5 MB
                   </span>
                 </div>
 
-                <h3 className="platform-title">Native Android. Lightweight & battery-conscious.</h3>
+                <h3 className="platform-title font-editorial">
+                  Native Liquid Glass & 120Hz silky responsiveness.
+                </h3>
                 <p className="platform-desc">
-                  Built natively with Jetpack Compose and AndroidX Media3 / ExoPlayer. Runs quietly in the background without draining your battery or lagging your device.
+                  Compiled natively with Jetpack Compose and AndroidX Media3 / ExoPlayer. Dropify v3.1 pairs the new Obsidian-Crimson emblem and Soria editorial typography with optical backdrop lenses and background battery efficiency.
                 </p>
 
                 <ul className="platform-checklist">
                   <li className="platform-check-item">
-                    <span className="check-pill"><Check size={14} /></span>
-                    <span>Persistent Foreground Media Service with Lockscreen Controls</span>
+                    <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
+                    <span>Liquid Glass Dock, Mini-Player & 360° HD Dial Player</span>
                   </li>
                   <li className="platform-check-item">
-                    <span className="check-pill"><Check size={14} /></span>
-                    <span>Direct Like/Unlike button in system notification drawer</span>
+                    <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
+                    <span>Box-Free LRCLIB + NetEase + Lyrics.ovh Verified Sync</span>
                   </li>
                   <li className="platform-check-item">
-                    <span className="check-pill"><Check size={14} /></span>
-                    <span>Turntable vinyl animation and paper-ruled synced lyrics</span>
+                    <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
+                    <span>Zero-ANR Offline Downloads & Media3 Lockscreen Controls</span>
                   </li>
                   <li className="platform-check-item">
-                    <span className="check-pill"><Check size={14} /></span>
-                    <span>Edge-to-edge system bar insets and smart hierarchical back navigation</span>
+                    <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
+                    <span>Pull-to-Refresh Daily Mixes & Spotlight Artist Hubs</span>
                   </li>
                 </ul>
 
-                <a href="#downloads" className="neo-btn neo-btn-primary">
+                <a href="#downloads" className="lg-btn lg-btn-crimson">
                   <Download size={18} />
-                  <span>Download Android APK (v2.0.3.1)</span>
+                  <span>Download Android APK (v3.1.0)</span>
                 </a>
               </div>
 
               <div className="platform-visual-col">
                 <div className="experience-phone-chassis platform-phone-chassis">
                   <div className="smartphone-camera-pill">
-                    <span className="camera-lens-dot"></span>
+                    <span className="camera-lens-dot" />
                   </div>
-                  <img src={screenshotTurntable} alt="Dropify Android Screenshot" loading="lazy" />
+                  <img src={screenshotTurntable} alt="Dropify v3.1.0 Android Dial Screenshot" loading="lazy" />
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* Tab Content 2: Windows PC */}
+        {/* Tab 2: Windows PC v3.0.0-beta.1 */}
         {activePlatform === 'windows' && (
-          <div className="platform-card-wrapper">
+          <div className="platform-card-wrapper liquid-glass with-refraction">
             <div className="platform-grid">
               <div className="platform-info-col">
                 <div className="platform-badge-row">
-                  <span className="platform-meta-tag" style={{ background: 'var(--color-cyan-light)', color: '#0369A1' }}>
-                    WINDOWS 10 & 11 (64-BIT)
+                  <span className="platform-meta-tag platform-meta-accent-cyan">
+                    WINDOWS 10 & 11 (X64)
                   </span>
                   <span className="platform-meta-tag platform-meta-tag-neutral">
-                    ELECTRON & NODE.JS
+                    ANODIZED STUDIO 3-PANE
                   </span>
                 </div>
 
-                <h3 className="platform-title">Audiophile desktop player with Mica material.</h3>
+                <h3 className="platform-title font-editorial">
+                  Architectural 3-pane desktop workstation.
+                </h3>
                 <p className="platform-desc">
-                  A desktop music workstation designed for extended listening sessions while working, gaming, or coding. Integrated directly into Windows 11 with custom hardware media key hooks.
+                  Built cleanly for desktop workflows: persistent left navigation rail, docked collapsible Up Next & Lyrics side inspector, 46px unified window bar, Dynamic Island HUD, and Windows Taskbar Thumbar buttons.
                 </p>
 
                 <ul className="platform-checklist">
                   <li className="platform-check-item">
-                    <span className="check-pill"><Check size={14} /></span>
-                    <span>Windows Taskbar Thumbar Buttons for instant play/pause/skip</span>
+                    <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
+                    <span>3-Pane Anodized Studio + Docked Queue/Lyrics Inspector</span>
                   </li>
                   <li className="platform-check-item">
-                    <span className="check-pill"><Check size={14} /></span>
-                    <span>Discord Rich Presence with live track artwork and elapsed timeline</span>
+                    <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
+                    <span>10-Band Parametric DSP EQ & Analog Varispeed (0.25x–2.5x)</span>
                   </li>
                   <li className="platform-check-item">
-                    <span className="check-pill"><Check size={14} /></span>
-                    <span>Global Media Keys hook for hardware keyboard control</span>
+                    <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
+                    <span>Liquid Dynamic Island HUD, Discord RPC & Global Media Keys</span>
                   </li>
                   <li className="platform-check-item">
-                    <span className="check-pill"><Check size={14} /></span>
-                    <span>Both Setup (.exe) installer and Portable zero-install versions</span>
+                    <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
+                    <span>Available as both NSIS Setup (.exe) & Portable Build</span>
                   </li>
                 </ul>
 
-                <a href="#downloads" className="neo-btn neo-btn-primary">
+                <a href="#downloads" className="lg-btn lg-btn-crimson">
                   <Download size={18} />
-                  <span>Download for Windows PC (v2.0.2)</span>
+                  <span>Download for Windows (v3.0 Beta)</span>
                 </a>
               </div>
 
               <div className="platform-visual-col">
-                {/* Windows Desktop Mockup Window */}
-                <div className="desktop-preview-frame">
+                <div className="desktop-preview-frame liquid-glass">
                   <div className="desktop-window-header">
                     <div className="desktop-window-title">
-                      <Disc size={14} color="#FF2D55" />
-                      <span>Dropify Desktop — Audiophile Player</span>
+                      <Disc size={14} color="#FF5A5F" />
+                      <span>Dropify Anodized Studio — Windows x64</span>
                     </div>
                     <div className="desktop-window-controls">
-                      <span className="window-dot min"></span>
-                      <span className="window-dot max"></span>
-                      <span className="window-dot close"></span>
+                      <span className="window-dot min" />
+                      <span className="window-dot max" />
+                      <span className="window-dot close" />
                     </div>
                   </div>
 
                   <div className="desktop-window-body">
                     <div className="desktop-ui-header">
                       <div className="desktop-pill-title">
-                        <span>10-Band DSP Graphic Equalizer</span>
+                        <span>10-Band Parametric DSP Equalizer</span>
                       </div>
-                      <span style={{ fontSize: '0.72rem', color: '#10B981', background: 'rgba(16,185,129,0.15)', padding: '3px 8px', borderRadius: 4, fontWeight: 700 }}>
-                        AUTO-EQ ACTIVE
-                      </span>
+                      <span className="desktop-status-chip">AUTO-EQ ACTIVE</span>
                     </div>
 
-                    {/* Equalizer Frequency Display */}
                     <div className="desktop-eq-bars" style={{ height: 110 }}>
                       {eqBands.map((b, i) => (
-                        <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end', gap: 4 }}>
-                          <div className="eq-bar" style={{ height: b.height, width: '100%' }}></div>
-                          <span style={{ fontSize: '0.62rem', color: '#888', fontFamily: 'var(--font-mono)' }}>{b.freq}</span>
+                        <div key={i} className="eq-bar-col">
+                          <div className="eq-bar" style={{ height: b.height, width: '100%' }} />
+                          <span className="eq-bar-label">{b.freq}</span>
                         </div>
                       ))}
                     </div>
 
-                    <div className="desktop-media-bar">
+                    <div className="desktop-media-bar liquid-glass">
                       <div>
-                        <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Tum Hi Aana (From "Marjaavaan")</div>
-                        <div style={{ fontSize: '0.8rem', color: '#999' }}>Payal Dev & Jubin Nautiyal • 320k Opus</div>
+                        <div className="font-editorial" style={{ fontWeight: 800, fontSize: '1rem' }}>
+                          End of Beginning
+                        </div>
+                        <div style={{ fontSize: '0.8rem', opacity: 0.72 }}>
+                          Djo • 320k Opus Stream • Atelier Audio
+                        </div>
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <span style={{ fontSize: '0.7rem', background: 'var(--color-pink)', color: '#FFF', padding: '3px 8px', borderRadius: 12, fontWeight: 800 }}>
-                          DISCORD RPC
-                        </span>
-                      </div>
+                      <span className="desktop-rpc-pill">DISCORD RPC</span>
                     </div>
                   </div>
                 </div>

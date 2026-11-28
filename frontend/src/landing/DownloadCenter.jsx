@@ -10,12 +10,13 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
     trackDownload: () => {},
     formatCount: (n) => `${n}+`
   };
+
   const [releaseInfo, setReleaseInfo] = useState({
     android: {
       version: '3.1.0',
       filename: 'dropify-v3.1.0.apk',
-      sizeFormatted: '20.5 MB',
-      sha256: '73DE7A04CDADDCA89843A6E9D6EE31A71440201CD01A1DE0E2E7FE0FFF7B2946',
+      sizeFormatted: '4.5 MB',
+      sha256: '7345BD7D1B38EA000AF4F5E086B4978F013B6A0DD471E2792D957898C1D6E363',
       downloadUrl: '/downloads/dropify-v3.1.0.apk',
       minOs: 'Android 8.0 (Oreo) or higher'
     },
@@ -38,7 +39,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
     }
   });
 
-  // Fetch dynamic release metadata from /releases.json with graceful fallback
+  // Fetch dynamic release metadata from /releases.json (preserved update engine)
   useEffect(() => {
     fetch('/releases.json')
       .then((res) => {
@@ -70,20 +71,18 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
     <section id="downloads" className="landing-section">
       <div className="landing-container downloads-container">
         <div className="section-header">
-          <div className="section-tag yellow">Download Center</div>
-          <h2 className="section-title">Get Dropify on your devices.</h2>
+          <div className="section-tag liquid-glass">Download Center</div>
+          <h2 className="section-title font-editorial">Get Dropify on your devices.</h2>
           <p className="section-subtitle">
-            All downloads are 100% free, signed, and ad-free. Verify SHA-256 checksums anytime for maximum integrity.
+            All downloads are 100% free, signed, and ad-free. Verify cryptographic SHA-256 checksums anytime before installing.
           </p>
         </div>
 
-        {/* Live Community Downloads Counter Card */}
-        <div className="neo-card download-stats-card">
-          <div className="washi-tape yellow"></div>
-
+        {/* Live Community Downloads Counter Card (Optical Liquid Glass) */}
+        <div className="liquid-glass with-refraction download-stats-card">
           <div className="download-stats-header">
-            <div className="stats-tag-badge">
-              <span className="live-pulse-dot"></span>
+            <div className="stats-tag-badge liquid-glass">
+              <span className="live-pulse-dot" />
               <span>LIVE COMMUNITY STATS</span>
             </div>
             <div className="stats-verified-pill">
@@ -95,51 +94,51 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
           <div className="download-stats-main">
             <div className="stats-counter-showcase">
               <div className="stats-big-number-row">
-                <span className={`stats-number-display ${isIncrementing ? 'stats-number-bump' : ''}`}>
+                <span className={`stats-number-display font-editorial ${isIncrementing ? 'stats-number-bump' : ''}`}>
                   {formatCount(stats.total)}
                 </span>
                 <span className="stats-number-label">Downloads</span>
               </div>
               <p className="stats-counter-explanation">
-                Live counter tracking real user downloads of Dropify APK and Windows setup. Increases in real-time when a download begins!
+                Live counter tracking real community downloads of the Dropify APK and Windows installer. Updates instantaneously when a download begins.
               </p>
             </div>
 
             <div className="stats-platform-breakdown">
-              <div className="stats-mini-card">
-                <div className="stats-mini-icon android">
-                  <Smartphone size={22} />
+              <div className="stats-mini-card liquid-glass">
+                <div className="liquid-btn-droplet stats-mini-icon android" aria-hidden="true">
+                  <Smartphone size={19} />
                 </div>
                 <div className="stats-mini-info">
                   <span className="stats-mini-num">{formatCount(stats.android)}</span>
-                  <span className="stats-mini-name">Android APK Downloads</span>
+                  <span className="stats-mini-name">Android APK</span>
                 </div>
               </div>
 
-              <div className="stats-mini-card">
-                <div className="stats-mini-icon windows">
-                  <Monitor size={22} />
+              <div className="stats-mini-card liquid-glass">
+                <div className="liquid-btn-droplet stats-mini-icon windows" aria-hidden="true">
+                  <Monitor size={19} />
                 </div>
                 <div className="stats-mini-info">
                   <span className="stats-mini-num">{formatCount(stats.windows)}</span>
-                  <span className="stats-mini-name">Windows PC Downloads</span>
+                  <span className="stats-mini-name">Windows PC</span>
                 </div>
               </div>
 
-              <div className="stats-mini-card">
-                <div className="stats-mini-icon free">
-                  <Sparkles size={22} />
+              <div className="stats-mini-card liquid-glass">
+                <div className="liquid-btn-droplet stats-mini-icon free" aria-hidden="true">
+                  <Sparkles size={19} />
                 </div>
                 <div className="stats-mini-info">
                   <span className="stats-mini-num">100%</span>
-                  <span className="stats-mini-name">Free & Zero Commercials</span>
+                  <span className="stats-mini-name">Free & Ad-Free</span>
                 </div>
               </div>
             </div>
           </div>
 
           {recentlyDownloaded && (
-            <div className="download-success-toast">
+            <div className="download-success-toast liquid-glass">
               <span className="toast-emoji">🎉</span>
               <div className="toast-content">
                 <strong>Download Initiated!</strong> Your file is downloading right now. You are listener <strong>#{stats.total}</strong> in the Dropify universe!
@@ -149,47 +148,45 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
         </div>
 
         <div className="downloads-grid">
-          {/* Card 1: Android Release */}
-          <div className="neo-card download-portal-card">
-            <div className="washi-tape pink"></div>
-            
+          {/* Card 1: Android v3.1.0 Release */}
+          <div className="liquid-glass with-refraction download-portal-card">
             <div className="download-card-header">
-              <div className="download-platform-icon android">
-                <Smartphone size={32} />
+              <div className="liquid-btn-droplet download-platform-icon android" aria-hidden="true">
+                <Smartphone size={28} />
               </div>
               <span className="download-version-pill">v{releaseInfo.android.version} STABLE</span>
             </div>
 
-            <h3 className="download-card-title">Dropify for Android</h3>
+            <h3 className="download-card-title font-editorial">Dropify for Android</h3>
             <p className="download-card-desc">
-              Standalone signed APK with background playback, lockscreen controls, notification Like/Unlike, and vinyl turntable.
+              v3.1.0 signed APK with Glossy Obsidian-Crimson emblem, Liquid Glass Beta refraction, 360° HD dial, box-free lyrics, and zero-ANR offline mode.
             </p>
 
             <div className="download-specs-table">
               <div className="spec-row">
-                <span className="spec-label">Package Format:</span>
+                <span className="spec-label">Package Format</span>
                 <span className="spec-value">Universal Signed APK</span>
               </div>
               <div className="spec-row">
-                <span className="spec-label">File Size:</span>
+                <span className="spec-label">File Size</span>
                 <span className="spec-value">{releaseInfo.android.sizeFormatted}</span>
               </div>
               <div className="spec-row">
-                <span className="spec-label">Compatibility:</span>
+                <span className="spec-label">Compatibility</span>
                 <span className="spec-value">{releaseInfo.android.minOs}</span>
               </div>
             </div>
 
             <div className="download-live-chip android">
-              <span className="chip-fire">🔥</span>
+              <span>🔥</span>
               <span><strong>{formatCount(stats.android)}</strong> Android users listening ad-free</span>
             </div>
 
             <div className="download-cta-group">
               <a
                 href={releaseInfo.android.downloadUrl}
-                download={releaseInfo.android.filename || "dropify-v2.0.3.apk"}
-                className="neo-btn neo-btn-primary"
+                download={releaseInfo.android.filename || 'dropify-v3.1.0.apk'}
+                className="lg-btn lg-btn-crimson"
                 onClick={() => trackDownload('android')}
               >
                 <Download size={18} />
@@ -203,6 +200,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
                 SHA-256: {releaseInfo.android.sha256.substring(0, 16)}...
               </span>
               <button
+                type="button"
                 className="copy-hash-btn"
                 onClick={() => handleCopyHash(releaseInfo.android.sha256, 'android')}
                 title="Copy full SHA-256 Checksum"
@@ -224,58 +222,56 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
             {/* Sideload Guidance */}
             <div className="install-guide-box">
               <div className="guide-summary-title">
-                <Info size={14} color="#FF2D55" />
+                <Info size={14} color="#FF5A5F" />
                 <span>Installation Guidance (APK Sideloading)</span>
               </div>
               <ol className="guide-steps-list">
-                <li>Download the APK file directly to your phone.</li>
-                <li>Tap the downloaded file in your notification or Files app.</li>
-                <li>If prompted, tap <em>Settings</em> and enable <em>"Allow from this source"</em>.</li>
+                <li>Download the signed APK file directly to your phone.</li>
+                <li>Tap the file in your browser downloads or Files app.</li>
+                <li>If prompted, enable <em>&ldquo;Allow from this source&rdquo;</em> in Settings.</li>
                 <li>Tap <em>Install</em> and enjoy ad-free music immediately.</li>
               </ol>
             </div>
           </div>
 
           {/* Card 2: Windows PC Release */}
-          <div className="neo-card download-portal-card">
-            <div className="washi-tape cyan"></div>
-
+          <div className="liquid-glass with-refraction download-portal-card">
             <div className="download-card-header">
-              <div className="download-platform-icon windows">
-                <Monitor size={32} />
+              <div className="liquid-btn-droplet download-platform-icon windows" aria-hidden="true">
+                <Monitor size={28} />
               </div>
-            <span className="download-version-pill">v{releaseInfo.windows.version} • ANODIZED STUDIO</span>
+              <span className="download-version-pill">v{releaseInfo.windows.version} • STUDIO</span>
             </div>
 
-            <h3 className="download-card-title">Dropify for Windows PC (v3.0 Beta)</h3>
+            <h3 className="download-card-title font-editorial">Dropify for Windows PC</h3>
             <p className="download-card-desc">
-              A–Z desktop-native 3-pane Anodized Studio interface with persistent sidebar rail, collapsible Queue/Lyrics inspector, 10-band EQ, Dynamic Island HUD, and zero AI clutter.
+              Desktop-native 3-pane Anodized Studio with collapsible Queue/Lyrics inspector, 10-band DSP EQ, Dynamic Island HUD, and Windows Taskbar Thumbar controls.
             </p>
 
             <div className="download-specs-table">
               <div className="spec-row">
-                <span className="spec-label">Installer Options:</span>
+                <span className="spec-label">Installer Options</span>
                 <span className="spec-value">NSIS Setup (.exe) & Portable</span>
               </div>
               <div className="spec-row">
-                <span className="spec-label">Setup Size:</span>
+                <span className="spec-label">Setup Size</span>
                 <span className="spec-value">{releaseInfo.windows.installer.sizeFormatted}</span>
               </div>
               <div className="spec-row">
-                <span className="spec-label">Requirements:</span>
+                <span className="spec-label">Requirements</span>
                 <span className="spec-value">{releaseInfo.windows.minOs}</span>
               </div>
             </div>
 
             <div className="download-live-chip windows">
-              <span className="chip-fire">⚡</span>
+              <span>⚡</span>
               <span><strong>{formatCount(stats.windows)}</strong> Windows PC downloads so far</span>
             </div>
 
             <div className="download-cta-group">
               <a
                 href={releaseInfo.windows.installer.downloadUrl}
-                className="neo-btn neo-btn-primary"
+                className="lg-btn lg-btn-crimson"
                 title="Download full Windows NSIS Setup installer"
                 onClick={() => trackDownload('windows')}
               >
@@ -285,7 +281,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
 
               <a
                 href={releaseInfo.windows.portable.downloadUrl}
-                className="neo-btn neo-btn-secondary"
+                className="lg-btn lg-btn-glass"
                 title="Download portable zero-installation executable"
                 onClick={() => trackDownload('windows')}
               >
@@ -300,6 +296,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
                 SHA-256: {releaseInfo.windows.installer.sha256.substring(0, 16)}...
               </span>
               <button
+                type="button"
                 className="copy-hash-btn"
                 onClick={() => handleCopyHash(releaseInfo.windows.installer.sha256, 'windows')}
                 title="Copy full SHA-256 Checksum"
@@ -321,21 +318,22 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
             {/* Windows SmartScreen Note */}
             <div className="install-guide-box">
               <div className="guide-summary-title">
-                <ShieldCheck size={14} color="#0284C7" />
+                <ShieldCheck size={14} color="#52A9FF" />
                 <span>Windows SmartScreen Note</span>
               </div>
               <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.5 }}>
-                Because Dropify is an open-source, community-distributed build without an expensive EV code signing certificate, Windows Defender SmartScreen may display an alert. Simply click <strong>"More info"</strong> then <strong>"Run anyway"</strong> to launch.
+                Because Dropify is an open-source release without a paid EV signing certificate, SmartScreen may show a prompt. Click <strong>&ldquo;More info&rdquo;</strong> then <strong>&ldquo;Run anyway&rdquo;</strong> to launch.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Checksum & Release Integrity Banner */}
+        {/* Checksum Verification Trigger */}
         <div style={{ textAlign: 'center', marginTop: 12 }}>
           <button
+            type="button"
             onClick={onOpenChecksumModal}
-            className="neo-btn neo-btn-sm neo-btn-yellow"
+            className="lg-btn lg-btn-sm lg-btn-glass"
           >
             <ShieldCheck size={16} />
             <span>View All Cryptographic SHA-256 Checksums</span>

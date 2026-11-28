@@ -16,25 +16,25 @@ export default function Footer({ onOpenChecksumModal, onLaunchWebPlayer }) {
     <footer className="landing-footer">
       <div className="landing-container">
         <div className="footer-grid">
-          {/* Col 1: Brand Info */}
+          {/* Col 1: Brand Identity */}
           <div className="footer-brand-col">
             <div className="footer-logo-row">
-              <img src={dropifyLogo} alt="Dropify Logo" className="nav-logo-icon" />
+              <img src={dropifyLogo} alt="Dropify Obsidian-Crimson Logo" className="nav-logo-icon" />
               <span className="nav-brand-text">Dropify</span>
-              <span className="nav-badge-universe">SOUND UNIVERSE</span>
+              <span className="footer-version-chip">v3.1.0 BETA</span>
             </div>
             <p className="footer-desc">
-              Free, ad-free music player crafted with a 2D tactile aesthetic, vinyl turntable player, synchronized lyrics, and audiophile equalizer for Android, Windows PC, and Web.
+              Free, ad-free music player sculpted in Liquid Glass & Obsidian-Crimson ergonomics, featuring a 360° HD dial, box-free synced lyrics, and 10-band DSP EQ for Android, Windows PC, and Web.
             </p>
             <div style={{ display: 'flex', gap: 10 }}>
               <a
                 href="https://github.com/harsh-pratap-singh-rathore/Dropify"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="neo-btn neo-btn-sm neo-btn-secondary"
+                className="lg-btn lg-btn-sm lg-btn-glass"
                 title="View Dropify on GitHub"
               >
-                <GithubIcon size={16} />
+                <GithubIcon size={15} />
                 <span>GitHub Source</span>
               </a>
             </div>
@@ -45,6 +45,7 @@ export default function Footer({ onOpenChecksumModal, onLaunchWebPlayer }) {
             <h4 className="footer-links-title">Navigation</h4>
             <ul className="footer-links-list">
               <li><a href="#hero" className="footer-link">Home</a></li>
+              <li><a href="#remapped-home" className="footer-link">Optical Sandbox</a></li>
               <li><a href="#experience" className="footer-link">App Experience</a></li>
               <li><a href="#features" className="footer-link">Core Features</a></li>
               <li><a href="#platforms" className="footer-link">Platform Comparison</a></li>
@@ -56,15 +57,15 @@ export default function Footer({ onOpenChecksumModal, onLaunchWebPlayer }) {
           <div>
             <h4 className="footer-links-title">Downloads</h4>
             <ul className="footer-links-list">
-              <li><a href="#downloads" className="footer-link">Android APK (v2.0.1)</a></li>
-              <li><a href="#downloads" className="footer-link">Windows Installer (x64)</a></li>
+              <li><a href="#downloads" className="footer-link">Android APK (v3.1.0)</a></li>
+              <li><a href="#downloads" className="footer-link">Windows Studio (v3.0 Beta)</a></li>
               <li><a href="#downloads" className="footer-link">Windows Portable (.exe)</a></li>
               {onLaunchWebPlayer && (
                 <li>
                   <button
+                    type="button"
                     onClick={onLaunchWebPlayer}
-                    className="footer-link"
-                    style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', font: 'inherit' }}
+                    className="footer-link footer-link-btn"
                   >
                     Launch Web Player
                   </button>
@@ -72,9 +73,9 @@ export default function Footer({ onOpenChecksumModal, onLaunchWebPlayer }) {
               )}
               <li>
                 <button
+                  type="button"
                   onClick={onOpenChecksumModal}
-                  className="footer-link"
-                  style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', font: 'inherit', color: 'var(--color-pink)' }}
+                  className="footer-link footer-link-btn footer-link-accent"
                 >
                   Verify SHA-256 Hashes
                 </button>
@@ -82,24 +83,21 @@ export default function Footer({ onOpenChecksumModal, onLaunchWebPlayer }) {
             </ul>
           </div>
 
-          {/* Col 4: Privacy & Product Policy */}
+          {/* Col 4: Privacy & Ethics */}
           <div>
             <h4 className="footer-links-title">Privacy & Ethics</h4>
-            <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, margin: 0 }}>
-              Dropify is built with privacy in mind. We do not require account registration, collect user tracking metrics, or sell telemetry data. Playlists and liked tracks remain stored locally on your device.
+            <p className="footer-desc">
+              Built for pure listening. Zero account lock-in, zero invasive telemetry trackers, and zero ad networks. Playlists and offline downloads stay privately stored on your own device.
             </p>
           </div>
         </div>
 
-        {/* Footer Bottom Bar */}
         <div className="footer-bottom">
-          <div>
-            © 2026 Dropify. Released as open-source under MIT License.
-          </div>
+          <div>© 2026 Dropify. Released as open-source under MIT License.</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <span>Crafted with</span>
-            <Heart size={14} color="#FF2D55" fill="#FF2D55" />
-            <span>for pure sound lovers</span>
+            <Heart size={14} color="#FF5A5F" fill="#FF5A5F" />
+            <span>for audiophiles</span>
           </div>
         </div>
       </div>

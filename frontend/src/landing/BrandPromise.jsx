@@ -4,45 +4,47 @@ import { Sparkles, Ban, Music } from 'lucide-react';
 export default function BrandPromise() {
   const promises = [
     {
-      number: "01",
-      icon: <Sparkles size={28} />,
-      headline: "100% Free",
-      description: "No subscription tiers, no payment walls, and no premium upsells. Every feature—from the 10-band equalizer to high-definition streaming—is accessible to everyone from day one."
+      number: '01',
+      icon: <Sparkles size={26} />,
+      headline: '100% Free',
+      description:
+        'No subscription tiers, no payment walls, and no premium upsells. Every capability—from 320k Opus streaming to offline saves and 10-band DSP EQ—is unlocked from day one.'
     },
     {
-      number: "02",
-      icon: <Ban size={28} />,
-      headline: "100% Ad-Free",
-      description: "Music should never be cut off by 30-second audio advertisements or deceptive video popups. Dropify strips away promotional clutter so you hear pure sound from start to finish."
+      number: '02',
+      icon: <Ban size={26} />,
+      headline: '100% Ad-Free',
+      description:
+        'Music should never be interrupted by audio commercials or sponsored popups. Dropify strips away ad clutter so every transition between tracks flows effortlessly.'
     },
     {
-      number: "03",
-      icon: <Music size={28} />,
-      headline: "Made for Music",
-      description: "Engineered specifically for music appreciation. Enjoy a rotating vinyl turntable, synchronized notebook-ruled lyrics, custom collections, and audiophile sound shaping."
+      number: '03',
+      icon: <Music size={26} />,
+      headline: 'Built for Ritual',
+      description:
+        'Designed like fine acoustic hardware layered behind refractive Liquid Glass: tactile 360° dial scrubbing, box-free lyrics, and atmospheric album-art depth.'
     }
   ];
 
   return (
-    <section className="landing-section section-canvas-alt">
+    <section className="landing-section">
       <div className="landing-container">
         <div className="section-header">
-          <div className="section-tag pink">Our Core Philosophy</div>
-          <h2 className="section-title">Built for listeners, not advertisers.</h2>
+          <div className="section-tag liquid-glass">Our Core Philosophy</div>
+          <h2 className="section-title font-editorial">Built for listeners, not advertisers.</h2>
           <p className="section-subtitle">
-            Most modern music apps have turned into billboards with music playing in the background. Dropify returns to what matters: the audio, the art, and your peace of mind.
+            Most streaming platforms became crowded storefronts. Dropify brings focus back to sound clarity, editorial craft, and uninterrupted playback.
           </p>
         </div>
 
         <div className="promise-grid">
           {promises.map((p, idx) => (
-            <div key={idx} className="neo-card promise-card">
-              <div className="washi-tape"></div>
-              <div className="promise-icon-box">
+            <div key={idx} className="liquid-glass promise-card">
+              <div className="liquid-btn-droplet promise-icon-droplet" aria-hidden="true">
                 {p.icon}
               </div>
               <span className="promise-number">PILLAR // {p.number}</span>
-              <h3 className="promise-headline">{p.headline}</h3>
+              <h3 className="promise-headline font-editorial">{p.headline}</h3>
               <p className="promise-text">{p.description}</p>
             </div>
           ))}

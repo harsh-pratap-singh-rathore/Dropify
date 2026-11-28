@@ -1,5 +1,5 @@
 import React from 'react';
-import { Disc, FileText, Compass, Check, Video, User, Sparkles, Radio } from 'lucide-react';
+import { Disc, FileText, Compass, Check, Video, Sparkles, Radio } from 'lucide-react';
 import screenshotTurntable from '../assets/brand/screenshot_turntable.jpg';
 import screenshotLyrics from '../assets/brand/screenshot_lyrics.jpg';
 import screenshotHome from '../assets/brand/screenshot_home.jpg';
@@ -9,194 +9,150 @@ export default function ProductExperience() {
     <section id="experience" className="landing-section">
       <div className="landing-container">
         <div className="section-header">
-          <div className="section-tag pink">App Experience</div>
-          <h2 className="section-title">Designed with intention. Built for sound.</h2>
+          <div className="section-tag liquid-glass">Dropify v3.1 Experience</div>
+          <h2 className="section-title font-editorial">Refractive glass. Pure acoustics.</h2>
           <p className="section-subtitle">
-            Every screen combines the nostalgic tactile joy of analog audio equipment with modern digital streaming precision and pure 2D Neobrutalism.
+            Explore the actual Dropify v3.1 Android build—featuring Liquid Glass meniscus lenses, 360° HD dial control, Soria serif editorial typography, and blurred album-art ambience.
           </p>
         </div>
 
         <div className="experience-layout">
-          {/* Row 1: The Turntable Player & 1:1 In-Card Video */}
+          {/* Row 1: 360° Rotary Dial & Isolated Liquid Droplet Controls */}
           <div className="experience-row">
             <div className="experience-visual">
               <div className="experience-phone-chassis">
                 <div className="smartphone-camera-pill">
-                  <span className="camera-lens-dot"></span>
+                  <span className="camera-lens-dot" />
                 </div>
-                <img src={screenshotTurntable} alt="Dropify Turntable Vinyl Player" loading="lazy" />
+                <img src={screenshotTurntable} alt="Dropify v3.1.0 360° HD Dial Screen" loading="lazy" />
               </div>
             </div>
 
             <div className="experience-content">
               <div className="experience-pills">
-                <span className="experience-pill pill-pink">
+                <span className="experience-pill liquid-glass">
                   <Disc size={14} />
-                  <span>Turntable Mode</span>
+                  <span>360° HD Rotary Dial</span>
                 </span>
-                <span className="experience-pill pill-yellow">
+                <span className="experience-pill liquid-glass">
                   <Video size={14} />
-                  <span>1:1 In-Card Video</span>
-                </span>
-                <span className="experience-pill pill-cyan">
-                  <span>320k Opus Stream</span>
+                  <span>Art • Dial • Video • Lyrics</span>
                 </span>
               </div>
 
-              <h3 className="experience-title">Physical vinyl turntable & 1:1 in-card music video.</h3>
+              <h3 className="experience-title font-editorial">
+                Tactile 360° rotary dial over blurred artwork ambience.
+              </h3>
               <p className="experience-desc">
-                Dropify turns digital streaming into a tactile ritual. Watch the grooved vinyl disc spin on your screen with authentic center sticker artwork, tactile scrub timeline, or seamlessly flip to 1:1 square video with reactive dynamic ambient glow breathing behind.
+                Switch fluidly between Cover Art, precision radial 360° Dial, synced Video, and Lyrics via the floating optical capsule. Every transport button floats as an isolated liquid droplet with luminous inner rim highlights above the dynamic color-matched background.
               </p>
 
               <ul className="experience-bullet-list">
                 <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Concentric grooved vinyl record with live rotational physics and stylus animation</span>
+                  <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
+                  <span>Crisp HD circular artwork centered inside a precision 60-tick rotary seek dial</span>
                 </li>
                 <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>1:1 Square Video Toggle: switch between album turntable and synced video anytime</span>
+                  <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
+                  <span>Atelier Audio • Live telemetry pill with luminous liquid-glow progress bar</span>
                 </li>
                 <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Atmospheric dynamic ambient lighting reflecting album palette in real-time</span>
+                  <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
+                  <span>Isolated droplet buttons for Shuffle, Previous, Play/Pause, Next, and Repeat</span>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Row 2: Remapped Home & 2x3 Bento Stations (Reversed layout) */}
+          {/* Row 2: Atelier Home, Spotlight Artists & Floating Liquid Dock */}
           <div className="experience-row reverse">
             <div className="experience-visual">
               <div className="experience-phone-chassis">
                 <div className="smartphone-camera-pill">
-                  <span className="camera-lens-dot"></span>
+                  <span className="camera-lens-dot" />
                 </div>
-                <img src={screenshotHome} alt="Dropify Remapped Home Screen" loading="lazy" />
+                <img src={screenshotHome} alt="Dropify v3.1.0 Home Screen and Liquid Glass Dock" loading="lazy" />
               </div>
             </div>
 
             <div className="experience-content">
               <div className="experience-pills">
-                <span className="experience-pill pill-cyan">
+                <span className="experience-pill liquid-glass">
                   <Compass size={14} />
-                  <span>Remapped Home</span>
+                  <span>Atelier Home</span>
                 </span>
-                <span className="experience-pill pill-yellow">
-                  <span>2x3 Bento Stations</span>
-                </span>
-                <span className="experience-pill pill-pink">
-                  <span>Radar Vinyl Card</span>
+                <span className="experience-pill liquid-glass">
+                  <Sparkles size={14} />
+                  <span>Spotlight Artists</span>
                 </span>
               </div>
 
-              <h3 className="experience-title">Remapped Bento stations attuned to your daily rhythm.</h3>
+              <h3 className="experience-title font-editorial">
+                Curated Spotlight Artists & a floating Liquid Glass dock.
+              </h3>
               <p className="experience-desc">
-                Dropify v2.0.3.1 completely re-architects the Home screen with high-density Bento quick-play stations: jump into Liked Songs, Circadian Daily Mix, Instant 10-Track Shuffle, and sound notebooks in a single tap from launch.
+                Your home canvas organizes listening into a calm hierarchy: translucent quick-action bento pills (`Instant Shuffle`, `My Playlists`, recent stations), curated Spotlight Artists with verified badges, and your Heavy Rotation Top 5 inside a curved glass card—all sitting behind a persistent Liquid Glass Mini-Player and 4-tab navigation dock.
               </p>
 
               <ul className="experience-bullet-list">
                 <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>2x3 Bento Station Grid: Liked Vault, Circadian Mix, Instant Shuffle, and Notebooks</span>
+                  <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
+                  <span>Pull-to-refresh mixes and ambient quick-play station capsules</span>
                 </li>
                 <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Radar Spotlight Vinyl Billboard: Daily featured track showcased on physical record</span>
+                  <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
+                  <span>Curated Spotlight Artists row with circular portraits & full discographies</span>
                 </li>
                 <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Billboard Top 5 Chart Shelf with ranked 01–05 typography and one-tap queueing</span>
+                  <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
+                  <span>Heavy Rotation 01–05 chart beneath the optical floating Mini-Player capsule</span>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Row 3: Dedicated Artist Hub & Song-to-Artist Recommendation */}
+          {/* Row 3: Box-Free Synced Lyrics */}
           <div className="experience-row">
             <div className="experience-visual">
               <div className="experience-phone-chassis">
                 <div className="smartphone-camera-pill">
-                  <span className="camera-lens-dot"></span>
+                  <span className="camera-lens-dot" />
                 </div>
-                <img src={screenshotHome} alt="Dropify Artist Profiles & Discographies" loading="lazy" />
+                <img src={screenshotLyrics} alt="Dropify v3.1.0 Box-Free Synced Lyrics Screen" loading="lazy" />
               </div>
             </div>
 
             <div className="experience-content">
               <div className="experience-pills">
-                <span className="experience-pill pill-pink">
-                  <User size={14} />
-                  <span>Artist Discographies</span>
-                </span>
-                <span className="experience-pill pill-cyan">
-                  <Sparkles size={14} />
-                  <span>Smart Artist Pills</span>
-                </span>
-              </div>
-
-              <h3 className="experience-title">Pure artist discographies & smart recommendations.</h3>
-              <p className="experience-desc">
-                Searching for your favorite songs automatically suggests the primary artist as an interactive pill. Tap to open their dedicated 2D artist profile with verified badge, subscriber count, and pure artist catalog free of label re-uploads.
-              </p>
-
-              <ul className="experience-bullet-list">
-                <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Song-to-Artist Smart Pill: Search "Tu Hai Kahan" → get instant "AUR" recommendation pill</span>
-                </li>
-                <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Pure Artist Isolation: Discard record label distributor spam for authentic catalogs</span>
-                </li>
-                <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Interactive Artist Tags everywhere: tap artist name in player to open discography</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Row 4: Notebook Synced Lyrics & Same-Vibe Radio (Reversed layout) */}
-          <div className="experience-row reverse">
-            <div className="experience-visual">
-              <div className="experience-phone-chassis">
-                <div className="smartphone-camera-pill">
-                  <span className="camera-lens-dot"></span>
-                </div>
-                <img src={screenshotLyrics} alt="Dropify Synced Lyrics & Same-Vibe Radio" loading="lazy" />
-              </div>
-            </div>
-
-            <div className="experience-content">
-              <div className="experience-pills">
-                <span className="experience-pill pill-yellow">
+                <span className="experience-pill liquid-glass">
                   <FileText size={14} />
-                  <span>Notebook Stationery</span>
+                  <span>Box-Free Fluid Lyrics</span>
                 </span>
-                <span className="experience-pill pill-pink">
+                <span className="experience-pill liquid-glass">
                   <Radio size={14} />
-                  <span>Same-Vibe Radio</span>
+                  <span>LRCLIB + NetEase Engine</span>
                 </span>
               </div>
 
-              <h3 className="experience-title">Notebook-ruled lyrics & intelligent same-vibe radio.</h3>
+              <h3 className="experience-title font-editorial">
+                Box-free lyrics that melt straight into the stage.
+              </h3>
               <p className="experience-desc">
-                Sing along with zero lag on paper-ruled stationery lines with yellow highlighter active sync. When your song finishes, Dropify’s Same-Vibe Radio discovers related songs and artists without looping duplicate re-uploads of the exact same song.
+                Dropify v3.1 removes heavy borders around lyrics so verses float directly across the blurred album backdrop with glowing active-line emphasis. Powered by multi-provider matching across LRCLIB, NetEase, and Lyrics.ovh with instant manual Sync adjustment.
               </p>
 
               <ul className="experience-bullet-list">
                 <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Precision timestamp tracking that auto-scrolls smoothly with the vocal cadence</span>
+                  <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
+                  <span>Multi-provider exact track verification across LRCLIB, NetEase & Lyrics.ovh</span>
                 </li>
                 <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Same-Vibe Radio: Continuous algorithmic queueing matching the vibe of current track</span>
+                  <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
+                  <span>Adaptive 60–120Hz silky scroll animation synced down to millisecond offsets</span>
                 </li>
                 <li className="bullet-item">
-                  <span className="bullet-icon"><Check size={14} /></span>
-                  <span>Anti-Reupload Filter: strictly prevents repetitive duplicate uploads from different channels</span>
+                  <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
+                  <span>One-tap offline download, queue addition, and Favorite toggle right beside track title</span>
                 </li>
               </ul>
             </div>

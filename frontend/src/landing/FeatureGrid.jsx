@@ -1,112 +1,103 @@
 import React from 'react';
-import { Sliders, Bell, Disc, Bookmark, Monitor, Radio, LayoutGrid, User, Sparkles, Video, Palette, Database } from 'lucide-react';
+import { Sliders, Bell, Disc, Sparkles, Monitor, Radio, LayoutGrid, User, Palette, Database } from 'lucide-react';
 
 export default function FeatureGrid() {
   const features = [
     {
-      title: "Swiping Hero Cards & Grey-Tone Atelier",
-      badge: "Android & Windows",
-      badgeClass: "badge-both",
-      icon: <LayoutGrid size={24} />,
-      desc: "Redesigned Home centerpiece with tall full-bleed swiping Hero Cards, subtle ambient glow card shadows across all themes, and compact quick-action pills.",
-      specs: ["Swiping Hero", "Ambient Glow", "Grey-Tone Studio"]
+      title: 'Liquid Glass Optical Refraction',
+      badge: 'v3.1.0 Core',
+      badgeClass: 'badge-both',
+      icon: <Sparkles size={22} />,
+      desc: 'True optical displacement refraction, 33dp curved edge meniscus depth, dual-masked specular rims, and isolated droplet controls across Mini-Player, Dock & Fullscreen views.',
+      specs: ['Optical Lens', '33dp Meniscus', '120Hz Spring']
     },
     {
-      title: "Liquid Glass Dock & Blurred Art Player",
-      badge: "Android & Windows",
-      badgeClass: "badge-both",
-      icon: <Disc size={24} />,
-      desc: "Echo-inspired Liquid Glass refraction across the 4-tab sliding dock, floating Mini-Player, and Fullscreen Player over live blurred album-art wallpaper.",
-      specs: ["Liquid Glass", "Blurred Art BG", "Seekbar Glow"]
+      title: 'Obsidian-Crimson Identity & Soria Type',
+      badge: 'New v3.1.0',
+      badgeClass: 'badge-android',
+      icon: <Palette size={22} />,
+      desc: 'An all-new glossy chrome Obsidian-Crimson emblem paired with the Soria editorial serif font family and smoked titanium / pure black OLED palettes.',
+      specs: ['New Emblem', 'Soria Serif', 'Obsidian Dark']
     },
     {
-      title: "Official Music Catalog & Dynamic Artists",
-      badge: "Android & Windows",
-      badgeClass: "badge-both",
-      icon: <User size={24} />,
-      desc: "Queries official YouTube Music Songs & Artists first, refreshing Spotlight Artists from your listening rotation alongside Top India and Global charts.",
-      specs: ["Official Catalog", "Top India + Global", "Artist Radio"]
+      title: '360° HD Dial & Mode Switcher',
+      badge: 'Android & Web',
+      badgeClass: 'badge-both',
+      icon: <Disc size={22} />,
+      desc: 'Switch instantly between Art, 360° Rotary Dial, Video, and Lyrics inside the top glass capsule while scrubbed audio glows smoothly along the timeline.',
+      specs: ['360° Dial', 'Art/Video/Lyrics', 'Luminous Seekbar']
     },
     {
-      title: "Smart Song-to-Artist Recommendation",
-      badge: "Android & Windows",
-      badgeClass: "badge-both",
-      icon: <Sparkles size={24} />,
-      desc: "Search for any song ('tu hai kahan') and Dropify instantly suggests the primary artist ('AUR') as an interactive pill above search results. Tap to jump straight to their hub.",
-      specs: ["Smart Pills", "Disambiguation", "One-Tap Catalog"]
+      title: 'Box-Free Synced Lyrics Engine',
+      badge: 'v3.1.0 Engine',
+      badgeClass: 'badge-both',
+      icon: <LayoutGrid size={22} />,
+      desc: 'Lyrics float border-free over live blurred artwork, fueled by cascading verified matching across LRCLIB, NetEase Cloud, and Lyrics.ovh.',
+      specs: ['LRCLIB + NetEase', 'Zero Boxes', 'Instant Offset Sync']
     },
     {
-      title: "Same-Vibe Radio & Anti-Reupload Filter",
-      badge: "Android & Windows",
-      badgeClass: "badge-both",
-      icon: <Radio size={24} />,
-      desc: "Continuous radio algorithm inspired by Echo Music that seeds similar tracks and artists while strictly filtering out duplicate re-uploads of the exact same song.",
-      specs: ["Vibe Matching", "Anti-Reupload", "Infinite Stream"]
+      title: 'Spotlight Artists & Heavy Rotation',
+      badge: 'Android & Windows',
+      badgeClass: 'badge-both',
+      icon: <User size={22} />,
+      desc: 'Curated circular artist hubs, pull-to-refresh daily mixes, pure artist discographies free of duplicate re-uploads, and live Heavy Rotation Top 5.',
+      specs: ['Artist Hubs', 'Pull-to-Refresh', 'Anti-Reupload']
     },
     {
-      title: "1:1 In-Card Video & Ambient Aura",
-      badge: "Android & Windows",
-      badgeClass: "badge-both",
-      icon: <Video size={24} />,
-      desc: "Toggle seamlessly between rotating vinyl turntable artwork and 1:1 square music video, with vibrant atmospheric dynamic ambient lighting breathing behind.",
-      specs: ["1:1 Aspect Ratio", "Ambient Lighting", "Zero Lag Switch"]
+      title: '3-Pane Anodized Studio (Windows PC)',
+      badge: 'Windows v3.0 Beta',
+      badgeClass: 'badge-windows',
+      icon: <Monitor size={22} />,
+      desc: 'Desktop-native 3-pane Electron workstation with persistent navigation rail, live collapsible Queue/Lyrics inspector, Dynamic Island HUD, and Windows 11 caption controls.',
+      specs: ['3-Pane Studio', 'Dynamic Island', 'Discord RPC']
     },
     {
-      title: "4-Mode Tactile Theme Engine",
-      badge: "Android & Windows",
-      badgeClass: "badge-both",
-      icon: <Palette size={24} />,
-      desc: "Switch between Dark, AMOLED Matte (#000000), Light Paper, and System Theme seamlessly with persistent preference storage and tactile 2D contrast.",
-      specs: ["AMOLED Matte", "Light Paper", "System Sync"]
+      title: 'Zero-ANR Offline Downloads & Cache',
+      badge: 'v3.1.0 Hardened',
+      badgeClass: 'badge-both',
+      icon: <Database size={22} />,
+      desc: 'Background concurrency hardening eliminates freezes while downloading tracks offline, alongside a real-time Stream Cache Manager that keeps saved tracks intact.',
+      specs: ['Zero-ANR', 'Offline Vault', 'Cache Control']
     },
     {
-      title: "Stream Cache Manager & Offline Storage",
-      badge: "Android & Windows",
-      badgeClass: "badge-both",
-      icon: <Database size={24} />,
-      desc: "Inspect real-time cached streaming size in MB and clear temporary audio stream files with a single tap. User-downloaded offline tracks remain 100% safe.",
-      specs: ["Real-time Size", "One-Tap Evict", "Offline Protected"]
+      title: 'Same-Vibe Radio & 10-Band DSP EQ',
+      badge: 'Android & Windows',
+      badgeClass: 'badge-both',
+      icon: <Sliders size={22} />,
+      desc: 'Sculpt 32Hz–16kHz frequency response with AutoEq presets and varispeed pitch control, then let Same-Vibe Radio extend your queue effortlessly.',
+      specs: ['10-Band EQ', 'Same-Vibe Radio', '320k Opus']
     },
     {
-      title: "10-Band Graphic DSP Equalizer",
-      badge: "Android & Windows",
-      badgeClass: "badge-both",
-      icon: <Sliders size={24} />,
-      desc: "Shape your sound with surgical precision across 10 audio bands (32Hz to 16kHz). Custom gains, bass boost, and AutoEq headphone profile compensation.",
-      specs: ["10 Frequencies", "AutoEq Presets", "Real-Time Filter"]
-    },
-    {
-      title: "System Notification Like/Unlike",
-      badge: "Android Specific",
-      badgeClass: "badge-android",
-      icon: <Bell size={24} />,
-      desc: "Control your music and favorite tracks without unlocking your phone. Integrated Media3 notification with direct Like toggle across Samsung, Pixel, Xiaomi & OnePlus.",
-      specs: ["Media3 / ExoPlayer", "Lockscreen Art", "One-Tap Like"]
+      title: 'Media3 Lockscreen & System Tray',
+      badge: 'Native OS',
+      badgeClass: 'badge-android',
+      icon: <Bell size={22} />,
+      desc: 'Control playback and Favorite status from Android notification lockscreens or Windows Taskbar Thumbar buttons & global hardware media keys.',
+      specs: ['Media3 ExoPlayer', 'Taskbar Thumbar', 'One-Tap Like']
     }
   ];
 
   return (
-    <section id="features" className="landing-section section-canvas-alt">
+    <section id="features" className="landing-section">
       <div className="landing-container">
         <div className="section-header">
-          <div className="section-tag cyan">Engineered Capabilities</div>
-          <h2 className="section-title">Verified features. Zero marketing fluff.</h2>
+          <div className="section-tag liquid-glass">Engineered Capabilities</div>
+          <h2 className="section-title font-editorial">Verified builds. Zero fluff.</h2>
           <p className="section-subtitle">
-            Every capability listed here is implemented and running in the actual Dropify Android Kotlin and Windows Electron production codebases.
+            Every feature listed here runs live in the shipped Dropify v3.1.0 Android APK and Windows v3.0.0-beta.1 Anodized Studio builds.
           </p>
         </div>
 
         <div className="features-grid">
           {features.map((f, idx) => (
-            <div key={idx} className="neo-card feature-card">
-              <div className="washi-tape"></div>
+            <div key={idx} className="liquid-glass feature-card">
               <div className="feature-top">
-                <div className="feature-icon-circle">
+                <div className="liquid-btn-droplet feature-icon-circle" aria-hidden="true">
                   {f.icon}
                 </div>
                 <span className={`feature-badge ${f.badgeClass}`}>{f.badge}</span>
               </div>
-              <h3 className="feature-title">{f.title}</h3>
+              <h3 className="feature-title font-editorial">{f.title}</h3>
               <p className="feature-desc">{f.desc}</p>
               <div className="feature-specs">
                 {f.specs.map((s, sIdx) => (

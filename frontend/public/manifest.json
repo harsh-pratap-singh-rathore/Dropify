@@ -1,25 +1,25 @@
 {
   "name": "Dropify Music",
   "short_name": "Dropify",
-  "description": "3D Tactile Neo-Pop & Paper Sketch Music Web App with live lyrics, 10-band sketch EQ, circadian suggestions engine, and uninterrupted mobile background playback.",
+  "description": "Dropify v3.1 Liquid Glass Beta: Ad-free music player for Android, Windows PC, and Web with optical refraction UI, 360° HD dial, synced lyrics, and 10-band EQ.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FAF7F2",
-  "theme_color": "#FAF7F2",
+  "background_color": "#090a0f",
+  "theme_color": "#090a0f",
   "icons": [
     {
       "src": "/assets/dropify_logo.png",
-      "sizes": "192x192",
+      "sizes": "192x192 512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/favicon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "categories": [

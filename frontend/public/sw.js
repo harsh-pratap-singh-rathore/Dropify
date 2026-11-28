@@ -4,11 +4,11 @@
  * Maintains background execution priority for MediaSession playback
  */
 
-const CACHE_NAME = 'dropify-cache-v1';
+const CACHE_NAME = 'dropify-cache-v3.1';
 const ASSETS_TO_PRECACHE = [
   '/',
   '/index.html',
-  '/favicon.svg',
+  '/assets/dropify_logo.png',
   '/manifest.json'
 ];
 
@@ -40,26 +40,38 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Cache-first for static local assets, network-first for API and audio streams
+// Network-first for HTML/navigation so deployments reflect immediately; cache-first for immutable assets
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Audio streams and API calls MUST bypass service worker cache
-  if (url.pathname.startsWith('/api/') || url.pathname.includes('/stream/')) {
+  if (url.pathname.startsWith('/api/') || url.pathname.includes('/stream/') || url.pathname.endsWith('.apk') || url.pathname.endsWith('releases.json')) {
     return;
   }
 
-  // Handle local app shell
-  if (event.request.method === 'GET' && (url.origin === self.location.origin)) {
+  if (event.request.method === 'GET' && url.origin === self.location.origin) {
+    const isDocument = event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html');
+
+    if (isDocument) {
+      event.respondWith(
+        fetch(event.request)
+          .then((response) => {
+            if (response && response.status === 200) {
+              const respClone = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, respClone));
+            }
+            return response;
+          })
+          .catch(() => caches.match(event.request))
+      );
+      return;
+    }
+
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
         if (cachedResponse) {
-          // Fetch fresh copy in background
           fetch(event.request).then((networkResponse) => {
             if (networkResponse && networkResponse.status === 200) {
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(event.request, networkResponse.clone());
-              });
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse.clone()));
             }
           }).catch(() => {});
           return cachedResponse;
@@ -67,9 +79,7 @@ self.addEventListener('fetch', (event) => {
         return fetch(event.request).then((response) => {
           if (response && response.status === 200) {
             const respClone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, respClone);
-            });
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, respClone));
           }
           return response;
         });

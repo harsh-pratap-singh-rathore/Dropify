@@ -46,50 +46,64 @@ export default function LandingPage({ onLaunchWebPlayer }) {
 
   return (
     <div className={`dropify-landing ${theme === 'dark' ? 'dark' : ''}`} data-theme={theme}>
+      {/* Root SVG Optical Displacement Filter (#liquid-lens-filter) */}
       <LiquidGlassDefs />
-      {/* Top Sticky Navigation */}
+
+      {/* Optical Refraction Stage Backdrop (Drifting Orbs, Optical Grid & Typography for Lens Bending) */}
+      <div className="liquid-viewport-backdrop" aria-hidden="true">
+        <div className="ambient-orb orb-crimson" />
+        <div className="ambient-orb orb-cobalt" />
+        <div className="ambient-orb orb-amber" />
+        <div className="ambient-orb orb-slate" />
+        <div className="optical-grid-layer" />
+        <div className="optical-watermark-layer">
+          <span>DROPIFY • LIQUID GLASS BETA</span>
+        </div>
+      </div>
+
+      {/* Tier 1: Floating Liquid Glass Sticky Navigation */}
       <Navbar onLaunchWebPlayer={onLaunchWebPlayer} theme={theme} toggleTheme={toggleTheme} />
 
-      {/* Section 2: Hero Section */}
+      {/* Hero Section with Obsidian-Crimson Emblem & Latest v3.1.0 Screenshots */}
       <HeroSection onLaunchWebPlayer={onLaunchWebPlayer} downloadTracker={downloadTracker} />
 
-      {/* Section 2.5: Remapped Home Interactive Showcase (New in v2.0.3.1) */}
+      {/* Live Interactive Liquid Glass Sandbox */}
       <RemappedHomeShowcase />
 
-      {/* Section 3: Brand Promise (100% Free, 100% Ad-Free, Made for Music) */}
+      {/* Brand Philosophy */}
       <BrandPromise />
 
-      {/* Section 4: Product Experience (Real App Screenshots: Turntable, Synced Lyrics, Circadian Home) */}
+      {/* Real v3.1.0 Screenshots Showcase (Dial, Home, Box-Free Lyrics) */}
       <ProductExperience />
 
-      {/* Section 5: Features Grid (Verified Android & Windows Capabilities) */}
+      {/* Verified v3.1.0 + Windows v3.0 Features Bento Grid */}
       <FeatureGrid />
 
-      {/* Section 6: Platform Showcase (Android APK vs Windows Desktop) */}
+      {/* Native Android & Anodized Studio Windows Showcase */}
       <PlatformShowcase />
 
-      {/* Section 7: Download Centre */}
+      {/* Download Center & Preserved Real-Time Download Engine */}
       <DownloadCenter
         onOpenChecksumModal={() => setChecksumModalOpen(true)}
         downloadTracker={downloadTracker}
       />
 
-      {/* Section 8: How to Get Started */}
+      {/* Setup Steps */}
       <HowToGetStarted />
 
-      {/* Section 9: FAQ Accordion */}
+      {/* FAQ Accordion */}
       <FaqSection />
 
-      {/* Section 10: Final Call To Action */}
+      {/* Final CTA */}
       <FinalCta onLaunchWebPlayer={onLaunchWebPlayer} />
 
-      {/* Section 11: Footer */}
+      {/* Footer */}
       <Footer
         onOpenChecksumModal={() => setChecksumModalOpen(true)}
         onLaunchWebPlayer={onLaunchWebPlayer}
       />
 
-      {/* Cryptographic SHA-256 Checksum Verification Modal */}
+      {/* SHA-256 Verification Modal */}
       <ChecksumModal
         isOpen={checksumModalOpen}
         onClose={() => setChecksumModalOpen(false)}

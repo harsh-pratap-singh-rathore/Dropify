@@ -29,13 +29,13 @@ export function getStoredTheme() {
 }
 
 /**
- * Get initial theme: check localStorage for explicit user choice, otherwise default to 'light'
- * (Default is always Light Paper mode; switching to AMOLED Dark is strictly user choice)
+ * Get initial theme: check localStorage for explicit user choice, otherwise default to Platinum Mist Light
+ * per user specification; Obsidian Dark toggleable anytime.
  */
 export function getInitialTheme() {
   const stored = getStoredTheme();
   if (stored === 'dark' || stored === 'light') return stored;
-  return 'dark';
+  return 'light';
 }
 
 /**
@@ -62,7 +62,7 @@ export function applyThemeToDOM(theme) {
     metaThemeColor.setAttribute('name', 'theme-color');
     document.head.appendChild(metaThemeColor);
   }
-  metaThemeColor.setAttribute('content', isDark ? '#000000' : '#FAF7F2');
+  metaThemeColor.setAttribute('content', isDark ? '#090a0f' : '#e9ecf2');
 }
 
 /**

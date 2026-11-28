@@ -1,34 +1,40 @@
 import React from 'react';
 import { Download, Play } from 'lucide-react';
+import dropifyIcon from '../assets/brand/dropify_icon.png';
 
 export default function FinalCta({ onLaunchWebPlayer }) {
   return (
-    <section className="landing-section" style={{ paddingTop: 40, paddingBottom: 60 }}>
+    <section className="landing-section" style={{ paddingTop: 40, paddingBottom: 72 }}>
       <div className="landing-container">
-        <div className="final-cta-card">
-          <div className="final-cta-badge">GET STARTED TODAY</div>
-          
-          <h2 className="final-cta-title">
-            Ready for a better <br />
-            listening experience?
+        <div className="final-cta-card liquid-glass with-refraction">
+          <div className="final-cta-emblem">
+            <img src={dropifyIcon} alt="Dropify Emblem" className="final-cta-icon" />
+          </div>
+
+          <div className="final-cta-badge">DROPIFY V3.1 // LIQUID GLASS BETA</div>
+
+          <h2 className="final-cta-title font-editorial">
+            Ready for pure music <br />
+            in Liquid Glass?
           </h2>
-          
+
           <p className="final-cta-subtitle">
-            “Your music. Your rules.” Join thousands of listeners enjoying Remapped Bento stations, rotating vinyl showcases, and dedicated artist discographies on Android and Windows PC.
+            “Your music. Your rules.” Experience the Glossy Obsidian-Crimson design, 360° HD dial, box-free LRCLIB synced lyrics, and Anodized Studio on Android and Windows PC.
           </p>
 
           <div className="final-cta-buttons">
-            <a href="#downloads" className="neo-btn neo-btn-primary">
+            <a href="#downloads" className="lg-btn lg-btn-crimson">
               <Download size={18} />
-              <span>Get Dropify v2.0.3.1 Free</span>
+              <span>Get Dropify v3.1.0 Free</span>
             </a>
 
             {onLaunchWebPlayer && (
               <button
+                type="button"
                 onClick={onLaunchWebPlayer}
-                className="neo-btn neo-btn-secondary"
+                className="lg-btn lg-btn-glass"
               >
-                <Play size={18} fill="currentColor" />
+                <Play size={17} fill="currentColor" />
                 <span>Launch Web Player</span>
               </button>
             )}
