@@ -83,7 +83,7 @@ export default function PlayerBar({ inspectorOpen, inspectorMode, onToggleInspec
 
   if (!currentSong) {
     return (
-      <footer className="studio-console">
+      <footer className="studio-console studio-console-empty">
         <div className="console-left">
           <div style={{ width: '44px', height: '44px', borderRadius: '6px', background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }} />
           <div>
@@ -99,9 +99,6 @@ export default function PlayerBar({ inspectorOpen, inspectorMode, onToggleInspec
           </div>
         </div>
         <div className="console-right">
-          <button className="studio-icon-btn" onClick={() => setIsEqOpen(true)} title="10-Band EQ">
-            <SlidersHorizontal size={17} />
-          </button>
           <button className="studio-icon-btn" onClick={() => setIsSettingsOpen(true)} title="Settings">
             <GearSix size={17} />
           </button>
@@ -113,200 +110,255 @@ export default function PlayerBar({ inspectorOpen, inspectorMode, onToggleInspec
   const isLiked = likedSongIds.has(currentSong.id);
   const isDownloaded = downloadedSongs.some((s) => s.id === currentSong.id);
   const isDownloading = isDownloadingMap[currentSong.id];
+  const albumArt = currentSong.thumbnailHigh || currentSong.thumbnail || `https://i.ytimg.com/vi/${currentSong.id}/mqdefault.jpg`;
 
   return (
-    <footer className="studio-console">
-      {/* Top Edge Scrubber Rail */}
-      <div
-        className="console-edge-seek-wrap"
-        onClick={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const pct = ((e.clientX - rect.left) / rect.width) * 100;
-          seekTo(Math.max(0, Math.min(100, pct)));
-        }}
-        title="Click anywhere to seek"
-      >
-        <div className="console-edge-seek-rail">
-          <div className="console-edge-seek-fill" style={{ width: `${Math.max(0, Math.min(100, progress || 0))}%` }} />
+    <>
+      {/* 1. MOBILE FLOATING MINI-PLAYER CAPSULE (Matching Screenshot 3) */}
+      <div className="mobile-mini-player-capsule liquid-glass with-refraction" onClick={() => setIsFullscreenPlayerOpen(true)}>
+        <div className="mini-player-thumb-wrap">
+          <img src={albumArt} alt={currentSong.title} className="mini-player-thumb" />
+          <div className="mini-player-halo" />
         </div>
-      </div>
 
-      {/* Left: Cover + Meta + Like */}
-      <div className="console-left">
-        <img
-          src={currentSong.thumbnailHigh || currentSong.thumbnail || `https://i.ytimg.com/vi/${currentSong.id}/mqdefault.jpg`}
-          alt={currentSong.title}
-          className="console-art"
-          onClick={() => setIsFullscreenPlayerOpen(true)}
-          title="Open Fullscreen Player"
-        />
-        <div className="console-meta" onClick={() => setIsFullscreenPlayerOpen(true)}>
-          <div className="console-title" title={currentSong.title}>{currentSong.title}</div>
-          <div className="console-artist" title={currentSong.artist}>{currentSong.artist}</div>
+        <div className="mini-player-meta">
+          <span className="mini-player-title font-editorial">{currentSong.title}</span>
+          <span className="mini-player-artist">{currentSong.artist}</span>
         </div>
-        <button
-          type="button"
-          className="studio-icon-btn"
-          onClick={() => toggleLike(currentSong)}
-          title={isLiked ? 'Remove from Liked' : 'Save to Liked Songs'}
-        >
-          <Heart
-            size={16}
-            weight={isLiked ? 'fill' : 'regular'}
-            color={isLiked ? 'var(--accent-like)' : 'currentColor'}
-          />
-        </button>
-      </div>
 
-      {/* Center: Transport + Tabular Time */}
-      <div className="console-center">
-        <div className="console-transport">
+        <div className="mini-player-actions" onClick={(e) => e.stopPropagation()}>
           <button
             type="button"
-            className={`studio-icon-btn ${isShuffle ? 'active' : ''}`}
-            onClick={toggleShuffle}
-            title="Shuffle"
+            className="mini-player-heart-btn"
+            onClick={() => toggleLike(currentSong)}
+            aria-label="Favorite"
           >
-            <Shuffle size={15} weight={isShuffle ? 'bold' : 'regular'} />
-          </button>
-
-          <button type="button" className="studio-icon-btn" onClick={playPrevious} title="Previous (Shift+Left)">
-            <SkipBack size={17} weight="fill" />
+            <Heart
+              size={18}
+              weight={isLiked ? 'fill' : 'regular'}
+              color={isLiked ? '#FF2D55' : 'currentColor'}
+            />
           </button>
 
           <button
             type="button"
-            className="console-play-btn"
+            className="mini-player-play-droplet liquid-btn-droplet"
             onClick={togglePlayPause}
-            title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
+            aria-label={isPlaying ? 'Pause' : 'Play'}
           >
-            {isPlaying ? (
-              <Pause size={16} weight="fill" />
-            ) : (
-              <Play size={16} weight="fill" style={{ marginLeft: '2px' }} />
-            )}
+            {isPlaying ? <Pause size={17} weight="fill" /> : <Play size={17} weight="fill" style={{ marginLeft: '1px' }} />}
           </button>
 
-          <button type="button" className="studio-icon-btn" onClick={() => playNext(true)} title="Next (Shift+Right)">
+          <button
+            type="button"
+            className="mini-player-next-droplet liquid-btn-droplet"
+            onClick={() => playNext(true)}
+            aria-label="Next track"
+          >
             <SkipForward size={17} weight="fill" />
           </button>
-
-          <button
-            type="button"
-            className={`studio-icon-btn ${repeatMode !== 'off' ? 'active' : ''}`}
-            onClick={() => toggleRepeat()}
-            title={`Repeat: ${repeatMode}`}
-          >
-            {repeatMode === 'one' ? <RepeatOnce size={15} weight="bold" /> : <Repeat size={15} weight={repeatMode !== 'off' ? 'bold' : 'regular'} />}
-          </button>
         </div>
 
-        <div className="tabular-mono" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-          {formatSeconds(currentTime)} / {formatSeconds(duration)}
+        {/* Mini progress bar at the bottom */}
+        <div className="mini-player-progress-bar">
+          <div className="mini-player-progress-fill" style={{ width: `${Math.max(0, Math.min(100, progress || 0))}%` }} />
         </div>
       </div>
 
-      {/* Right: Inspector Toggles, EQ, Volume, Fullscreen & Audio Tools */}
-      <div className="console-right">
-        <button
-          type="button"
-          className={`studio-icon-btn ${inspectorOpen && inspectorMode === 'lyrics' ? 'active' : ''}`}
-          onClick={() => onToggleInspector('lyrics')}
-          title="Lyrics Side Panel"
+      {/* 2. DESKTOP ANODIZED STUDIO CONSOLE (For screens >= 820px) */}
+      <footer className="studio-console desktop-console">
+        {/* Top Edge Scrubber Rail */}
+        <div
+          className="console-edge-seek-wrap"
+          onClick={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const pct = ((e.clientX - rect.left) / rect.width) * 100;
+            seekTo(Math.max(0, Math.min(100, pct)));
+          }}
+          title="Click anywhere to seek"
         >
-          <TextAlignLeft size={17} />
-        </button>
+          <div className="console-edge-seek-rail">
+            <div className="console-edge-seek-fill" style={{ width: `${Math.max(0, Math.min(100, progress || 0))}%` }} />
+          </div>
+        </div>
 
-        <button
-          type="button"
-          className={`studio-icon-btn ${inspectorOpen && inspectorMode === 'queue' ? 'active' : ''}`}
-          onClick={() => onToggleInspector('queue')}
-          title="Up Next Queue"
-        >
-          <Queue size={17} />
-          {queue?.length > 0 && <span className="console-queue-badge">{queue.length}</span>}
-        </button>
-
-        <button
-          type="button"
-          className="studio-icon-btn"
-          onClick={() => setIsEqOpen(true)}
-          title="10-Band Parametric EQ"
-        >
-          <SlidersHorizontal size={17} />
-        </button>
-
-        <div className="console-volume-wrap">
+        {/* Left: Cover + Meta + Like */}
+        <div className="console-left">
+          <img
+            src={albumArt}
+            alt={currentSong.title}
+            className="console-art"
+            onClick={() => setIsFullscreenPlayerOpen(true)}
+            title="Open Fullscreen Player"
+          />
+          <div className="console-meta" onClick={() => setIsFullscreenPlayerOpen(true)}>
+            <div className="console-title font-editorial" title={currentSong.title}>{currentSong.title}</div>
+            <div className="console-artist" title={currentSong.artist}>{currentSong.artist}</div>
+          </div>
           <button
             type="button"
             className="studio-icon-btn"
-            onClick={() => handleVolumeChange(volume === 0 ? 0.8 : 0)}
-            title={volume === 0 ? 'Unmute (M)' : 'Mute (M)'}
+            onClick={() => toggleLike(currentSong)}
+            title={isLiked ? 'Remove from Liked' : 'Save to Liked Songs'}
           >
-            {volume === 0 ? <SpeakerSlash size={16} /> : <SpeakerHigh size={16} />}
+            <Heart
+              size={16}
+              weight={isLiked ? 'fill' : 'regular'}
+              color={isLiked ? '#FF2D55' : 'currentColor'}
+            />
           </button>
-          <input
-            type="range"
-            min="0"
-            max="1"
-            step="0.01"
-            value={volume}
-            onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
-            className="console-volume-slider"
-            title={`Volume: ${Math.round(volume * 100)}%`}
-          />
         </div>
 
-        <button
-          type="button"
-          className="studio-icon-btn"
-          onClick={() => setIsFullscreenPlayerOpen(true)}
-          title="Fullscreen Now Playing (F)"
-        >
-          <ArrowsOutSimple size={16} />
-        </button>
+        {/* Center: Transport + Tabular Time */}
+        <div className="console-center">
+          <div className="console-transport">
+            <button
+              type="button"
+              className={`studio-icon-btn ${isShuffle ? 'active' : ''}`}
+              onClick={toggleShuffle}
+              title="Shuffle"
+            >
+              <Shuffle size={15} weight={isShuffle ? 'bold' : 'regular'} />
+            </button>
 
-        <div ref={moreMenuRef} style={{ position: 'relative' }}>
+            <button type="button" className="studio-icon-btn" onClick={playPrevious} title="Previous (Shift+Left)">
+              <SkipBack size={17} weight="fill" />
+            </button>
+
+            <button
+              type="button"
+              className="console-play-btn"
+              onClick={togglePlayPause}
+              title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
+            >
+              {isPlaying ? (
+                <Pause size={16} weight="fill" />
+              ) : (
+                <Play size={16} weight="fill" style={{ marginLeft: '2px' }} />
+              )}
+            </button>
+
+            <button type="button" className="studio-icon-btn" onClick={() => playNext(true)} title="Next (Shift+Right)">
+              <SkipForward size={17} weight="fill" />
+            </button>
+
+            <button
+              type="button"
+              className={`studio-icon-btn ${repeatMode !== 'off' ? 'active' : ''}`}
+              onClick={() => toggleRepeat()}
+              title={`Repeat: ${repeatMode}`}
+            >
+              {repeatMode === 'one' ? <RepeatOnce size={15} weight="bold" /> : <Repeat size={15} weight={repeatMode !== 'off' ? 'bold' : 'regular'} />}
+            </button>
+          </div>
+
+          <div className="tabular-mono" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+            {formatSeconds(currentTime)} / {formatSeconds(duration)}
+          </div>
+        </div>
+
+        {/* Right: Inspector Toggles, EQ, Volume, Fullscreen & Audio Tools */}
+        <div className="console-right">
           <button
             type="button"
-            className={`studio-icon-btn ${showMoreMenu ? 'active' : ''}`}
-            onClick={() => setShowMoreMenu((prev) => !prev)}
-            title="More Audio Tools"
+            className={`studio-icon-btn ${inspectorOpen && inspectorMode === 'lyrics' ? 'active' : ''}`}
+            onClick={() => onToggleInspector('lyrics')}
+            title="Lyrics Side Panel"
           >
-            <DotsThree size={19} weight="bold" />
+            <TextAlignLeft size={17} />
           </button>
 
-          {showMoreMenu && (
-            <div className="console-popover">
-              <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); setIsSpeedModalOpen(true); }}>
-                <Gauge size={15} />
-                <span>Playback Speed ({playbackSpeed}x)</span>
-              </button>
-              <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); setIsSleepTimerModalOpen(true); }}>
-                <Moon size={15} />
-                <span>Sleep Timer {sleepTimer?.active ? `(${Math.ceil(sleepTimer.remainingSeconds / 60)}m)` : ''}</span>
-              </button>
-              <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); fetchDna(currentSong); }}>
-                <Dna size={15} />
-                <span>Song DNA & Credits</span>
-              </button>
-              <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); openShareModal(currentSong); }}>
-                <ShareNetwork size={15} />
-                <span>Universal Share</span>
-              </button>
-              <button type="button" className="console-popover-item" disabled={isDownloading} onClick={() => { setShowMoreMenu(false); downloadSong(currentSong); }}>
-                {isDownloaded ? <Check size={15} color="var(--accent-ok)" /> : <DownloadSimple size={15} />}
-                <span>{isDownloaded ? 'Saved Offline' : isDownloading ? 'Saving...' : 'Download Offline'}</span>
-              </button>
-              <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '4px 0' }} />
-              <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); setIsSettingsOpen(true); }}>
-                <GearSix size={15} />
-                <span>Studio Settings</span>
-              </button>
-            </div>
-          )}
+          <button
+            type="button"
+            className={`studio-icon-btn ${inspectorOpen && inspectorMode === 'queue' ? 'active' : ''}`}
+            onClick={() => onToggleInspector('queue')}
+            title="Up Next Queue"
+          >
+            <Queue size={17} />
+            {queue?.length > 0 && <span className="console-queue-badge">{queue.length}</span>}
+          </button>
+
+          <button
+            type="button"
+            className="studio-icon-btn"
+            onClick={() => setIsEqOpen(true)}
+            title="10-Band Parametric EQ"
+          >
+            <SlidersHorizontal size={17} />
+          </button>
+
+          <div className="console-volume-wrap">
+            <button
+              type="button"
+              className="studio-icon-btn"
+              onClick={() => handleVolumeChange(volume === 0 ? 0.8 : 0)}
+              title={volume === 0 ? 'Unmute (M)' : 'Mute (M)'}
+            >
+              {volume === 0 ? <SpeakerSlash size={16} /> : <SpeakerHigh size={16} />}
+            </button>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value={volume}
+              onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
+              className="console-volume-slider"
+              title={`Volume: ${Math.round(volume * 100)}%`}
+            />
+          </div>
+
+          <button
+            type="button"
+            className="studio-icon-btn"
+            onClick={() => setIsFullscreenPlayerOpen(true)}
+            title="Fullscreen Now Playing (F)"
+          >
+            <ArrowsOutSimple size={16} />
+          </button>
+
+          <div ref={moreMenuRef} style={{ position: 'relative' }}>
+            <button
+              type="button"
+              className={`studio-icon-btn ${showMoreMenu ? 'active' : ''}`}
+              onClick={() => setShowMoreMenu((prev) => !prev)}
+              title="More Audio Tools"
+            >
+              <DotsThree size={19} weight="bold" />
+            </button>
+
+            {showMoreMenu && (
+              <div className="console-popover">
+                <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); setIsSpeedModalOpen(true); }}>
+                  <Gauge size={15} />
+                  <span>Playback Speed ({playbackSpeed}x)</span>
+                </button>
+                <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); setIsSleepTimerModalOpen(true); }}>
+                  <Moon size={15} />
+                  <span>Sleep Timer {sleepTimer?.active ? `(${Math.ceil(sleepTimer.remainingSeconds / 60)}m)` : ''}</span>
+                </button>
+                <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); fetchDna(currentSong); }}>
+                  <Dna size={15} />
+                  <span>Song DNA & Credits</span>
+                </button>
+                <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); openShareModal(currentSong); }}>
+                  <ShareNetwork size={15} />
+                  <span>Universal Share</span>
+                </button>
+                <button type="button" className="console-popover-item" disabled={isDownloading} onClick={() => { setShowMoreMenu(false); downloadSong(currentSong); }}>
+                  {isDownloaded ? <Check size={15} color="var(--accent-ok)" /> : <DownloadSimple size={15} />}
+                  <span>{isDownloaded ? 'Saved Offline' : isDownloading ? 'Saving...' : 'Download Offline'}</span>
+                </button>
+                <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '4px 0' }} />
+                <button type="button" className="console-popover-item" onClick={() => { setShowMoreMenu(false); setIsSettingsOpen(true); }}>
+                  <GearSix size={15} />
+                  <span>Studio Settings</span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }

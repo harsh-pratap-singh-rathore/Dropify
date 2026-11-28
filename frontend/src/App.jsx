@@ -19,6 +19,7 @@ import LibraryScreen from './screens/LibraryScreen';
 import TasteMixScreen from './screens/TasteMixScreen';
 import LandingPage from './landing/LandingPage';
 import DynamicIsland from './components/DynamicIsland';
+import MobileBottomNav from './components/MobileBottomNav';
 import './App.css';
 
 function MainApp({ onBackToLanding }) {
@@ -184,7 +185,13 @@ function MainApp({ onBackToLanding }) {
         />
 
         <main className="studio-main">
-          {activeTab === 'home' && <HomeScreen onNavigateTaste={() => handleTabSwitch('taste')} />}
+          {activeTab === 'home' && (
+            <HomeScreen
+              onNavigateTaste={() => handleTabSwitch('taste')}
+              onNavigateLibrary={() => handleTabSwitch('library')}
+              onSearchArtist={(artist) => handleSearchTrigger(artist)}
+            />
+          )}
           {activeTab === 'search' && <SearchScreen initialQuery={searchQuery} />}
           {activeTab === 'library' && <LibraryScreen activeSubTab={librarySubTab} setActiveSubTab={setLibrarySubTab} />}
           {activeTab === 'taste' && <TasteMixScreen />}
@@ -199,11 +206,17 @@ function MainApp({ onBackToLanding }) {
         )}
       </div>
 
-      {/* Architectural 76px Docked Bottom Console */}
+      {/* Architectural Console (Desktop) / Floating Mini-Player (Mobile) */}
       <PlayerBar
         inspectorOpen={isQueueOpen}
         inspectorMode={inspectorMode}
         onToggleInspector={handleToggleInspector}
+      />
+
+      {/* Floating Liquid Glass Bottom Navigation Dock (Mobile & Touch Devices) */}
+      <MobileBottomNav
+        activeTab={activeTab}
+        setActiveTab={handleTabSwitch}
       />
 
       {/* Overlays & Modals */}

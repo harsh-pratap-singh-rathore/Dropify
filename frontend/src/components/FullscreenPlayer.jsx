@@ -5,9 +5,16 @@ import {
   Pause,
   SkipBack,
   SkipForward,
+  Shuffle,
+  Repeat,
+  RepeatOnce,
+  Heart,
   SlidersHorizontal,
   TextAlignLeft,
   Waveform,
+  Disc,
+  VideoCamera,
+  Image as ImageIcon,
   MagnifyingGlass,
   Plus,
   Minus,
@@ -23,6 +30,7 @@ import {
 } from '@phosphor-icons/react';
 import { usePlayer } from '../context/PlayerContext';
 import { apiUrl } from '../config';
+import RotaryDial from './RotaryDial';
 
 function formatSeconds(sec) {
   if (!sec || isNaN(sec)) return '0:00';
@@ -61,10 +69,19 @@ export default function FullscreenPlayer() {
     downloadedSongs,
     isDownloadingMap,
     audioQuality,
-    audioManager
+    audioManager,
+    isShuffle,
+    toggleShuffle,
+    repeatMode,
+    toggleRepeat,
+    toggleLike,
+    likedSongIds,
+    isQueueOpen,
+    setIsQueueOpen
   } = usePlayer();
 
-  const [activeTab, setActiveTab] = useState('lyrics'); // 'lyrics' | 'spectrum'
+  // 4 Modes matching Screenshots 1 & 2: 'art' | 'dial' | 'video' | 'lyrics'
+  const [activeMode, setActiveMode] = useState('dial');
   const [manualQuery, setManualQuery] = useState('');
   const [showManualSearch, setShowManualSearch] = useState(false);
   const [copiedLyrics, setCopiedLyrics] = useState(false);
@@ -86,9 +103,9 @@ export default function FullscreenPlayer() {
     }
   }, [activeLyricIndex]);
 
-  // Precision Matte Studio Oscilloscope (No rainbow neon gradients)
+  // Spectrum Visualizer
   useEffect(() => {
-    if (!isFullscreenPlayerOpen || activeTab !== 'spectrum') return;
+    if (!isFullscreenPlayerOpen || activeMode !== 'video') return;
     let animId;
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -115,10 +132,9 @@ export default function FullscreenPlayer() {
       const W = canvas.width;
       const H = canvas.height;
 
-      ctx.fillStyle = '#111215';
+      ctx.fillStyle = '#090A0F';
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle architectural baseline grid
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
       ctx.lineWidth = 1;
       for (let y = 40; y < H; y += 48) {
@@ -145,24 +161,24 @@ export default function FullscreenPlayer() {
         const ry = H - 16 - barH;
         const rw = Math.max(2, barW - 4);
 
-        ctx.fillStyle = '#F3F1ED';
+        ctx.fillStyle = '#FF2D55';
         ctx.fillRect(rx, ry, rw, barH);
 
-        // Restrained Braun Signal Amber peak cap
         const peakY = H - 16 - peakArray[i] - 4;
-        ctx.fillStyle = '#E06D3B';
+        ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(rx, Math.max(4, peakY), rw, 2);
       }
     };
 
     render();
     return () => cancelAnimationFrame(animId);
-  }, [isFullscreenPlayerOpen, activeTab, audioManager, isPlaying]);
+  }, [isFullscreenPlayerOpen, activeMode, audioManager, isPlaying]);
 
   if (!isFullscreenPlayerOpen || !currentSong) return null;
 
   const albumArt = currentSong.thumbnailHigh || currentSong.thumbnail || `https://i.ytimg.com/vi/${currentSong.id}/hqdefault.jpg`;
   const isDownloaded = downloadedSongs.some((s) => s.id === currentSong?.id);
+  const isLiked = likedSongIds?.has(currentSong?.id);
 
   const handleCopyLyrics = () => {
     const text = lyricsData?.lines?.length > 0
@@ -190,187 +206,283 @@ export default function FullscreenPlayer() {
   };
 
   return (
-    <div className="studio-fullscreen">
+    <div className="studio-fullscreen liquid-fullscreen-root">
       <div className="fullscreen-backdrop-art" style={{ backgroundImage: `url(${albumArt})` }} />
+      <div className="fullscreen-dark-scrim" />
 
-      {/* Header */}
+      {/* Top Bar: Down Chevron | 4-Mode Segmented Capsule (Art, Dial, Video, Lyrics) | Menu */}
       <header className="fullscreen-header-bar">
-        <button type="button" className="studio-icon-btn" onClick={() => setIsFullscreenPlayerOpen(false)} title="Minimize (Esc)">
-          <CaretDown size={20} weight="bold" />
+        <button
+          type="button"
+          className="liquid-btn-droplet fs-header-btn"
+          onClick={() => setIsFullscreenPlayerOpen(false)}
+          title="Minimize Player (Esc)"
+          aria-label="Minimize Player"
+        >
+          <CaretDown size={22} weight="bold" />
         </button>
 
-        <div className="right-panel-tabs">
-          <button type="button" className={`right-panel-tab ${activeTab === 'lyrics' ? 'active' : ''}`} onClick={() => setActiveTab('lyrics')}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <TextAlignLeft size={13} /> Lyrics
-            </span>
-          </button>
-          <button type="button" className={`right-panel-tab ${activeTab === 'spectrum' ? 'active' : ''}`} onClick={() => setActiveTab('spectrum')}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <Waveform size={13} /> Spectrum
-            </span>
-          </button>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <button type="button" className="studio-icon-btn" onClick={() => fetchDna(currentSong)} title="Song DNA & Credits">
-            <Dna size={16} />
-          </button>
-          <button type="button" className="studio-icon-btn" onClick={() => setIsSpeedModalOpen(true)} title="Tempo & Varispeed">
-            <Gauge size={16} />
+        {/* Segmented Liquid Capsule matching Screenshot 1 & 2 */}
+        <div className="fullscreen-mode-capsule liquid-glass">
+          <button
+            type="button"
+            className={`mode-capsule-item ${activeMode === 'art' ? 'active' : ''}`}
+            onClick={() => setActiveMode('art')}
+          >
+            <span>Art</span>
           </button>
           <button
             type="button"
-            className={`studio-icon-btn ${sleepTimer?.active ? 'active' : ''}`}
-            onClick={() => setIsSleepTimerModalOpen(true)}
-            title="Sleep Timer"
+            className={`mode-capsule-item ${activeMode === 'dial' ? 'active' : ''}`}
+            onClick={() => setActiveMode('dial')}
           >
-            <Moon size={16} />
+            <span>Dial</span>
           </button>
-          <button type="button" className="studio-icon-btn" onClick={() => openShareModal(currentSong)} title="Share">
-            <ShareNetwork size={16} />
+          <button
+            type="button"
+            className={`mode-capsule-item ${activeMode === 'video' ? 'active' : ''}`}
+            onClick={() => setActiveMode('video')}
+          >
+            <span>Video</span>
           </button>
-          <button type="button" className="studio-icon-btn" onClick={() => downloadSong(currentSong)} title="Download Offline">
-            {isDownloaded ? <Check size={16} color="var(--accent-ok)" /> : <DownloadSimple size={16} />}
+          <button
+            type="button"
+            className={`mode-capsule-item ${activeMode === 'lyrics' ? 'active' : ''}`}
+            onClick={() => setActiveMode('lyrics')}
+          >
+            <span>Lyrics</span>
           </button>
-          <button type="button" className="studio-icon-btn" onClick={() => setIsEqOpen(true)} title="10-Band EQ">
-            <SlidersHorizontal size={16} />
+        </div>
+
+        {/* Right Action Droplets */}
+        <div className="fs-header-actions">
+          <button
+            type="button"
+            className="liquid-btn-droplet fs-header-btn"
+            onClick={() => setIsEqOpen(true)}
+            title="10-Band Graphic EQ"
+          >
+            <SlidersHorizontal size={17} />
+          </button>
+          <button
+            type="button"
+            className="liquid-btn-droplet fs-header-btn"
+            onClick={() => openShareModal(currentSong)}
+            title="Share Track"
+          >
+            <ShareNetwork size={17} />
           </button>
         </div>
       </header>
 
-      {/* Main Split Stage */}
-      <div className="fullscreen-stage">
-        {/* Left: Sharp Album Art + Meta */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', alignItems: 'flex-start' }}>
-          <div className="fullscreen-art-frame">
-            <img src={albumArt} alt={currentSong.title} />
-          </div>
-          <div style={{ width: '100%' }}>
-            <h1 style={{ fontSize: '24px', fontWeight: 700, letterSpacing: '-0.025em', color: 'var(--text-primary)', marginBottom: '4px' }}>
-              {currentSong.title}
-            </h1>
-            <div style={{ fontSize: '15px', color: 'var(--text-secondary)', marginBottom: '10px' }}>
-              {currentSong.artist}
+      {/* Center Dynamic Stage by Active Mode */}
+      <div className="fullscreen-dynamic-stage">
+        {/* MODE 1: 360° HD ROTARY DIAL (Screenshot 2) */}
+        {activeMode === 'dial' && (
+          <div className="stage-dial-view">
+            <RotaryDial
+              progress={progress}
+              onSeek={seekTo}
+              albumArt={albumArt}
+              title={currentSong.title}
+              isPlaying={isPlaying}
+              size={300}
+            />
+            <div className="atelier-audio-live-pill liquid-glass">
+              <span className="live-pulse-dot" />
+              <span>ATELIER AUDIO • LIVE</span>
             </div>
-            <span className="studio-telemetry-badge">
-              {audioQuality === 'LOSSLESS' ? 'FLAC LOSSLESS' : '320K OPUS'} • 10-BAND DSP
-            </span>
           </div>
-        </div>
+        )}
 
-        {/* Right: Lyrics or Studio Spectrum */}
-        <div className="fullscreen-lyrics-box">
-          {activeTab === 'lyrics' ? (
-            <>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '12px', borderBottom: '1px solid var(--border-subtle)', gap: '8px', flexWrap: 'wrap' }}>
-                <span className="tabular-mono" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                  {lyricsData.synced ? 'SYNCED' : 'PLAIN'} • {lyricsData.provider || 'LYRICS'}
-                </span>
+        {/* MODE 2: BOX-FREE SYNCED LYRICS (Screenshot 1) */}
+        {activeMode === 'lyrics' && (
+          <div className="stage-lyrics-view">
+            <div className="lyrics-provider-row">
+              <span className="lyrics-provider-tag">● LRCLIB (SYNCED)</span>
+              <button
+                type="button"
+                className="lyrics-sync-btn"
+                onClick={() => setShowManualSearch(!showManualSearch)}
+              >
+                SYNC
+              </button>
+            </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  {lyricsData.synced && (
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginRight: '6px' }}>
-                      <button type="button" className="studio-icon-btn" style={{ width: '26px', height: '26px' }} onClick={() => setLyricsOffset((p) => +(p - 0.5).toFixed(1))}>
-                        <Minus size={12} />
-                      </button>
-                      <span className="tabular-mono" style={{ fontSize: '11px', minWidth: '38px', textAlign: 'center', color: 'var(--text-secondary)' }}>
-                        {lyricsOffset >= 0 ? `+${lyricsOffset}s` : `${lyricsOffset}s`}
-                      </span>
-                      <button type="button" className="studio-icon-btn" style={{ width: '26px', height: '26px' }} onClick={() => setLyricsOffset((p) => +(p + 0.5).toFixed(1))}>
-                        <Plus size={12} />
-                      </button>
-                    </div>
-                  )}
+            {showManualSearch && (
+              <form onSubmit={handleManualSearch} className="lyrics-match-form">
+                <input
+                  type="text"
+                  className="studio-input"
+                  placeholder="Match track lyrics..."
+                  value={manualQuery}
+                  onChange={(e) => setManualQuery(e.target.value)}
+                />
+                <button type="submit" className="lg-btn lg-btn-sm lg-btn-crimson">Find</button>
+              </form>
+            )}
 
-                  <button type="button" className="studio-btn" style={{ height: '28px', padding: '0 10px', fontSize: '12px' }} onClick={handleCopyLyrics}>
-                    {copiedLyrics ? <Check size={12} color="var(--accent-ok)" /> : <Copy size={12} />}
-                    <span>{copiedLyrics ? 'Copied' : 'Copy'}</span>
-                  </button>
-
-                  <button type="button" className={`studio-btn ${isRomanized ? 'studio-btn-primary' : ''}`} style={{ height: '28px', padding: '0 10px', fontSize: '12px' }} onClick={() => setIsRomanized(!isRomanized)}>
-                    <Translate size={12} />
-                    <span>{isRomanized ? 'Latin' : 'Romanize'}</span>
-                  </button>
-
-                  <button type="button" className="studio-btn" style={{ height: '28px', padding: '0 10px', fontSize: '12px' }} onClick={() => setShowManualSearch(!showManualSearch)}>
-                    <MagnifyingGlass size={12} />
-                    <span>Match</span>
-                  </button>
-                </div>
-              </div>
-
-              {showManualSearch && (
-                <form onSubmit={handleManualSearch} style={{ display: 'flex', gap: '8px', paddingTop: '12px' }}>
-                  <input
-                    type="text"
-                    className="studio-input"
-                    placeholder="Search exact song title..."
-                    value={manualQuery}
-                    onChange={(e) => setManualQuery(e.target.value)}
-                  />
-                  <button type="submit" className="studio-btn studio-btn-primary">Find</button>
-                </form>
-              )}
-
-              {isLoadingLyrics ? (
-                <div style={{ padding: '48px 0', color: 'var(--text-muted)', fontSize: '14px' }}>Loading lyrics...</div>
-              ) : lyricsData.lines?.length > 0 ? (
-                <div className="fullscreen-lyrics-scroll" ref={lyricsContainerRef}>
-                  {lyricsData.lines.map((line, idx) => (
-                    <div
+            {isLoadingLyrics ? (
+              <div className="lyrics-loading-state">Syncing lyrics with studio clock...</div>
+            ) : lyricsData.lines?.length > 0 ? (
+              <div className="lyrics-lines-scroll-box" ref={lyricsContainerRef}>
+                {lyricsData.lines.map((line, idx) => {
+                  const isActive = idx === activeLyricIndex;
+                  return (
+                    <p
                       key={idx}
-                      className={`studio-lyric-line lyric-line-${idx} ${idx === activeLyricIndex ? 'active' : ''}`}
+                      className={`boxfree-lyric-line lyric-line-${idx} ${isActive ? 'active-line font-editorial' : 'dim-line'}`}
                       onClick={() => line.time !== undefined && duration > 0 && seekTo((Math.max(0, line.time - lyricsOffset) / duration) * 100)}
                     >
                       {isRomanized && line.romanized ? line.romanized : line.text}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div style={{ padding: '64px 0', color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6 }}>
-                  {lyricsData.plain || 'Lyrics unavailable for this track.'}
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="studio-card" style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <span className="tabular-mono" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                56-BAND STUDIO SPECTRUM MONITOR
-              </span>
-              <canvas ref={canvasRef} width={600} height={280} style={{ width: '100%', height: '280px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }} />
+                    </p>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="lyrics-plain-fallback">
+                {lyricsData.plain || 'No synchronized lyrics found for this track.'}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* MODE 3: ALBUM ARTSTAGE */}
+        {activeMode === 'art' && (
+          <div className="stage-art-view">
+            <div className="fullscreen-art-disc-frame">
+              <img src={albumArt} alt={currentSong.title} className="fullscreen-art-img" />
             </div>
-          )}
-        </div>
+          </div>
+        )}
+
+        {/* MODE 4: VIDEO / SPECTRUM */}
+        {activeMode === 'video' && (
+          <div className="stage-spectrum-view">
+            <span className="spectrum-label-mono">56-BAND STUDIO SPECTRUM MONITOR</span>
+            <canvas ref={canvasRef} width={640} height={260} className="spectrum-canvas" />
+          </div>
+        )}
       </div>
 
-      {/* Bottom Scrubber & Transport */}
-      <footer className="fullscreen-controls-footer">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-muted)', minWidth: '40px' }}>{formatSeconds(currentTime)}</span>
+      {/* Bottom Track Meta & Transports (Matching Screenshots 1 & 2) */}
+      <footer className="fullscreen-bottom-footer">
+        {/* Track Title, Artist & Action Droplets */}
+        <div className="fs-track-info-row">
+          <div className="fs-meta-wrap">
+            <h1 className="fs-track-title font-editorial">{currentSong.title}</h1>
+            <div className="fs-track-artist">{currentSong.artist}</div>
+          </div>
+
+          <div className="fs-meta-actions">
+            <button
+              type="button"
+              className="liquid-btn-droplet fs-meta-btn"
+              onClick={() => setIsQueueOpen((p) => !p)}
+              title="Queue Inspector"
+            >
+              <Queue size={18} />
+            </button>
+
+            <button
+              type="button"
+              className="liquid-btn-droplet fs-meta-btn"
+              onClick={() => downloadSong(currentSong)}
+              title="Save Offline"
+            >
+              {isDownloaded ? <Check size={18} color="#22C55E" /> : <DownloadSimple size={18} />}
+            </button>
+
+            <button
+              type="button"
+              className="liquid-btn-droplet fs-meta-btn"
+              onClick={() => toggleLike(currentSong)}
+              title="Favorite Track"
+            >
+              <Heart
+                size={18}
+                weight={isLiked ? 'fill' : 'regular'}
+                color={isLiked ? '#FF2D55' : 'currentColor'}
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* Luminous Seekbar with Scrub Dot */}
+        <div className="fs-seekbar-wrap">
           <div
-            style={{ flex: 1, height: '14px', display: 'flex', alignItems: 'center', cursor: 'pointer' }}
+            className="fs-seekbar-interactive"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               seekTo(Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)));
             }}
           >
-            <div style={{ width: '100%', height: '4px', background: 'var(--border-strong)', borderRadius: '9999px', overflow: 'hidden' }}>
-              <div style={{ width: `${Math.max(0, Math.min(100, progress || 0))}%`, height: '100%', background: 'var(--accent-signal)' }} />
+            <div className="fs-seekbar-bg">
+              <div
+                className="fs-seekbar-glow-fill"
+                style={{ width: `${Math.max(0, Math.min(100, progress || 0))}%` }}
+              >
+                <span className="fs-seekbar-scrub-dot" />
+              </div>
             </div>
           </div>
-          <span className="tabular-mono" style={{ fontSize: '12px', color: 'var(--text-muted)', minWidth: '40px', textAlign: 'right' }}>{formatSeconds(duration)}</span>
+
+          <div className="fs-seekbar-times">
+            <span>{formatSeconds(currentTime)}</span>
+            <span>{formatSeconds(duration)}</span>
+          </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '24px' }}>
-          <button type="button" className="studio-icon-btn" style={{ width: '40px', height: '40px' }} onClick={playPrevious} aria-label="Previous track">
+        {/* Transport Row with Heroic Play Droplet */}
+        <div className="fs-transport-controls-row">
+          <button
+            type="button"
+            className={`liquid-btn-droplet fs-transport-btn ${isShuffle ? 'active-accent' : ''}`}
+            onClick={toggleShuffle}
+            title="Shuffle"
+          >
+            <Shuffle size={19} weight={isShuffle ? 'bold' : 'regular'} />
+          </button>
+
+          <button
+            type="button"
+            className="liquid-btn-droplet fs-transport-btn"
+            onClick={playPrevious}
+            title="Previous Track"
+          >
             <SkipBack size={22} weight="fill" />
           </button>
-          <button type="button" className="console-play-btn" style={{ width: '48px', height: '48px' }} onClick={togglePlayPause} aria-label={isPlaying ? 'Pause' : 'Play'}>
-            {isPlaying ? <Pause size={22} weight="fill" /> : <Play size={22} weight="fill" style={{ marginLeft: '2px' }} />}
+
+          {/* Heroic 64px Play/Pause Droplet */}
+          <button
+            type="button"
+            className="liquid-btn-droplet play-btn-hero fs-hero-play"
+            onClick={togglePlayPause}
+            title={isPlaying ? 'Pause' : 'Play'}
+          >
+            {isPlaying ? (
+              <Pause size={28} weight="fill" />
+            ) : (
+              <Play size={28} weight="fill" style={{ marginLeft: '3px' }} />
+            )}
           </button>
-          <button type="button" className="studio-icon-btn" style={{ width: '40px', height: '40px' }} onClick={() => playNext(true)} aria-label="Next track">
+
+          <button
+            type="button"
+            className="liquid-btn-droplet fs-transport-btn"
+            onClick={() => playNext(true)}
+            title="Next Track"
+          >
             <SkipForward size={22} weight="fill" />
+          </button>
+
+          <button
+            type="button"
+            className={`liquid-btn-droplet fs-transport-btn ${repeatMode !== 'off' ? 'active-accent' : ''}`}
+            onClick={toggleRepeat}
+            title={`Repeat: ${repeatMode}`}
+          >
+            {repeatMode === 'one' ? <RepeatOnce size={19} weight="bold" /> : <Repeat size={19} weight={repeatMode !== 'off' ? 'bold' : 'regular'} />}
           </button>
         </div>
       </footer>
