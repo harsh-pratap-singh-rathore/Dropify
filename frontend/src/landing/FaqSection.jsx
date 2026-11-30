@@ -10,16 +10,16 @@ export default function FaqSection() {
       a: 'Dropify is an ad-free, open-source music player available for Android (Liquid Glass Beta), Windows PC (Anodized Studio), and Web. It brings studio-grade 320k Opus streaming, a 360° HD rotary dial, box-free synced lyrics, and a 10-band graphic equalizer together with zero ads or subscriptions.'
     },
     {
-      q: 'What is new in Dropify v3.1.0?',
-      a: 'Dropify v3.1.0 introduces the glossy Obsidian-Crimson chrome emblem, full Liquid Glass optical refraction across cards and droplet buttons, the Soria editorial serif typography system, box-free fluid lyrics backed by LRCLIB + NetEase + Lyrics.ovh matching, HD 360° dial playback, pull-to-refresh mixes, and zero-ANR offline downloads.'
+      q: 'What is new in Dropify v3.2.0?',
+      a: 'Dropify v3.2.0 adds endless non-stop auto-radio (music keeps flowing after any single track or playlist), taste-aware Home & post-song recommendations tailored to your listening history, Liquid Glass pills across the Library tab, and the precision-fitted classic Dropify logo.'
     },
     {
       q: 'Is Dropify truly 100% free with zero ads?',
       a: 'Yes. Dropify contains no audio advertisements, video banners, or subscription paywalls. Every audiophile feature—offline storage, 10-band EQ, varispeed, and lossless-feel Opus streams—is completely unlocked.'
     },
     {
-      q: 'How do I install the Android APK (v3.1.0)?',
-      a: "Download dropify-v3.1.0.apk directly to your Android phone (4.5 MB). Tap the downloaded APK in your browser or Files app, allow 'Install unknown apps' for that source if prompted once, and confirm Install."
+      q: 'How do I install the Android APK (v3.2.0)?',
+      a: "Download dropify-v3.2.0.apk directly to your Android phone. Tap the downloaded APK in your browser or Files app, allow 'Install unknown apps' for that source if prompted once, and confirm Install."
     },
     {
       q: 'How do I install Dropify on Windows PC (v3.0 Beta)?',
@@ -31,7 +31,7 @@ export default function FaqSection() {
     },
     {
       q: 'Does Dropify support offline music downloads?',
-      a: 'Yes! Dropify v3.1.0 features hardened zero-ANR background downloading so you can save favorite tracks locally and keep listening even without an active internet connection.'
+      a: 'Yes! Dropify v3.2.0 features hardened zero-ANR background downloading so you can save favorite tracks locally and keep listening even without an active internet connection.'
     },
     {
       q: 'How do future updates work?',

@@ -47,11 +47,11 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
           <div className="hero-content">
             <div className="hero-top-lockup">
               <div className="hero-emblem-capsule liquid-glass">
-                <img src={dropifyIcon} alt="Dropify Chrome-Crimson Glyph" className="hero-emblem-glyph" />
+                <img src={dropifyIcon} alt="Dropify Classic Emblem" className="hero-emblem-glyph" />
               </div>
               <div className="hero-pill-badge liquid-glass">
                 <span className="hero-dot" />
-                <span>DROPIFY V3.1 // LIQUID GLASS BETA</span>
+                <span>DROPIFY V3.2 // ENDLESS RADIO & LIQUID GLASS</span>
               </div>
             </div>
 
@@ -63,21 +63,21 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
             <div className="hero-quote-card liquid-glass">
               <div className="hero-quote-brand-row">
                 <img src={dropifyLogo} alt="Dropify App Icon" className="hero-mini-icon" />
-                <span className="hero-quote-meta">OBSIDIAN-CRIMSON EDITION • SORIA EDITORIAL</span>
+                <span className="hero-quote-meta">CLASSIC MONOCHROME EDITION • LIQUID GLASS BETA</span>
               </div>
               <p className="hero-quote-text">
-                “Optical edge refraction, blurred album-art depth, and tactile 360° dial control—crafted with zero ads, zero paywalls, and pure studio fidelity.”
+                “Optical edge refraction, endless taste-aware playback, and tactile 360° dial control—crafted with zero ads, zero paywalls, and pure studio fidelity.”
               </p>
             </div>
 
             <p className="hero-description">
-              Dropify v3.1 pairs an all-new glossy Obsidian-Crimson emblem with locked Liquid Glass refraction, adaptive 60–120Hz motion, box-free multi-provider synced lyrics, HD rotary dial scrubbing, and 3-pane Anodized Studio on Windows PC.
+              Dropify v3.2 brings endless non-stop auto-radio, taste-aware Home &amp; post-song recommendations, Liquid Glass Library pills, the precision-fitted classic Dropify logo, and 3-pane Anodized Studio on Windows PC.
             </p>
 
             <div className="hero-actions">
               <a href="#downloads" className="lg-btn lg-btn-crimson">
                 <Download size={18} />
-                <span>Download Dropify (v3.1.0)</span>
+                <span>Download Dropify (v3.2.0)</span>
               </a>
 
               {onLaunchWebPlayer && (
