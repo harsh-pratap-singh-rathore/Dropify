@@ -72,7 +72,7 @@ export function PlayerProvider({ children }) {
   const [lyricsData, setLyricsData] = useState({ lines: [], synced: false, plain: '' });
   const [activeLyricIndex, setActiveLyricIndex] = useState(-1);
   const [isLoadingLyrics, setIsLoadingLyrics] = useState(false);
-  const [lyricsOffset, setLyricsOffset] = useState(-2.5);
+  const [lyricsOffset, setLyricsOffset] = useState(0);
 
   // DSP & Equalizer State
   const [isEqOpen, setIsEqOpen] = useState(false);

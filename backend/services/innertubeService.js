@@ -989,22 +989,23 @@ async function getRadioRecommendations(seedSongId, options = {}) {
   if (effectiveSeed.artist && effectiveSeed.artist !== 'Unknown Artist' && (combinedPool.length < 18 || excludeSet.size > 0)) {
     try {
       const query = tasteArtists.length > 0
-        ? `${effectiveSeed.artist} ${tasteArtists[0]} official song`
-        : `${effectiveSeed.artist} official songs`;
+        ? `${tasteArtists[0]} ${effectiveSeed.title || ''} similar vibe mix`
+        : `songs similar to ${effectiveSeed.title || effectiveSeed.artist} mix`;
       const searched = await searchMusic(query);
       if (Array.isArray(searched)) combinedPool.push(...searched);
     } catch (_) {}
   }
 
-  if (combinedPool.length < 12 && tasteArtists.length > 0) {
+  if (combinedPool.length < 14 && tasteArtists.length > 0) {
     try {
-      const searched = await searchMusic(`${tasteArtists[0]} top songs`);
+      const searched = await searchMusic(`${tasteArtists.join(' ')} chill radio mix`);
       if (Array.isArray(searched)) combinedPool.push(...searched);
     } catch (_) {}
   }
 
   const seedNormTitle = normalizeTitleForComparison(effectiveSeed.title);
   const seedArtistLower = String(effectiveSeed.artist || '').trim().toLowerCase();
+  const seedPrimaryArtist = seedArtistLower.split(/[,&x]|feat\.?|ft\.?/i)[0].trim();
   const seenIds = new Set();
   const seenTitles = new Set();
   const filtered = [];
@@ -1023,19 +1024,41 @@ async function getRadioRecommendations(seedSongId, options = {}) {
   const likedArtists = new Set(likedSongs.map(s => String(s?.artist || '').toLowerCase()).filter(Boolean));
   const recentArtists = new Set(recentHistory.map(s => String(s?.artist || '').toLowerCase()).filter(Boolean));
 
-  const ranked = filtered
+  const scored = filtered
     .map((item, idx) => {
       let score = Math.max(0, 40 - idx);
       const candArtist = String(item.artist || '').toLowerCase();
-      if (seedArtistLower && candArtist.includes(seedArtistLower)) score += 18;
-      if (likedArtists.has(candArtist)) score += 22;
-      if (recentArtists.has(candArtist)) score += 10;
+      const isSameAsSeed = seedPrimaryArtist && seedPrimaryArtist.length > 2 && candArtist.includes(seedPrimaryArtist);
+      // Strongly prefer similar-vibe DIFFERENT artists instead of repeating the same artist
+      if (isSameAsSeed) score -= 22;
+      if (likedArtists.has(candArtist) && !isSameAsSeed) score += 16;
+      if (recentArtists.has(candArtist) && !isSameAsSeed) score += 8;
       if (item.duration >= 90 && item.duration <= 420) score += 8;
-      return { item, score };
+      return { item, score, artistKey: candArtist.split(/[,&]/)[0].trim() || candArtist };
     })
-    .sort((a, b) => b.score - a.score)
-    .map(x => x.item)
-    .slice(0, 40);
+    .sort((a, b) => b.score - a.score);
+
+  // Enforce max 2 tracks per artist and prevent back-to-back same artist
+  const artistCountsMap = new Map();
+  const capped = [];
+  for (const entry of scored) {
+    const count = artistCountsMap.get(entry.artistKey) || 0;
+    if (count >= 2) continue;
+    artistCountsMap.set(entry.artistKey, count + 1);
+    capped.push(entry);
+  }
+
+  const interleaved = [];
+  const remaining = [...capped];
+  let lastArtist = seedPrimaryArtist;
+  while (remaining.length > 0 && interleaved.length < 40) {
+    let pickIdx = remaining.findIndex(x => x.artistKey !== lastArtist);
+    if (pickIdx === -1) pickIdx = 0;
+    const [picked] = remaining.splice(pickIdx, 1);
+    interleaved.push(picked.item);
+    lastArtist = picked.artistKey;
+  }
+  const ranked = interleaved;
 
   if (ranked.length > 0 && excludeSet.size === 0 && recentHistory.length === 0 && likedSongs.length === 0) {
     radioCache.set(sId, ranked);

@@ -327,17 +327,22 @@ function parseLrc(lrcText) {
   if (!lrcText || typeof lrcText !== 'string') return [];
   const lines = lrcText.split('\n');
   const result = [];
+  let offsetSec = 0;
   const lrcRegex = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\](.*)/;
 
   for (const line of lines) {
     const trimmed = line.trim();
+    if (trimmed.toLowerCase().startsWith('[offset:')) {
+      const val = parseInt(trimmed.slice(8, -1).trim(), 10);
+      if (!isNaN(val)) offsetSec = val / 1000;
+      continue;
+    }
     if (
       !trimmed ||
       trimmed.startsWith('[ar:') ||
       trimmed.startsWith('[ti:') ||
       trimmed.startsWith('[al:') ||
-      trimmed.startsWith('[by:') ||
-      trimmed.startsWith('[offset:')
+      trimmed.startsWith('[by:')
     ) {
       continue;
     }
@@ -348,7 +353,7 @@ function parseLrc(lrcText) {
       const seconds = parseInt(match[2], 10);
       const msStr = match[3] || '0';
       const milliseconds = parseInt(msStr.padEnd(3, '0').slice(0, 3), 10);
-      const time = minutes * 60 + seconds + milliseconds / 1000;
+      const time = Math.max(0, minutes * 60 + seconds + milliseconds / 1000 - offsetSec);
       let text = match[4].trim();
 
       text = text.replace(/<\d{1,2}:\d{2}(?:\.\d{1,3})?>/g, '').replace(/\{bg\}/g, '').trim();

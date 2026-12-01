@@ -176,7 +176,7 @@ function MainApp({ onBackToLanding }) {
   }, [bgArt, currentSong?.id, currentSong?.title]);
 
   return (
-    <div className="studio-shell">
+    <div className={`studio-shell ${isQueueOpen ? 'has-inspector' : ''}`}>
       {bgArt && (
         <>
           <div className="studio-ambient-bg" style={{ backgroundImage: `url(${bgArt})` }} />

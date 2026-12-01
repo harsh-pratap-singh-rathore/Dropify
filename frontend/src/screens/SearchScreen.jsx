@@ -27,16 +27,17 @@ export default function SearchScreen({ initialQuery = '' }) {
 
   const { playSong, toggleLike, likedSongIds, currentSong } = usePlayer();
 
-  const executeSearch = (term) => {
+  const executeSearch = (term, signal) => {
     if (!term || !term.trim()) return;
     setIsLoading(true);
-    fetch(apiUrl(`/api/search?q=${encodeURIComponent(term.trim())}`))
+    fetch(apiUrl(`/api/search?q=${encodeURIComponent(term.trim())}`), signal ? { signal } : undefined)
       .then((res) => res.json())
       .then((data) => {
-        setResults(Array.isArray(data) ? data : []);
+        setResults(Array.isArray(data) ? data : (Array.isArray(data?.results) ? data.results : []));
         setIsLoading(false);
       })
-      .catch(() => {
+      .catch((err) => {
+        if (err?.name === 'AbortError') return;
         setResults([]);
         setIsLoading(false);
       });
@@ -45,9 +46,30 @@ export default function SearchScreen({ initialQuery = '' }) {
   useEffect(() => {
     if (initialQuery) {
       setQuery(initialQuery);
-      executeSearch(initialQuery);
+      const controller = new AbortController();
+      executeSearch(initialQuery, controller.signal);
+      return () => controller.abort();
     }
   }, [initialQuery]);
+
+  // Live debounced search as user types
+  useEffect(() => {
+    const clean = query.trim();
+    if (!clean) {
+      setResults([]);
+      setIsLoading(false);
+      return;
+    }
+    if (clean.length < 2) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      executeSearch(clean, controller.signal);
+    }, 260);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
 
   const topResult = results[0] || null;
   const topSongs = results.slice(1, 5);

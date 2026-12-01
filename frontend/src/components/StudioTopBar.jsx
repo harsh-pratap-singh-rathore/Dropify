@@ -55,18 +55,25 @@ export default function StudioTopBar({ setActiveTab, onSearch, onBackToLanding }
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    if (!query.trim() || query.trim().length < 2) {
+    const clean = query.trim();
+    if (!clean || clean.length < 2) {
       setSuggestions([]);
       return;
     }
     debounceRef.current = setTimeout(() => {
-      fetch(apiUrl(`/api/suggest?q=${encodeURIComponent(query.trim())}`))
+      fetch(apiUrl(`/api/suggest?q=${encodeURIComponent(clean)}`))
         .then((res) => res.json())
         .then((data) => {
           if (Array.isArray(data)) setSuggestions(data.slice(0, 6));
         })
         .catch(() => setSuggestions([]));
-    }, 150);
+
+      // Also live-update Search screen results as user types
+      if (onSearch) {
+        setActiveTab('search');
+        onSearch(clean);
+      }
+    }, 300);
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };

@@ -332,13 +332,13 @@
   gap: 2px;
 }
 
-/* Main Content Scroll Area */
+/* Main Content Scroll Area (Scrolls behind floating Liquid Glass Dock) */
 .studio-main {
   flex: 1;
   min-width: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 24px 28px 36px;
+  padding: 24px 28px 116px;
 }
 
 /* Collapsible Right Inspector Panel (Liquid Glass Beta) */
@@ -746,28 +746,50 @@
   object-fit: cover;
 }
 
-/* 6. Floating Liquid Glass Beta Dock Console (Android 3.1/3.2 Refraction & Light Bending) */
+/* 6. Floating Liquid Glass Beta Dock Console (Android Image-Matched Refraction & Chromatic Light Bending) */
 .studio-console {
+  position: fixed;
+  bottom: 16px;
+  left: 244px;
+  right: 22px;
   height: 76px;
   min-height: 76px;
-  margin: 0 14px 12px;
-  border-radius: 26px;
-  background: var(--liquid-glass-capsule-bg);
-  backdrop-filter: blur(26px) saturate(160%) brightness(1.05);
-  -webkit-backdrop-filter: blur(26px) saturate(160%) brightness(1.05);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.28),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.36),
-    inset 0 0 22px rgba(255, 255, 255, 0.05),
-    0 18px 46px rgba(0, 0, 0, 0.45),
-    0 0 34px -8px rgba(var(--ambient-rgb, 207, 212, 234), 0.34);
+    0 22px 54px rgba(0, 0, 0, 0.58),
+    0 8px 20px rgba(0, 0, 0, 0.36),
+    0 0 38px -6px rgba(var(--ambient-rgb, 207, 212, 234), 0.36);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 0 20px;
+  padding: 0 26px;
+  z-index: 120;
+  transition: right 0.22s ease, left 0.22s ease, box-shadow 0.3s ease;
+}
+
+.studio-shell.has-inspector .studio-console {
+  right: 338px;
+}
+
+.console-refraction-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(16, 18, 26, 0.34);
+  backdrop-filter: url(#dock-liquid-lens) blur(14px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.console-left,
+.console-center,
+.console-right {
   position: relative;
-  z-index: 60;
+  z-index: 3;
 }
 
 .studio-console::before {
@@ -775,41 +797,76 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.35px;
+  padding: 1.5px;
   background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(var(--ambient-rgb, 207, 212, 234), 0.38) 26%,
-    rgba(255, 255, 255, 0.06) 52%,
-    rgba(155, 215, 255, 0.28) 76%,
-    rgba(255, 255, 255, 0.50) 100%
+    126deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 195, 130, 0.50) 14%,
+    rgba(110, 205, 255, 0.45) 30%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 95, 115, 0.42) 72%,
+    rgba(140, 225, 255, 0.48) 88%,
+    rgba(255, 255, 255, 0.78) 100%
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+  z-index: 4;
+}
+
+.studio-console::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
   z-index: 2;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.34),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.45),
+    inset 0 0 26px rgba(255, 255, 255, 0.08);
 }
 
 [data-theme="light"] .studio-console {
-  border-color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.90);
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
-    inset 0 -2px 5px rgba(15, 23, 42, 0.06),
-    0 16px 40px rgba(15, 23, 42, 0.12),
-    0 0 28px -8px rgba(var(--ambient-rgb, 82, 169, 255), 0.22);
+    0 18px 46px rgba(15, 23, 42, 0.14),
+    0 6px 16px rgba(15, 23, 42, 0.08),
+    0 0 32px -6px rgba(var(--ambient-rgb, 82, 169, 255), 0.24);
+}
+
+[data-theme="light"] .console-refraction-bg {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: url(#dock-liquid-lens) blur(16px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.04);
 }
 
 [data-theme="light"] .studio-console::before {
-  background: var(--liquid-glass-capsule-rim);
+  background: linear-gradient(
+    126deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 195, 130, 0.38) 16%,
+    rgba(110, 205, 255, 0.40) 34%,
+    rgba(20, 21, 28, 0.08) 54%,
+    rgba(255, 95, 115, 0.28) 74%,
+    rgba(255, 255, 255, 0.96) 100%
+  );
 }
 
-/* Top Edge Scrubber Rail (Inset Inside Floating Glass Dock) */
+[data-theme="light"] .studio-console::after {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 6px rgba(15, 23, 42, 0.08),
+    inset 0 0 22px rgba(255, 255, 255, 0.35);
+}
+
+/* Top Edge Scrubber Rail (Inset Inside Floating Glass Pill Dock) */
 .console-edge-seek-wrap {
   position: absolute;
   top: -3px;
-  left: 22px;
-  right: 22px;
+  left: 44px;
+  right: 44px;
   height: 10px;
   cursor: pointer;
   z-index: 5;

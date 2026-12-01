@@ -111,23 +111,44 @@ export default function DynamicIsland({ standalone = false }) {
       const shell = document.querySelector('.dynamic-island-shell');
       if (!shell) return;
       const rect = shell.getBoundingClientRect();
+      const pad = 4;
       const isInside = (
-        e.clientX >= rect.left &&
-        e.clientX <= rect.right &&
-        e.clientY >= rect.top &&
-        e.clientY <= rect.bottom
+        e.clientX >= rect.left - pad &&
+        e.clientX <= rect.right + pad &&
+        e.clientY >= rect.top - pad &&
+        e.clientY <= rect.bottom + pad
       );
-      if (isInside && isCurrentlyIgnoring) {
-        isCurrentlyIgnoring = false;
-        window.electronAPI.setIslandIgnoreMouseEvents(false);
-      } else if (!isInside && !isCurrentlyIgnoring) {
+      if (isInside) {
+        setIsHovered(true);
+        if (isCurrentlyIgnoring) {
+          isCurrentlyIgnoring = false;
+          window.electronAPI.setIslandIgnoreMouseEvents(false);
+        }
+      } else {
+        setIsHovered(false);
+        if (!isCurrentlyIgnoring) {
+          isCurrentlyIgnoring = true;
+          window.electronAPI.setIslandIgnoreMouseEvents(true, true);
+        }
+      }
+    };
+
+    const handleWindowLeave = () => {
+      setIsHovered(false);
+      if (!isCurrentlyIgnoring) {
         isCurrentlyIgnoring = true;
         window.electronAPI.setIslandIgnoreMouseEvents(true, true);
       }
     };
 
     window.addEventListener('mousemove', handleGlobalMouseMove);
-    return () => window.removeEventListener('mousemove', handleGlobalMouseMove);
+    document.addEventListener('mouseleave', handleWindowLeave);
+    window.addEventListener('blur', handleWindowLeave);
+    return () => {
+      window.removeEventListener('mousemove', handleGlobalMouseMove);
+      document.removeEventListener('mouseleave', handleWindowLeave);
+      window.removeEventListener('blur', handleWindowLeave);
+    };
   }, [standalone]);
 
   // Resolve unified player state

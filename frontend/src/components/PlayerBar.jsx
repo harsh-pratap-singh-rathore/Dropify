@@ -165,8 +165,19 @@ export default function PlayerBar({ inspectorOpen, inspectorMode, onToggleInspec
         </div>
       </div>
 
-      {/* 2. DESKTOP ANODIZED STUDIO CONSOLE (For screens >= 820px) */}
+      {/* 2. DESKTOP FLOATING LIQUID GLASS REFRACTED DOCK (For screens >= 820px) */}
       <footer className="studio-console desktop-console">
+        <svg aria-hidden="true" style={{ position: 'fixed', width: 0, height: 0, pointerEvents: 'none', visibility: 'hidden' }}>
+          <defs>
+            <filter id="dock-liquid-lens" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="11" result="noise" />
+              <feGaussianBlur in="noise" stdDeviation="16" result="smoothMap" />
+              <feDisplacementMap in="SourceGraphic" in2="smoothMap" scale="38" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+        </svg>
+        <div aria-hidden="true" className="console-refraction-bg" />
+
         {/* Top Edge Scrubber Rail */}
         <div
           className="console-edge-seek-wrap"
