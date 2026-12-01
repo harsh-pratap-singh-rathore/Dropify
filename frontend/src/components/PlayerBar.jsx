@@ -214,15 +214,22 @@ export default function PlayerBar({ inspectorOpen, inspectorMode, onToggleInspec
           <div className="console-transport">
             <button
               type="button"
-              className={`studio-icon-btn ${isShuffle ? 'active' : ''}`}
+              className={`liquid-btn-droplet ${isShuffle ? 'active' : ''}`}
+              style={{ width: '30px', height: '30px', borderColor: isShuffle ? 'var(--accent-signal)' : undefined, color: isShuffle ? 'var(--accent-signal)' : undefined }}
               onClick={toggleShuffle}
               title="Shuffle"
             >
-              <Shuffle size={15} weight={isShuffle ? 'bold' : 'regular'} />
+              <Shuffle size={14} weight={isShuffle ? 'bold' : 'regular'} />
             </button>
 
-            <button type="button" className="studio-icon-btn" onClick={playPrevious} title="Previous (Shift+Left)">
-              <SkipBack size={17} weight="fill" />
+            <button
+              type="button"
+              className="liquid-btn-droplet"
+              style={{ width: '34px', height: '34px' }}
+              onClick={playPrevious}
+              title="Previous (Shift+Left)"
+            >
+              <SkipBack size={16} weight="fill" />
             </button>
 
             <button
@@ -238,17 +245,24 @@ export default function PlayerBar({ inspectorOpen, inspectorMode, onToggleInspec
               )}
             </button>
 
-            <button type="button" className="studio-icon-btn" onClick={() => playNext(true)} title="Next (Shift+Right)">
-              <SkipForward size={17} weight="fill" />
+            <button
+              type="button"
+              className="liquid-btn-droplet"
+              style={{ width: '34px', height: '34px' }}
+              onClick={() => playNext(true)}
+              title="Next (Shift+Right)"
+            >
+              <SkipForward size={16} weight="fill" />
             </button>
 
             <button
               type="button"
-              className={`studio-icon-btn ${repeatMode !== 'off' ? 'active' : ''}`}
+              className={`liquid-btn-droplet ${repeatMode !== 'off' ? 'active' : ''}`}
+              style={{ width: '30px', height: '30px', borderColor: repeatMode !== 'off' ? 'var(--accent-signal)' : undefined, color: repeatMode !== 'off' ? 'var(--accent-signal)' : undefined }}
               onClick={() => toggleRepeat()}
               title={`Repeat: ${repeatMode}`}
             >
-              {repeatMode === 'one' ? <RepeatOnce size={15} weight="bold" /> : <Repeat size={15} weight={repeatMode !== 'off' ? 'bold' : 'regular'} />}
+              {repeatMode === 'one' ? <RepeatOnce size={14} weight="bold" /> : <Repeat size={14} weight={repeatMode !== 'off' ? 'bold' : 'regular'} />}
             </button>
           </div>
 
