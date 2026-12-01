@@ -1,5 +1,7 @@
 release/
 release/**
+docs/
+docs/**
 *.exe
 node_modules/
 */node_modules/

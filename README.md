@@ -1,132 +1,147 @@
-# 🫧 Dropify — Next-Gen Audiophile Web Music Player
+<div align="center">
 
-> Reverse-engineered from **Echo Music** with **REA** and **Ghidra**. Engineered with the **MERN** stack (React + Node/Express + Local JSON Store) and styled with **Nothing OS 5.0 Liquid Glass** aesthetics.
+<img src="frontend/src/assets/brand/dropify_logo.png" alt="Dropify Logo" width="96" />
 
----
+# Dropify
 
-## 🌟 Overview & Architecture
+**100% Free, Ad-Free Audiophile Music Player for Android, Windows PC & Web**
 
-Dropify translates the high-performance native audio pipeline and discovery mechanisms of **Echo Music** (Android Kotlin / C++) into a modern, ad-free, browser-native web platform.
+[![Live Website](https://img.shields.io/badge/Website-dropify.vercel.app-FF2D55?style=for-the-badge)](https://dropify.vercel.app)
+[![Web Player](https://img.shields.io/badge/Web%20Studio-Launch%20Player-18191F?style=for-the-badge)](https://dropify.vercel.app/?player=true)
+[![Android v3.2.0](https://img.shields.io/badge/Android-v3.2.0%20Stable-22C55E?style=for-the-badge&logo=android&logoColor=white)](https://github.com/harsh-pratap-singh-rathore/Dropify/releases/tag/v3.2.0)
+[![Windows v3.0 Beta](https://img.shields.io/badge/Windows-v3.0.0--beta.1-52A9FF?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/harsh-pratap-singh-rathore/Dropify/releases/tag/v3.0.0-beta.1)
+[![License: MIT](https://img.shields.io/badge/License-MIT-CFD4EA?style=for-the-badge)](#license)
 
-```
-                    ┌───────────────────────────────────────────────┐
-                    │               DROPIFY WEB APP                 │
-                    │         React 18 + Vite (Port 3000)           │
-                    │        Nothing OS 5.0 "Liquid Glass"          │
-                    └───────────────────────┬───────────────────────┘
-                                            │
-               ┌────────────────────────────┴───────────────────────────┐
-               │                                                        │
-               ▼                                                        ▼
-┌───────────────────────────────┐                       ┌───────────────────────────────┐
-│     WEB AUDIO API DSP CHAIN   │                       │      DROPIFY EXPRESS CORE     │
-│   • 10-Band Parametric EQ     │                       │       Node.js (Port 5001)     │
-│   • Mid/Side Stereo Widener   │                       │                               │
-│   • Equal-Power Crossfader    │                       │  • InnerTube Streaming Engine │
-│   • Real-Time FFT Analyser    │                       │  • LRCLIB Synced Lyrics       │
-│   • Apple-Style Visualizer    │                       │  • Echo Brain Taste Engine    │
-└───────────────────────────────┘                       │  • Local Storage Service      │
-                                                        └───────────────┬───────────────┘
-                                                                        │
-                                            ┌───────────────────────────┴───────────────────────────┐
-                                            │                                                       │
-                                            ▼                                                       ▼
-                             ┌─────────────────────────────┐                         ┌─────────────────────────────┐
-                             │       YouTube Catalog       │                         │      Local JSON Storage     │
-                             │ (Direct Audio Streams 206)  │                         │  • library.json             │
-                             └─────────────────────────────┘                         │  • play_stats.json          │
-                                                                                     │  • preferences.json         │
-                                                                                     └─────────────────────────────┘
-```
+[Download Center](https://dropify.vercel.app/#downloads) • [Open Web Player](https://dropify.vercel.app/?player=true) • [GitHub Releases](https://github.com/harsh-pratap-singh-rathore/Dropify/releases) • [Release Guide](RELEASING.md)
+
+</div>
 
 ---
 
-## 🚀 Key Features
+## Screenshots
 
-### 1. 🎛️ Audiophile Web Audio DSP Pipeline
-- **10-Band Parametric Equalizer**: Biquad IIR peaking filters centered at `32Hz`, `64Hz`, `125Hz`, `250Hz`, `500Hz`, `1kHz`, `2kHz`, `4kHz`, `8kHz`, and `16kHz` with $\pm 12\text{dB}$ gain adjustment and built-in presets (*Bass Boost*, *Vocal Sparkle*, *Acoustic*, *Electronic*, *Flat*).
-- **Mid/Side Stereo Widener**: Splits stereo channels into Mid ($L+R$) and Side ($L-R$) components to expand the acoustic stage width without phase cancellation.
-- **Equal-Power Crossfader**: Mathematical $\cos^2(\theta) + \sin^2(\theta) = 1.0$ transition curve preventing the volume dip common in linear crossfades.
-- **Real-Time FFT Analyser**: 64-frequency-bin responsive visualizer rendering fluid glass frequency bars in the full-screen player.
+### Android App (`v3.2.0` • Smoked Titanium & Liquid Glass Beta)
 
-### 2. 📜 Multi-Source Synced Lyrics
-- Real-time LRC parser synchronizing timestamps `[mm:ss.xx]` down to milliseconds.
-- Auto-scrolling, karaoke-style active line highlighting, and Apple Music-style blurred ambient background.
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="frontend/src/assets/brand/screenshot_home.jpg" alt="Dropify Atelier Home Screen" width="260" /><br />
+      <sub><b>Atelier Home</b> — Quick Bento, Spotlight Artists, Heavy Rotation &amp; Liquid Glass Dock</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="frontend/src/assets/brand/screenshot_turntable.jpg" alt="Dropify 360° HD Rotary Dial" width="260" /><br />
+      <sub><b>360° HD Rotary Dial</b> — Precision 48-Tick Scrubber &amp; Atelier Audio Telemetry</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="frontend/src/assets/brand/screenshot_lyrics.jpg" alt="Dropify Box-Free Synced Lyrics" width="260" /><br />
+      <sub><b>Box-Free Synced Lyrics</b> — Multi-Provider LRCLIB &amp; NetEase Millisecond Sync</sub>
+    </td>
+  </tr>
+</table>
 
-### 3. 🧠 Echo Brain — On-Device Taste Engine
-- Ported from Echo Music's local recommendation model.
-- Continuous learning formula:
-  $$\text{Score} = \ln(1 + \text{durationMins}) \times 2.0 - (\text{skips} \times 3.0) + \text{liked}(+5.0) + \text{recencyBoost} \times \text{circadianMultiplier}$$
-- Automatically curates time-of-day mixes (*Morning Focus*, *Afternoon Energy*, *Evening Unwind*, *Night Chill*).
+### Web Player & Interactive Testbench ([dropify.vercel.app](https://dropify.vercel.app))
 
-### 4. 📱 "Music Flow" Vertical Discovery
-- TikTok / Instagram Reels-style vertical swipeable feed for rapid song discovery.
-- Instant 30-second preview auto-play with seamless queue injection.
-
-### 5. 💎 Nothing OS 5.0 "Liquid Glass" Aesthetic
-- Dark mode canvas (`#0b0c10`) with translucent frosted glass panels (`backdrop-filter: blur(40px)`).
-- Glowing crimson accent (`#ed5564`) and typography inspired by Nothing OS and Apple Music.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web-sandbox-lyrics-dark.png" alt="Live Interactive Testbench & LRCLIB Lyrics" width="460" /><br />
+      <sub><b>Interactive Audio Testbench (Desktop Dark)</b> — Real 4-Track Streaming &amp; Live LRCLIB Lyrics</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/web-mobile-home.png" alt="Mobile Web Player Remapped Home" width="200" /><br />
+      <sub><b>Mobile Web Home</b> — Remapped Bento, Spotlight &amp; Floating Dock</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/web-mobile-dial.png" alt="Mobile Web 360° Rotary Dial" width="200" /><br />
+      <sub><b>Mobile Fullscreen Dial</b> — Live 360° Scrubber &amp; Droplet Controls</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 🛠️ Project Structure
+## Latest Releases & Verified Downloads
+
+Official builds are distributed through [dropify.vercel.app](https://dropify.vercel.app) and mirrored on GitHub Releases, backed by the central `/api/updates` release manifest.
+
+| Platform | Latest Version | Format &amp; Size | Direct Download | SHA-256 Checksum |
+| :--- | :--- | :--- | :--- | :--- |
+| **Android** *(8.0+ / API 26+)* | **`v3.2.0`** *(Stable)* | Universal Signed APK (`20.3 MB`) | [Download APK](https://dropify.vercel.app/downloads/dropify-v3.2.0.apk) • [GitHub Mirror](https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.2.0/dropify-v3.2.0.apk) | `bfe6201840be210282d8d916c3d2759b43e574058db0960f18ba6cdd0a8c9d67` |
+| **Windows PC** *(10 / 11 x64)* | **`v3.0.0-beta.1`** *(Studio Beta)* | NSIS Setup Installer (`405.1 MB`) | [Download Setup (.exe)](https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.0.0-beta.1/Dropify-Setup-3.0.0-beta.1.exe) | `c4e8c80a2a49d14c519c67569fab6e8da0d5d62563d57dd34a6b3f927e928d5d` |
+| **Windows Portable** *(x64)* | **`v3.0.0-beta.1`** *(Portable)* | Standalone Executable (`266.9 MB`) | [Download Portable (.exe)](https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.0.0-beta.1/Dropify-Portable-3.0.0-beta.1.exe) | `1dc562905d343b54503d726e852ad1ee12d2ce2beb35ad40fbbf053cb3969efe` |
+| **Web Studio** *(Desktop / Mobile)* | **`v3.2.0`** *(Live)* | Progressive Web App (`PWA`) | [Launch Web Player](https://dropify.vercel.app/?player=true) | — |
+
+---
+
+## What's New & Core Capabilities
+
+- **Endless Non-Stop Auto-Radio (`v3.2.0`):** Continuous post-track radio continuation seeded by your real-time listening context and taste scores.
+- **Smart Taste-Aware Home & Recommendations:** On-device listening intelligence blends circadian profiles (*Morning Focus*, *Deep Work*, *Evening Chill*, *Late Night*) with Heavy Rotation charts, Spotlight Artists, and instant shuffle capsules.
+- **Smoked Titanium & Liquid Glass Beta Design:** Authentic Android/Web color system (`#0B0B0D` Smoked Titanium dark, `#000000` Obsidian OLED, and `#ECEEF2` Platinum Mist light) paired with Soria editorial typography, specular hairline rims, and isolated transport droplets.
+- **360° HD Rotary Dial Player:** Switch fluidly between **Art**, **Dial**, **Video**, and **Lyrics** modes with touch/mouse rotary scrubbing and full-bleed circular cover art.
+- **Box-Free Synced Lyrics Engine:** Cascading lookup across `LRCLIB`, `NetEase Cloud`, and `Lyrics.ovh` with romanization, millisecond sync offsets, and interactive seek-by-verse.
+- **3-Pane Anodized Studio (Windows Desktop):** Electron workstation featuring persistent navigation rail, collapsible Queue/Lyrics inspector, floating Dynamic Island HUD notch, Windows Taskbar Thumbar buttons, system tray buffer controls, and Discord Rich Presence.
+- **Audiophile 10-Band DSP Audio Pipeline:** Client-side Web Audio biquad equalizer (`32Hz–16kHz` with AutoEq presets), Mid/Side Stereo Widener, Equal-Power Crossfader ($\cos^2 \theta + \sin^2 \theta = 1$), and Analog Varispeed (`0.25x–2.5x`).
+- **Central Update Distribution System:** Built-in in-app updater on Android (`FileProvider` + SHA-256 verification) and Windows Electron (`electron-updater`), coordinated atomically via `releases.json` and [`/api/updates`](https://dropify.vercel.app/api/updates).
+
+---
+
+## Architecture Overview
 
 ```
 dropify/
-├── backend/
-│   ├── data/                   # Local persistent JSON database (no MongoDB required)
-│   │   ├── library.json        # Liked tracks and custom playlists
-│   │   ├── play_stats.json     # Echo Brain play counts, duration, and skip rates
-│   │   └── preferences.json    # User audio preferences, EQ presets, volume
-│   ├── services/
-│   │   ├── innertubeService.js # YouTube Music catalog search, home feed, range audio streaming
-│   │   ├── lyricsService.js    # LRCLIB synchronized lyrics resolver & timestamp parser
-│   │   ├── storageService.js   # Local atomic JSON storage engine
-│   │   └── tasteEngine.js      # On-device circadian taste scoring algorithm
-│   ├── package.json
-│   └── server.js               # Express API gateway (Port 5001)
-│
-└── frontend/
-    ├── src/
-    │   ├── audio/
-    │   │   └── AudioManager.js # Web Audio API DSP pipeline (10-Band EQ, Mid/Side, Crossfade)
-    │   ├── components/
-    │   │   ├── EqualizerModal.jsx   # 10-Band EQ & stereo widening control panel
-    │   │   ├── FullscreenPlayer.jsx # Apple Music-style lyrics & waveform visualizer
-    │   │   ├── MusicFlowModal.jsx   # Vertical discovery swipe pager
-    │   │   ├── Navbar.jsx           # Floating glass header with Echo Find recognition
-    │   │   ├── PlayerBar.jsx        # Persistent glass audio controller
-    │   │   └── TrackCard.jsx        # Glassmorphic track card
-    │   ├── context/
-    │   │   └── PlayerContext.jsx    # Global audio state & Echo Brain listener logging
-    │   ├── screens/
-    │   │   ├── HomeScreen.jsx       # Curated discovery shelves & circadian hero banner
-    │   │   ├── SearchScreen.jsx     # Live query search & genre chip filters
-    │   │   ├── LibraryScreen.jsx    # Liked songs & playlist manager
-    │   │   └── TasteMixScreen.jsx   # Echo Brain analytics & smart mix generator
-    │   ├── App.jsx
-    │   ├── App.css
-    │   └── index.css                # Liquid Glass design system & tokens
-    ├── package.json
-    └── vite.config.js               # Proxy /api to backend port 5001
+├── frontend/                   # React 19 + Vite Landing Portal, PWA & Web Player
+│   ├── public/
+│   │   ├── downloads/          # Signed Android APKs served over Vercel Edge CDN
+│   │   └── releases.json       # Central release metadata (/api/updates rewrite)
+│   └── src/
+│       ├── audio/              # Web Audio DSP chain (10-Band EQ, Crossfade, Hybrid YT Engine)
+│       ├── components/         # RotaryDial, FullscreenPlayer, DynamicIsland, PlayerBar, MobileBottomNav
+│       ├── context/            # Global PlayerContext, offline IndexedDB & lyrics sync
+│       ├── landing/            # Smoked Titanium + Liquid Glass Beta portal & live 4-track testbench
+│       └── screens/            # Remapped Home (Bento + Spotlight + Heavy Rotation), Search, Library, Taste
+├── backend/                    # Express Core API & InnerTube Streaming Engine
+│   ├── services/               # InnerTube search/stream, LRCLIB lyrics, TasteBrain & local JSON persistence
+│   ├── releases.json           # Canonical backend update manifest
+│   └── server.js               # REST API gateway (Port 5001)
+├── electron/                   # Windows Anodized Studio Desktop shell, Tray, Dynamic Island HUD & Auto-Updater
+├── scripts/
+│   └── publish_release.cjs     # Atomic release CLI (SHA-256 hash verification + manifest writer)
+├── docs/screenshots/           # README web & mobile showcase screenshots
+└── vercel.json                 # Edge /api/updates rewrite & Render backend API proxy
 ```
 
 ---
 
-## 🏃 Running the Application
+## Local Development & Building
 
-Both servers are pre-configured to run concurrently:
-
-### Backend
+### 1. Backend API Gateway
 ```powershell
 cd dropify/backend
+npm install
 npm start
 # Runs on http://localhost:5001
 ```
 
-### Frontend
+### 2. Frontend & Landing Web App
 ```powershell
 cd dropify/frontend
+npm install
 npm run dev
-# Accessible in your browser at http://localhost:3000
+# Runs on http://localhost:3000 (use /?player=true for direct Web Studio view)
 ```
+
+### 3. Windows Desktop Electron Studio
+```powershell
+cd dropify
+npm install
+npm run electron:dev
+```
+
+For step-by-step release publishing commands across Android and Windows, see [RELEASING.md](RELEASING.md).
+
+---
+
+## License
+
+Released as free and open-source software under the **MIT License**.
