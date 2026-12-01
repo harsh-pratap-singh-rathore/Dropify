@@ -54,6 +54,9 @@
   --graphite-secondary: var(--text-secondary);
   --graphite-muted: var(--text-muted);
 
+  --ambient-rgb: 224, 109, 59;
+  --ambient-secondary-rgb: 158, 159, 167;
+
   /* Liquid Glass Beta Surface Tokens (Tinted Smoked Glass — Never 100% Transparent) */
   --liquid-glass-card: rgba(24, 25, 31, 0.88);
   --liquid-glass-card-hover: rgba(30, 32, 40, 0.94);

@@ -793,10 +793,262 @@ async function streamAudio(videoId, req, res) {
   }
 }
 
+// ============================================================================
+// DROPIFY v3.2 RADIO & ENDLESS RECOMMENDATION ENGINE (Ported from RadioQueueResolver.kt)
+// ============================================================================
+const radioCache = new BoundedLRUCache(80, 2 * 60 * 60 * 1000);
+
+const RADIO_NOISE_PATTERNS = [
+  /\([^)\]]*(official|music\s*video|lyric|audio|visuali[sz]er|slowed|reverb|acoustic|4k|hd|full\s*song|version|remix|edit)[^)\]]*\)/gi,
+  /\[[^)\]]*(official|music\s*video|lyric|audio|visuali[sz]er|slowed|reverb|acoustic|4k|hd|full\s*song|version|remix|edit)[^)\]]*\]/gi,
+  /\b(official\s*(music\s*)?video|official\s*audio|lyric(s|al)?(\s*video)?|audio\s*only|full\s*song|visuali[sz]er|slowed\s*(\+)?\s*reverb|4k\s*ultra\s*hd)\b/gi,
+  /\b(ft\.?|feat\.?|featuring)\s+.*$/i
+];
+
+function normalizeTitleForComparison(raw) {
+  let text = String(raw || '').trim();
+  if (!text) return '';
+  for (const pat of RADIO_NOISE_PATTERNS) {
+    text = text.replace(pat, '');
+  }
+  text = text.trim().replace(/^-+|-+$/g, '').replace(/^\|+|\|+$/g, '').trim();
+  if (text.includes(' - ')) {
+    const parts = text.split(' - ');
+    if (parts.length >= 2) {
+      const p0 = parts[0].trim();
+      const p1 = parts[1].trim();
+      const collabRe = /(,|&|\bx\b|\bfeat\b|\bft\b|\bfeaturing\b)/i;
+      if (!p0.replace(/[^a-zA-Z0-9]/g, '')) text = p1;
+      else if (!p1.replace(/[^a-zA-Z0-9]/g, '')) text = p0;
+      else if (collabRe.test(p0) && !collabRe.test(p1)) text = p1;
+      else if (collabRe.test(p1) && !collabRe.test(p0)) text = p0;
+      else text = p1;
+    }
+  } else if (text.includes(' | ')) {
+    text = text.split(' | ')[0].trim();
+  }
+  return text.replace(/[^a-zA-Z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+function parseDurationSec(text) {
+  if (!text) return 210;
+  const parts = String(text).split(':').map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n));
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 210;
+}
+
+function formatSec(sec) {
+  const s = Math.max(0, Math.round(sec || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${r < 10 ? '0' : ''}${r}`;
+}
+
+function isCandidateSeedReupload(seedNormTitle, seedArtist, song) {
+  if (!seedNormTitle) return false;
+  const candNormTitle = normalizeTitleForComparison(song.title);
+  if (candNormTitle === seedNormTitle) return true;
+  if (String(song.title || '').includes(' - ')) {
+    for (const part of song.title.split(' - ')) {
+      if (normalizeTitleForComparison(part) === seedNormTitle) return true;
+    }
+  }
+  const candArtist = String(song.artist || '').trim().toLowerCase();
+  if (seedArtist && (candArtist === seedArtist || candArtist.includes(seedArtist) || seedArtist.includes(candArtist))) {
+    if (candNormTitle.includes(seedNormTitle) || seedNormTitle.includes(candNormTitle)) return true;
+  }
+  return false;
+}
+
+function extractPanelTracks(panelContents) {
+  const out = [];
+  if (!Array.isArray(panelContents)) return out;
+  for (const item of panelContents) {
+    const r = item?.playlistPanelVideoRenderer || item?.automixPreviewVideoRenderer?.content?.playlistPanelVideoRenderer;
+    if (!r || !r.videoId) continue;
+    const title = r.title?.runs?.map(x => x.text).join('').trim() || '';
+    if (!title) continue;
+    const artistRuns = r.longBylineText?.runs || r.shortBylineText?.runs || [];
+    const artist = artistRuns[0]?.text?.trim() || 'Various Artists';
+    const durText = r.lengthText?.runs?.[0]?.text || r.lengthText?.simpleText || '';
+    const duration = parseDurationSec(durText);
+    const partsCount = durText ? durText.split(':').length : 2;
+    if (!isValidSong(title, artist, duration, partsCount)) continue;
+    const thumbs = r.thumbnail?.thumbnails || [];
+    const bestThumb = thumbs[thumbs.length - 1]?.url || `https://i.ytimg.com/vi/${r.videoId}/hqdefault.jpg`;
+    out.push({
+      id: r.videoId,
+      title,
+      artist,
+      duration,
+      durationFormatted: durText || formatSec(duration),
+      thumbnail: `https://i.ytimg.com/vi/${r.videoId}/mqdefault.jpg`,
+      thumbnailHigh: bestThumb
+    });
+  }
+  return out;
+}
+
+async function fetchInnerTubeRadio(videoId, clientMode = 'WEB_REMIX') {
+  const isRemix = clientMode === 'WEB_REMIX';
+  const endpoint = isRemix
+    ? 'https://music.youtube.com/youtubei/v1/next?prettyPrint=false'
+    : 'https://www.youtube.com/youtubei/v1/next?prettyPrint=false';
+
+  const payload = {
+    context: {
+      client: isRemix
+        ? { clientName: 'WEB_REMIX', clientVersion: '1.20241118.01.00', hl: 'en', gl: 'IN' }
+        : { clientName: 'WEB', clientVersion: '2.20241118.01.00', hl: 'en', gl: 'IN' }
+    },
+    videoId,
+    playlistId: isRemix ? `RDAMVM${videoId}` : `RD${videoId}`,
+    isAudioOnly: true
+  };
+
+  const resp = await axios.post(endpoint, payload, {
+    timeout: 5500,
+    headers: {
+      'Content-Type': 'application/json',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
+      Origin: isRemix ? 'https://music.youtube.com' : 'https://www.youtube.com',
+      Referer: isRemix ? 'https://music.youtube.com/' : 'https://www.youtube.com/'
+    }
+  });
+
+  if (Array.isArray(resp.data?.contents?.twoColumnWatchNextResults?.playlist?.playlist?.contents)) {
+    return extractPanelTracks(resp.data.contents.twoColumnWatchNextResults.playlist.playlist.contents);
+  }
+
+  const tabs = resp.data?.contents?.singleColumnMusicWatchNextResultsRenderer
+    ?.tabbedRenderer?.watchNextTabbedResultsRenderer?.tabs || [];
+  const tracks = [];
+  for (const t of tabs) {
+    const sections = t?.tabRenderer?.content?.musicQueueRenderer?.content?.playlistPanelRenderer?.contents;
+    if (Array.isArray(sections)) {
+      tracks.push(...extractPanelTracks(sections));
+    }
+  }
+  return tracks;
+}
+
+async function getRadioRecommendations(seedSongId, options = {}) {
+  const sId = String(seedSongId || '').trim();
+  if (!sId) return [];
+
+  const {
+    seedSong = null,
+    excludeIds = [],
+    recentHistory = [],
+    likedSongs = []
+  } = options;
+
+  const excludeSet = new Set(Array.isArray(excludeIds) ? excludeIds : Array.from(excludeIds || []));
+  const blockedIds = new Set([...excludeSet, sId, ...recentHistory.slice(0, 6).map(s => s.id).filter(Boolean)]);
+
+  if (excludeSet.size === 0 && recentHistory.length === 0 && likedSongs.length === 0) {
+    const cached = radioCache.get(sId);
+    if (cached && cached.length > 0) return cached;
+  }
+
+  let effectiveSeed = seedSong || { id: sId, title: '', artist: '' };
+  if (!effectiveSeed.title) {
+    try {
+      const info = infoCache.get(sId);
+      if (info) effectiveSeed = { ...effectiveSeed, title: info.title, artist: info.artist };
+    } catch (_) {}
+  }
+
+  const combinedPool = [];
+
+  try {
+    const remixTracks = await fetchInnerTubeRadio(sId, 'WEB_REMIX');
+    combinedPool.push(...remixTracks);
+  } catch (e) {
+    console.warn(`WEB_REMIX radio failed for ${sId}:`, e.message);
+  }
+
+  if (combinedPool.length < 12) {
+    try {
+      const webTracks = await fetchInnerTubeRadio(sId, 'WEB');
+      combinedPool.push(...webTracks);
+    } catch (e) {
+      console.warn(`WEB radio fallback failed for ${sId}:`, e.message);
+    }
+  }
+
+  const artistCounts = new Map();
+  for (const s of [...likedSongs, ...recentHistory]) {
+    const a = String(s?.artist || '').trim();
+    if (!a || a.toLowerCase() === 'unknown artist' || a.toLowerCase() === String(effectiveSeed.artist || '').toLowerCase()) continue;
+    artistCounts.set(a, (artistCounts.get(a) || 0) + 1);
+  }
+  const tasteArtists = [...artistCounts.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]).slice(0, 2);
+
+  if (effectiveSeed.artist && effectiveSeed.artist !== 'Unknown Artist' && (combinedPool.length < 18 || excludeSet.size > 0)) {
+    try {
+      const query = tasteArtists.length > 0
+        ? `${effectiveSeed.artist} ${tasteArtists[0]} official song`
+        : `${effectiveSeed.artist} official songs`;
+      const searched = await searchMusic(query);
+      if (Array.isArray(searched)) combinedPool.push(...searched);
+    } catch (_) {}
+  }
+
+  if (combinedPool.length < 12 && tasteArtists.length > 0) {
+    try {
+      const searched = await searchMusic(`${tasteArtists[0]} top songs`);
+      if (Array.isArray(searched)) combinedPool.push(...searched);
+    } catch (_) {}
+  }
+
+  const seedNormTitle = normalizeTitleForComparison(effectiveSeed.title);
+  const seedArtistLower = String(effectiveSeed.artist || '').trim().toLowerCase();
+  const seenIds = new Set();
+  const seenTitles = new Set();
+  const filtered = [];
+
+  for (const cand of combinedPool) {
+    if (!cand || !cand.id || cand.id === sId) continue;
+    if (seenIds.has(cand.id) || blockedIds.has(cand.id)) continue;
+    if (isCandidateSeedReupload(seedNormTitle, seedArtistLower, cand)) continue;
+    const normTitle = normalizeTitleForComparison(cand.title);
+    if (normTitle && seenTitles.has(normTitle)) continue;
+    seenIds.add(cand.id);
+    if (normTitle) seenTitles.add(normTitle);
+    filtered.push(cand);
+  }
+
+  const likedArtists = new Set(likedSongs.map(s => String(s?.artist || '').toLowerCase()).filter(Boolean));
+  const recentArtists = new Set(recentHistory.map(s => String(s?.artist || '').toLowerCase()).filter(Boolean));
+
+  const ranked = filtered
+    .map((item, idx) => {
+      let score = Math.max(0, 40 - idx);
+      const candArtist = String(item.artist || '').toLowerCase();
+      if (seedArtistLower && candArtist.includes(seedArtistLower)) score += 18;
+      if (likedArtists.has(candArtist)) score += 22;
+      if (recentArtists.has(candArtist)) score += 10;
+      if (item.duration >= 90 && item.duration <= 420) score += 8;
+      return { item, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .map(x => x.item)
+    .slice(0, 40);
+
+  if (ranked.length > 0 && excludeSet.size === 0 && recentHistory.length === 0 && likedSongs.length === 0) {
+    radioCache.set(sId, ranked);
+  }
+
+  return ranked;
+}
+
 module.exports = {
   searchMusic,
   getHomeFeed,
   getSongDetails,
+  getRadioRecommendations,
   streamAudio,
   resolveAudioFormat,
   streamUrlCache,

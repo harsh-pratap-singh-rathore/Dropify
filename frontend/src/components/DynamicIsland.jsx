@@ -23,6 +23,7 @@ import {
   Square
 } from 'lucide-react';
 import { usePlayer } from '../context/PlayerContext';
+import { extractAmbientHarmony } from '../utils/ambientPalette';
 import './DynamicIsland.css';
 
 function formatTime(seconds) {
@@ -58,6 +59,7 @@ export default function DynamicIsland({ standalone = false }) {
   const [prevVolume, setPrevVolume] = useState(0.85);
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [scrubProgress, setScrubProgress] = useState(0);
+  const [ambientRgb, setAmbientRgb] = useState('224, 109, 59');
 
   // 120fps Smooth Progress RAF Engine
   const [displayTime, setDisplayTime] = useState(0);
@@ -142,6 +144,18 @@ export default function DynamicIsland({ standalone = false }) {
   const isLiked = standalone
     ? !!remoteState.isLiked
     : !!(currentSong && localPlayer?.likedSongIds?.has(currentSong.id));
+
+  const notchThumb = currentSong
+    ? (currentSong.thumbnailHigh || currentSong.thumbnail || `https://i.ytimg.com/vi/${currentSong.id}/mqdefault.jpg`)
+    : null;
+
+  useEffect(() => {
+    let cancelled = false;
+    extractAmbientHarmony(notchThumb, currentSong?.id || 'island').then((h) => {
+      if (!cancelled && h?.primary) setAmbientRgb(h.primary);
+    });
+    return () => { cancelled = true; };
+  }, [notchThumb, currentSong?.id]);
 
   // Sync reference anchor when incoming time updates from audio engine
   useEffect(() => {
@@ -401,6 +415,7 @@ export default function DynamicIsland({ standalone = false }) {
         className={`dynamic-island-shell ${
           !currentSong ? 'island-idle' : (isExpanded ? 'island-expanded' : 'island-compact')
         }`}
+        style={{ '--island-ambient-rgb': ambientRgb }}
         onMouseEnter={() => {
           setIsHovered(true);
           window.electronAPI?.setIslandIgnoreMouseEvents?.(false);
@@ -410,6 +425,16 @@ export default function DynamicIsland({ standalone = false }) {
           window.electronAPI?.setIslandIgnoreMouseEvents?.(true, true);
         }}
       >
+        {currentSong && thumbnailSrc && (
+          <>
+            <div
+              aria-hidden="true"
+              className="island-blur-wallpaper"
+              style={{ backgroundImage: `url(${thumbnailSrc})` }}
+            />
+            <div aria-hidden="true" className="island-blur-scrim" />
+          </>
+        )}
         {/* ================= STATE 1: IDLE MACBOOK NOTCH (NO SONG LOADED) ================= */}
         {!currentSong && (
           <div className="island-idle-content no-drag" onClick={handleOpenApp}>
@@ -603,11 +628,12 @@ export default function DynamicIsland({ standalone = false }) {
               </div>
             </div>
 
-            {/* 2. Track Row: 58x58 HD Cover, Title, Artist & Like Button */}
+            {/* 2. Track Row: Spinning Side Disc Cover, Title, Artist & Like Button */}
             <div className="island-media-row">
-              <div className="island-artwork-container">
+              <div className={`island-artwork-container ${isPlaying ? 'spinning' : ''}`}>
                 <img src={thumbnailSrc} alt={currentSong.title} className="island-artwork-img" />
                 <div className="island-artwork-sheen" />
+                <div className="island-artwork-spindle" />
               </div>
 
               <div className="island-media-details">

@@ -125,7 +125,7 @@ export default function RotaryDial({
             y1={t.y1}
             x2={t.x2}
             y2={t.y2}
-            stroke={t.isActive ? 'rgba(207, 212, 234, 0.85)' : 'rgba(255, 255, 255, 0.14)'}
+            stroke={t.isActive ? 'rgba(var(--ambient-rgb, 224, 109, 59), 0.92)' : 'rgba(255, 255, 255, 0.16)'}
             strokeWidth={t.isMajor ? 1.8 : 1}
             strokeLinecap="round"
           />
@@ -137,25 +137,25 @@ export default function RotaryDial({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(255, 255, 255, 0.08)"
+          stroke="rgba(255, 255, 255, 0.09)"
           strokeWidth={4}
         />
 
-        {/* Active Silver Lavender Arc */}
+        {/* Active Ambient Accent Arc */}
         <circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="var(--atelier-lavender, #CFD4EA)"
-          strokeWidth={4}
+          stroke="rgb(var(--ambient-rgb, 224, 109, 59))"
+          strokeWidth={4.5}
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
           style={{
             transition: isDragging ? 'none' : 'stroke-dashoffset 0.12s linear',
-            filter: 'drop-shadow(0 0 8px rgba(207, 212, 234, 0.45))'
+            filter: 'drop-shadow(0 0 10px rgba(var(--ambient-rgb, 224, 109, 59), 0.55))'
           }}
         />
 
@@ -163,29 +163,31 @@ export default function RotaryDial({
         <circle
           cx={knobX}
           cy={knobY}
-          r={isDragging ? 8 : 6}
-          fill="#F2F4F8"
-          stroke="#0B0B0D"
+          r={isDragging ? 8.5 : 6.5}
+          fill="#F3F1ED"
+          stroke="rgb(var(--ambient-rgb, 224, 109, 59))"
           strokeWidth={2}
           filter="url(#atelier-tip-glow)"
           style={{ transition: isDragging ? 'none' : 'r 0.15s ease' }}
         />
       </svg>
 
-      {/* Center Circular Artwork with Frosted Specular Rim */}
+      {/* Center Rotating Vinyl Artwork Disc with Ambient Halo */}
       <div
         style={{
           width: `${size - 68}px`,
           height: `${size - 68}px`,
           borderRadius: '50%',
           overflow: 'hidden',
-          border: '1.5px solid rgba(255, 255, 255, 0.16)',
+          border: '1.5px solid rgba(var(--ambient-rgb, 224, 109, 59), 0.36)',
           boxShadow: isPlaying
-            ? '0 16px 40px rgba(0, 0, 0, 0.75), 0 0 28px rgba(207, 212, 234, 0.18)'
-            : '0 10px 28px rgba(0, 0, 0, 0.65)',
+            ? '0 18px 46px rgba(0, 0, 0, 0.72), 0 0 42px rgba(var(--ambient-rgb, 224, 109, 59), 0.32)'
+            : '0 10px 28px rgba(0, 0, 0, 0.6)',
           position: 'relative',
           pointerEvents: 'none',
-          transition: 'box-shadow 0.4s ease'
+          transition: 'box-shadow 0.4s ease, border-color 0.4s ease',
+          animation: 'studioSpin 18s linear infinite',
+          animationPlayState: isPlaying ? 'running' : 'paused'
         }}
       >
         <img
@@ -199,9 +201,7 @@ export default function RotaryDial({
           style={{
             width: '100%',
             height: '100%',
-            objectFit: 'cover',
-            transform: isPlaying ? 'scale(1.04)' : 'scale(1)',
-            transition: 'transform 0.6s ease'
+            objectFit: 'cover'
           }}
         />
         <div
@@ -209,7 +209,22 @@ export default function RotaryDial({
             position: 'absolute',
             inset: 0,
             borderRadius: '50%',
-            boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.25)'
+            background: 'radial-gradient(circle, transparent 42%, rgba(0, 0, 0, 0.35) 100%)',
+            boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.28)'
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            width: '16px',
+            height: '16px',
+            transform: 'translate(-50%, -50%)',
+            borderRadius: '50%',
+            background: '#131417',
+            border: '2px solid rgba(255, 255, 255, 0.45)',
+            boxShadow: '0 0 8px rgba(0, 0, 0, 0.65)'
           }}
         />
       </div>

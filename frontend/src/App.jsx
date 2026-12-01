@@ -20,6 +20,7 @@ import TasteMixScreen from './screens/TasteMixScreen';
 import LandingPage from './landing/LandingPage';
 import DynamicIsland from './components/DynamicIsland';
 import MobileBottomNav from './components/MobileBottomNav';
+import { extractAmbientHarmony } from './utils/ambientPalette';
 import './App.css';
 
 function MainApp({ onBackToLanding }) {
@@ -164,9 +165,24 @@ function MainApp({ onBackToLanding }) {
 
   const bgArt = currentSong?.thumbnailHigh || currentSong?.thumbnail || (currentSong?.id ? `https://i.ytimg.com/vi/${currentSong.id}/hqdefault.jpg` : null);
 
+  useEffect(() => {
+    let cancelled = false;
+    extractAmbientHarmony(bgArt, currentSong?.id || currentSong?.title || 'dropify-studio').then((harmony) => {
+      if (cancelled || typeof document === 'undefined') return;
+      document.documentElement.style.setProperty('--ambient-rgb', harmony.primary);
+      document.documentElement.style.setProperty('--ambient-secondary-rgb', harmony.secondary);
+    });
+    return () => { cancelled = true; };
+  }, [bgArt, currentSong?.id, currentSong?.title]);
+
   return (
     <div className="studio-shell">
-      {bgArt && <div className="studio-ambient-bg" style={{ backgroundImage: `url(${bgArt})` }} />}
+      {bgArt && (
+        <>
+          <div className="studio-ambient-bg" style={{ backgroundImage: `url(${bgArt})` }} />
+          <div className="studio-ambient-scrim" />
+        </>
+      )}
 
       {/* Integrated 46px Window Top Bar */}
       <StudioTopBar

@@ -359,10 +359,45 @@ app.get('/api/song/:id', async (req, res) => {
   }
   try {
     const details = await innertube.getSongDetails(songId);
+    if (!details.related || details.related.length < 8) {
+      const lib = storage.getLibrary();
+      const radioTracks = await innertube.getRadioRecommendations(songId, {
+        seedSong: details,
+        likedSongs: lib.likedSongs || [],
+        recentHistory: lib.history || []
+      }).catch(() => []);
+      if (radioTracks.length > 0) details.related = radioTracks;
+    }
     res.json(details);
   } catch (error) {
     const isProd = process.env.NODE_ENV === 'production';
     res.status(500).json({ error: 'Failed to get song details', message: isProd ? 'Unable to retrieve track info' : error.message });
+  }
+});
+
+// 5b. Dropify v3.2 Endless Radio & Taste-Aware Recommendation Endpoint
+app.all('/api/radio/:id', async (req, res) => {
+  const songId = String(req.params.id || '').trim();
+  if (!YT_ID_REGEX.test(songId)) {
+    return res.status(400).json({ error: 'Invalid song ID format' });
+  }
+  try {
+    const excludeParam = req.method === 'POST'
+      ? (req.body?.excludeIds || [])
+      : String(req.query.exclude || '').split(',').map(s => s.trim()).filter(Boolean);
+    const seedTitle = String((req.method === 'POST' ? req.body?.title : req.query.title) || '').slice(0, 200);
+    const seedArtist = String((req.method === 'POST' ? req.body?.artist : req.query.artist) || '').slice(0, 200);
+    const lib = storage.getLibrary();
+    const tracks = await innertube.getRadioRecommendations(songId, {
+      seedSong: { id: songId, title: seedTitle, artist: seedArtist },
+      excludeIds: excludeParam,
+      likedSongs: lib.likedSongs || [],
+      recentHistory: lib.history || []
+    });
+    res.json({ seedId: songId, count: tracks.length, tracks });
+  } catch (error) {
+    const isProd = process.env.NODE_ENV === 'production';
+    res.status(500).json({ error: 'Radio resolution failed', message: isProd ? 'Unable to synthesize radio queue' : error.message });
   }
 });
 

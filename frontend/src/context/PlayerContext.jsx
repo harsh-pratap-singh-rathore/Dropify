@@ -403,20 +403,27 @@ export function PlayerProvider({ children }) {
     };
 
     audioManager.onNearingEndCallback = () => {
-      if (!autoplayEnabled) return;
+      if (!autoplayEnabled && !sameVibeRadioEnabled) return;
+      if (isOfflineMode) return;
       const q = queueRef.current || [];
       const qIdx = queueIndexRef.current || 0;
       const cur = currentSongRef.current;
-      if (qIdx + 1 >= q.length && cur && cur.id && !isPreArmingRef.current) {
+      if (qIdx + 2 >= q.length && cur && cur.id && !isPreArmingRef.current) {
         isPreArmingRef.current = true;
-        fetch(apiUrl(`/api/song/${cur.id}`))
+        const excludeIds = [...new Set([...q.map((s) => s.id), ...(recentlyPlayed || []).slice(0, 12).map((s) => s.id)])];
+        fetch(apiUrl(`/api/radio/${cur.id}`), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: cur.title, artist: cur.artist, excludeIds })
+        })
           .then((res) => res.json())
-          .then((details) => {
-            if (details.related && details.related.length > 0) {
+          .then((data) => {
+            const incoming = Array.isArray(data?.tracks) ? data.tracks : [];
+            if (incoming.length > 0) {
               setQueue((prev) => {
                 const existingIds = new Set(prev.map((s) => s.id));
-                const newTracks = details.related.filter((r) => !existingIds.has(r.id));
-                return [...prev, ...newTracks];
+                const newTracks = incoming.filter((r) => r?.id && !existingIds.has(r.id));
+                return newTracks.length > 0 ? [...prev, ...newTracks] : prev;
               });
             }
           })
@@ -426,7 +433,7 @@ export function PlayerProvider({ children }) {
           });
       }
     };
-  }, [lyricsData, queue, queueIndex, lyricsOffset, autoplayEnabled]);
+  }, [lyricsData, queue, queueIndex, lyricsOffset, autoplayEnabled, sameVibeRadioEnabled, isOfflineMode, recentlyPlayed]);
 
   // High-precision 60fps lyric synchronization ticker
   useEffect(() => {
@@ -671,20 +678,25 @@ export function PlayerProvider({ children }) {
       recordStats(currentTime < 15);
     }
 
-    // Option B: Clear search results and immediately create a dedicated Radio Queue centered around the chosen song
+    // Dropify v3.2 Endless Radio Queue: immediately synthesize 25-40 taste-aware tracks centered on seed
     if (!isExplicitPlaylist && sameVibeRadioEnabled && !isOfflineMode) {
       setQueue([song]);
       setQueueIndex(0);
 
-      // Asynchronously fetch 15 related songs to seed the dedicated Radio Queue (Mobile Parity)
-      fetch(apiUrl(`/api/song/${song.id}`))
+      const excludeIds = [song.id, ...(recentlyPlayed || []).slice(0, 10).map((s) => s.id)];
+      fetch(apiUrl(`/api/radio/${song.id}`), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: song.title, artist: song.artist, excludeIds })
+      })
         .then((res) => res.json())
-        .then((details) => {
-          if (details && Array.isArray(details.related) && details.related.length > 0) {
+        .then((data) => {
+          const tracks = Array.isArray(data?.tracks) ? data.tracks : [];
+          if (tracks.length > 0) {
             setQueue((prev) => {
               const currentId = song.id;
               const existingIds = new Set(prev.map((s) => s.id));
-              const freshRelated = details.related.filter((r) => r.id !== currentId && !existingIds.has(r.id));
+              const freshRelated = tracks.filter((r) => r.id !== currentId && !existingIds.has(r.id));
               return [...prev, ...freshRelated];
             });
           }
@@ -803,15 +815,21 @@ export function PlayerProvider({ children }) {
       }
       setIsPlaying(true);
 
-      // Mobile Continuous Radio: If approaching queue end (within 2 songs), replenish related tracks
-      if (nextIndex + 2 >= q.length && sameVibeRadioEnabled && !isOfflineMode) {
-        fetch(apiUrl(`/api/song/${nextSong.id}`))
+      // Endless Queue Replenishment: keep at least 3 tracks buffered ahead
+      if (nextIndex + 3 >= q.length && (sameVibeRadioEnabled || autoplayEnabled) && !isOfflineMode) {
+        const excludeIds = [...new Set([...q.map((s) => s.id), ...(recentlyPlayed || []).slice(0, 12).map((s) => s.id)])];
+        fetch(apiUrl(`/api/radio/${nextSong.id}`), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: nextSong.title, artist: nextSong.artist, excludeIds })
+        })
           .then((res) => res.json())
-          .then((details) => {
-            if (details && Array.isArray(details.related) && details.related.length > 0) {
+          .then((data) => {
+            const incoming = Array.isArray(data?.tracks) ? data.tracks : [];
+            if (incoming.length > 0) {
               setQueue((prev) => {
                 const existingIds = new Set(prev.map((s) => s.id));
-                const newTracks = details.related.filter((r) => !existingIds.has(r.id));
+                const newTracks = incoming.filter((r) => r?.id && !existingIds.has(r.id));
                 return newTracks.length > 0 ? [...prev, ...newTracks] : prev;
               });
             }
@@ -819,13 +837,19 @@ export function PlayerProvider({ children }) {
           .catch(() => {});
       }
     } else if (currentSong && (autoplayEnabled || sameVibeRadioEnabled) && !isOfflineMode) {
-      // Auto-Radio: fetch related recommendations
-      fetch(apiUrl(`/api/song/${currentSong.id}`))
+      // At queue boundary: synthesize fresh Endless Radio batch and advance immediately
+      const excludeIds = [...new Set([...q.map((s) => s.id), ...(recentlyPlayed || []).slice(0, 12).map((s) => s.id)])];
+      fetch(apiUrl(`/api/radio/${currentSong.id}`), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: currentSong.title, artist: currentSong.artist, excludeIds })
+      })
         .then((res) => res.json())
-        .then((details) => {
-          if (details && details.related && details.related.length > 0) {
-            const nextTrack = details.related[0];
-            const remainingTracks = details.related.slice(1);
+        .then((data) => {
+          const incoming = Array.isArray(data?.tracks) ? data.tracks : [];
+          if (incoming.length > 0) {
+            const nextTrack = incoming[0];
+            const remainingTracks = incoming.slice(1);
             setQueue((prev) => [...prev, nextTrack, ...remainingTracks]);
             setQueueIndex((prev) => prev + 1);
             setCurrentSong(nextTrack);
