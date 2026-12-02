@@ -105,7 +105,7 @@ export default function Navbar({ onLaunchWebPlayer, theme: propTheme, toggleThem
               <img src={dropifyLogo} alt="Dropify Logo" className="mobile-drawer-logo" />
               <div>
                 <div className="mobile-drawer-title">Dropify</div>
-                <div className="mobile-drawer-sub">v3.2.0 Liquid Glass Beta</div>
+                <div className="mobile-drawer-sub">v3.3.0 Liquid Glass Beta</div>
               </div>
             </div>
 
@@ -150,7 +150,7 @@ export default function Navbar({ onLaunchWebPlayer, theme: propTheme, toggleThem
                 onClick={closeMobileMenu}
               >
                 <Download size={16} />
-                <span>Download Dropify (v3.2.0)</span>
+                <span>Download Dropify (v3.3.0)</span>
               </a>
             </div>
           </div>

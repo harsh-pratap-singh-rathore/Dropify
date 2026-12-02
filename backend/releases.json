@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0.0",
   "project": "Dropify",
-  "lastUpdated": "2026-11-30T13:54:33.453Z",
+  "lastUpdated": "2026-12-02T15:59:00.243Z",
   "channel": "stable",
   "platforms": {
     "android": {
       "platform": "android",
-      "latestVersion": "3.2.0",
-      "version": "3.2.0",
-      "versionCode": 12,
-      "releaseDate": "2026-11-30",
-      "filename": "dropify-v3.2.0.apk",
-      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.2.0.apk",
-      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.2.0/dropify-v3.2.0.apk",
-      "size": 21316949,
-      "fileSize": 21316949,
-      "sizeFormatted": "20.3 MB",
-      "sha256": "bfe6201840be210282d8d916c3d2759b43e574058db0960f18ba6cdd0a8c9d67",
+      "latestVersion": "3.3.0",
+      "version": "3.3.0",
+      "versionCode": 13,
+      "releaseDate": "2026-12-02",
+      "filename": "dropify-v3.3.0.apk",
+      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.3.0.apk",
+      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.3.0/dropify-v3.3.0.apk",
+      "size": 21369270,
+      "fileSize": 21369270,
+      "sizeFormatted": "20.4 MB",
+      "sha256": "5a8c4c1976bc7bc9b81f13910ada7f46fe1d515ed3452d35c2c4d7bb3313cbe7",
       "minSupportedVersion": "1.0.0",
       "minSdk": 26,
       "minOs": "Android 8.0 (Oreo) or higher",
@@ -24,10 +24,12 @@
       "mandatory": false,
       "channel": "stable",
       "releaseNotes": [
-        "Dropify v3.2.0: Endless Non-Stop Auto-Radio Playback",
-        "Smart Taste-Aware Home & Post-Song Recommendations",
-        "Liquid Glass Library Pills & Surfaces",
-        "Classic Monochrome Dropify Logo Precision-Fitted"
+        "Dropify v3.3.0: 2s-6s Crossfade & Gapless Audio",
+        "Liquid Glass Home Screen Widget (4x1 & 4x2)",
+        "Shareable My Rotation & Lyric Quote Cards",
+        "2-Pane Landscape Mode",
+        "1-Tap .JSON Library Backup & Sync",
+        "Tactile Haptics & Action Popups"
       ]
     },
     "windows": {
