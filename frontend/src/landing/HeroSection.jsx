@@ -51,7 +51,7 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
               </div>
               <div className="hero-pill-badge liquid-glass">
                 <span className="hero-dot" />
-                <span>DROPIFY V3.3 // CROSSFADE, WIDGET &amp; ROTATION</span>
+                <span>DROPIFY V3.4 // LIQUID TRANSFORM &amp; PEEK &amp; POP</span>
               </div>
             </div>
 
@@ -71,13 +71,13 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
             </div>
 
             <p className="hero-description">
-              Dropify v3.3 adds 2s–6s overlap crossfade &amp; gapless pre-warming, a Liquid Glass Home Screen Widget, shareable My Rotation &amp; Lyric Quote cards, 2-pane Landscape mode, .JSON library backup, and tactile haptics.
+              Dropify v3.4 introduces Liquid Transform: shared-element Mini-Player morphing, drag-down-to-collapse, sliding frosted glass pills, Long-Press Peek &amp; Pop menus, swipe-to-skip artwork, Heart Burst physics, and bespoke Studio icons.
             </p>
 
             <div className="hero-actions">
               <a href="#downloads" className="lg-btn lg-btn-crimson">
                 <Download size={18} />
-                <span>Download Dropify (v3.3.0)</span>
+                <span>Download Dropify (v3.4.0)</span>
               </a>
 
               {onLaunchWebPlayer && (
