@@ -5,7 +5,7 @@ export default function HowToGetStarted() {
     {
       num: '01',
       title: 'Choose Device',
-      desc: 'Pick Android (universal signed v3.4.0 APK) or Windows PC (Anodized Studio Installer or Portable).'
+      desc: 'Pick Android (universal signed v3.5.0 APK) or Windows PC (Anodized Studio Installer or Portable).'
     },
     {
       num: '02',

@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0.0",
   "project": "Dropify",
-  "lastUpdated": "2026-12-12T13:15:00.000Z",
+  "lastUpdated": "2026-12-19T06:20:00.000Z",
   "channel": "stable",
   "platforms": {
     "android": {
       "platform": "android",
-      "latestVersion": "3.4.0",
-      "version": "3.4.0",
-      "versionCode": 14,
-      "releaseDate": "2026-12-12",
-      "filename": "dropify-v3.4.0.apk",
-      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.4.0.apk",
-      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.4.0/dropify-v3.4.0.apk",
-      "size": 21402042,
-      "fileSize": 21402042,
-      "sizeFormatted": "20.4 MB",
-      "sha256": "8d5620eaad8fe5675acc55ce210035311c84d27489177dd9b3d031000605a8a1",
+      "latestVersion": "3.5.0",
+      "version": "3.5.0",
+      "versionCode": 15,
+      "releaseDate": "2026-12-19",
+      "filename": "dropify-v3.5.0.apk",
+      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.5.0.apk",
+      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.5.0/dropify-v3.5.0.apk",
+      "size": 21484146,
+      "fileSize": 21484146,
+      "sizeFormatted": "20.5 MB",
+      "sha256": "483ab8c0af07acbed97e6188f3bde94ce04b7806fa5a0b6e88177b1a6ce86b13",
       "minSupportedVersion": "1.0.0",
       "minSdk": 26,
       "minOs": "Android 8.0 (Oreo) or higher",
@@ -24,12 +24,12 @@
       "mandatory": false,
       "channel": "stable",
       "releaseNotes": [
-        "Dropify v3.4.0 (Liquid Transform): Shared-Element Mini-Player to Fullscreen morphing",
-        "Interactive Drag-Down-to-Collapse with live corner & scale morphing",
-        "Sliding Frosted Glass Pill indicators across Player & Library tabs",
-        "Long-Press Peek & Pop Track Context Menu (Play Next, Same-Vibe Radio, Playlist, Download, Share)",
-        "Swipe Artwork/Dial to Skip, 8-dot Heart Burst physics, Live 4-bar EQ & expanding Seekbar",
-        "SF-Symbols-style bespoke Studio Vector Icons"
+        "Dropify v3.5.0 (Echo Voice & Hi-Res Studio): Dedicated Voice & Tune Recognition tab (Shazam acoustic fingerprinting + Voice Search)",
+        "Hi-Res / Lossless Quality Tiers (Wi-Fi Hi-Res default + Cellular), Echo-compatible Lossless Extension (FLAC/ALAC)",
+        "Audio Channel & Dolby Atmos Studio (Atmos / Spatializer, Stereo 2.0 Direct, Mono, Hardware Offload + live device telemetry)",
+        "Playlist Import limit expanded from 100 to 500 songs + YouTube / YT Music single song & playlist link import",
+        "Shareable Dropify Song Links (dropify.vercel.app/?track=...) in Fullscreen Player, Peek & Pop & Voice Match",
+        "Hardened downloads: rejects <96 KB truncated transfers & saves true .flac / .m4a / .webm containers"
       ]
     },
     "windows": {

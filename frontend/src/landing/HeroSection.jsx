@@ -51,7 +51,7 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
               </div>
               <div className="hero-pill-badge liquid-glass">
                 <span className="hero-dot" />
-                <span>DROPIFY V3.4 // LIQUID TRANSFORM &amp; PEEK &amp; POP</span>
+                <span>DROPIFY V3.5 // ECHO VOICE, HI-RES &amp; ATMOS</span>
               </div>
             </div>
 
@@ -71,13 +71,13 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
             </div>
 
             <p className="hero-description">
-              Dropify v3.4 introduces Liquid Transform: shared-element Mini-Player morphing, drag-down-to-collapse, sliding frosted glass pills, Long-Press Peek &amp; Pop menus, swipe-to-skip artwork, Heart Burst physics, and bespoke Studio icons.
+              Dropify v3.5 adds a dedicated Voice &amp; Tune Recognition tab, Hi-Res / Lossless &amp; Dolby Atmos audio channel controls, 500-song Spotify &amp; YouTube link imports, and shareable Dropify song links.
             </p>
 
             <div className="hero-actions">
               <a href="#downloads" className="lg-btn lg-btn-crimson">
                 <Download size={18} />
-                <span>Download Dropify (v3.4.0)</span>
+                <span>Download Dropify (v3.5.0)</span>
               </a>
 
               {onLaunchWebPlayer && (

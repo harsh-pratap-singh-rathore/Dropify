@@ -284,7 +284,7 @@ export default function App() {
         return 'island';
       }
       if (window.electronAPI) return 'player';
-      if (urlParams.get('player') === 'true' || window.location.pathname === '/app' || window.location.pathname === '/player') {
+      if (urlParams.get('track') || urlParams.get('player') === 'true' || window.location.pathname === '/app' || window.location.pathname === '/player') {
         return 'player';
       }
     }
@@ -296,7 +296,7 @@ export default function App() {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('mode') === 'island' || urlParams.get('island') === 'true' || window.location.hash.includes('island')) {
         setViewMode('island');
-      } else if (urlParams.get('player') === 'true' || window.location.pathname === '/app' || window.location.pathname === '/player') {
+      } else if (urlParams.get('track') || urlParams.get('player') === 'true' || window.location.pathname === '/app' || window.location.pathname === '/player') {
         setViewMode('player');
       } else {
         setViewMode('landing');
