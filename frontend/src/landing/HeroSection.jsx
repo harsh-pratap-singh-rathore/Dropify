@@ -51,7 +51,7 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
               </div>
               <div className="hero-pill-badge liquid-glass">
                 <span className="hero-dot" />
-                <span>DROPIFY V3.5 // ECHO VOICE, HI-RES &amp; ATMOS</span>
+                <span>DROPIFY V3.5.2 // VOICE, HI-RES &amp; STABILITY</span>
               </div>
             </div>
 
@@ -71,13 +71,13 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
             </div>
 
             <p className="hero-description">
-              Dropify v3.5.1 brings native 120Hz smoothness, S24 Ultra large-screen layout, built-in Lossless FLAC + Now-Playing quick switcher, System/Dropify Font option, Voice &amp; Tune Recognition, 500-song YT/Spotify imports, and Share Links.
+              Dropify v3.5.2 delivers rock-solid Lossless + InnerTube audio failover playback, real YouTube Music Artist Studio profiles &amp; top songs, pinned Settings icon across System &amp; Dropify fonts, native 120Hz smoothness, S24 Ultra scaling, Voice Recognition, and Share Links.
             </p>
 
             <div className="hero-actions">
               <a href="#downloads" className="lg-btn lg-btn-crimson">
                 <Download size={18} />
-                <span>Download Dropify (v3.5.1)</span>
+                <span>Download Dropify (v3.5.2)</span>
               </a>
 
               {onLaunchWebPlayer && (

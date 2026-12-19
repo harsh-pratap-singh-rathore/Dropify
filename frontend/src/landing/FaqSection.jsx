@@ -10,16 +10,16 @@ export default function FaqSection() {
       a: 'Dropify is an ad-free, open-source music player available for Android (Liquid Glass Beta), Windows PC (Anodized Studio), and Web. It brings studio-grade 320k Opus streaming, a 360° HD rotary dial, box-free synced lyrics, and a 10-band graphic equalizer together with zero ads or subscriptions.'
     },
     {
-      q: 'What is new in Dropify v3.5.1?',
-      a: 'Dropify v3.5.1 delivers native 120Hz smoothness & Galaxy S24 Ultra/Tablet scaling, built-in 6-provider Lossless FLAC streaming + Now-Playing quick switcher, Dropify Font vs System Font selector, a dedicated Voice & Tune Recognition tab (Shazam acoustic fingerprinting + Voice Search), Dolby Atmos / Spatializer channels, 500-song Spotify & YouTube link imports, and shareable Dropify song links.'
+      q: 'What is new in Dropify v3.5.2?',
+      a: 'Dropify v3.5.2 fixes System Font header overflow so Settings always stays pinned, adds verified YouTube Music Artist Studio discographies & HD portraits, hardens Lossless FLAC + InnerTube audio failover and Bluetooth offload stability for glitch-free playback, alongside 120Hz smoothness, Voice Search, Dolby Atmos channels, and 500-song playlist imports.'
     },
     {
       q: 'Is Dropify truly 100% free with zero ads?',
       a: 'Yes. Dropify contains no audio advertisements, video banners, or subscription paywalls. Every audiophile feature—offline storage, 10-band EQ, varispeed, and lossless-feel Opus streams—is completely unlocked.'
     },
     {
-      q: 'How do I install the Android APK (v3.5.1)?',
-      a: "Download dropify-v3.5.1.apk directly to your Android phone. Tap the downloaded APK in your browser or Files app, allow 'Install unknown apps' for that source if prompted once, and confirm Install."
+      q: 'How do I install the Android APK (v3.5.2)?',
+      a: "Download dropify-v3.5.2.apk directly to your Android phone. Tap the downloaded APK in your browser or Files app, allow 'Install unknown apps' for that source if prompted once, and confirm Install."
     },
     {
       q: 'How do I install Dropify on Windows PC (v3.0 Beta)?',
