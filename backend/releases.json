@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0.0",
   "project": "Dropify",
-  "lastUpdated": "2026-12-19T06:20:00.000Z",
+  "lastUpdated": "2026-12-19T07:12:00.000Z",
   "channel": "stable",
   "platforms": {
     "android": {
       "platform": "android",
-      "latestVersion": "3.5.0",
-      "version": "3.5.0",
-      "versionCode": 15,
+      "latestVersion": "3.5.1",
+      "version": "3.5.1",
+      "versionCode": 16,
       "releaseDate": "2026-12-19",
-      "filename": "dropify-v3.5.0.apk",
-      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.5.0.apk",
-      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.5.0/dropify-v3.5.0.apk",
-      "size": 21484146,
-      "fileSize": 21484146,
+      "filename": "dropify-v3.5.1.apk",
+      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.5.1.apk",
+      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.5.1/dropify-v3.5.1.apk",
+      "size": 21484202,
+      "fileSize": 21484202,
       "sizeFormatted": "20.5 MB",
-      "sha256": "3b41135626527e08389bed4d1eb2479e941ba9020a8998128319f425f4bb04bb",
+      "sha256": "4a5742b83f13cdfafc0329a328e70ce5b275202a29d16703cdb6e1edc651f106",
       "minSupportedVersion": "1.0.0",
       "minSdk": 26,
       "minOs": "Android 8.0 (Oreo) or higher",
@@ -24,12 +24,12 @@
       "mandatory": false,
       "channel": "stable",
       "releaseNotes": [
-        "Dropify v3.5.0 (Echo Voice & Hi-Res Studio): Dedicated Voice & Tune Recognition tab (Shazam acoustic fingerprinting + Voice Search)",
-        "Hi-Res / Lossless Quality Tiers (Wi-Fi Hi-Res default + Cellular), Echo-compatible Lossless Extension (FLAC/ALAC)",
-        "Audio Channel & Dolby Atmos Studio (Atmos / Spatializer, Stereo 2.0 Direct, Mono, Hardware Offload + live device telemetry)",
-        "Playlist Import limit expanded from 100 to 500 songs + YouTube / YT Music single song & playlist link import",
-        "Shareable Dropify Song Links (dropify.vercel.app/?track=...) in Fullscreen Player, Peek & Pop & Voice Match",
-        "Hardened downloads: rejects <96 KB truncated transfers & saves true .flac / .m4a / .webm containers"
+        "Dropify v3.5.1: 120Hz ProMotion smoothness (native 120Hz window lock, zero-jank glass pipeline & Galaxy S24 Ultra / Tablet scaling)",
+        "Built-in Lossless FLAC (6 providers: Qobuz, Monochrome, LastBabe, Deezer, Eljohnzc, Instable) + Now-Playing Lossless pill & quick switcher",
+        "App Typography selector in Settings: Dropify Font (default) or System Font",
+        "Dedicated Voice & Tune Recognition tab (Shazam acoustic fingerprinting + Voice Search)",
+        "Audio Channel & Dolby Atmos Studio (Atmos / Spatializer, Stereo 2.0 Direct, Mono, Hardware Offload)",
+        "500-song Spotify & YouTube song/playlist link import + Shareable Dropify Song Links"
       ]
     },
     "windows": {
