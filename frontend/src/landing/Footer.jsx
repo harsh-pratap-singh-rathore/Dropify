@@ -21,10 +21,10 @@ export default function Footer({ onOpenChecksumModal, onLaunchWebPlayer }) {
             <div className="footer-logo-row">
               <img src={dropifyLogo} alt="Dropify Obsidian-Crimson Logo" className="nav-logo-icon" />
               <span className="nav-brand-text">Dropify</span>
-              <span className="footer-version-chip">v3.1.0 BETA</span>
+              <span className="footer-version-chip">v3.6.0 STABLE</span>
             </div>
             <p className="footer-desc">
-              Free, ad-free music player sculpted in Liquid Glass & Obsidian-Crimson ergonomics, featuring a 360° HD dial, box-free synced lyrics, and 10-band DSP EQ for Android, Windows PC, and Web.
+              Free, ad-free music player sculpted in Liquid Glass &amp; Obsidian-Crimson ergonomics, featuring instant Studio Max playback, Artwork Card + 360° HD dial, YouTube &amp; Spotify imports, box-free synced lyrics, and 10-band DSP EQ.
             </p>
             <div style={{ display: 'flex', gap: 10 }}>
               <a
@@ -57,7 +57,7 @@ export default function Footer({ onOpenChecksumModal, onLaunchWebPlayer }) {
           <div>
             <h4 className="footer-links-title">Downloads</h4>
             <ul className="footer-links-list">
-              <li><a href="#downloads" className="footer-link">Android APK (v3.1.0)</a></li>
+              <li><a href="#downloads" className="footer-link">Android APK (v3.6.0)</a></li>
               <li><a href="#downloads" className="footer-link">Windows Studio (v3.0 Beta)</a></li>
               <li><a href="#downloads" className="footer-link">Windows Portable (.exe)</a></li>
               {onLaunchWebPlayer && (

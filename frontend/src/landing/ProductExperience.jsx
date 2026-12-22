@@ -9,10 +9,10 @@ export default function ProductExperience() {
     <section id="experience" className="landing-section">
       <div className="landing-container">
         <div className="section-header">
-          <div className="section-tag liquid-glass">Dropify v3.1 Experience</div>
-          <h2 className="section-title font-editorial">Refractive glass. Pure acoustics.</h2>
+          <div className="section-tag liquid-glass">Dropify v3.6.0 Experience</div>
+          <h2 className="section-title font-editorial">Instant audio. Refractive glass.</h2>
           <p className="section-subtitle">
-            Explore the actual Dropify v3.1 Android build—featuring Liquid Glass meniscus lenses, 360° HD dial control, Soria serif editorial typography, and blurred album-art ambience.
+            Explore the actual Dropify v3.6.0 Android build—featuring Artwork Card stage with swipe gestures, 360° HD dial mode, instant Studio Max start (plus optional Lossless FLAC in Settings), and blurred album-art ambience.
           </p>
         </div>
 
@@ -24,7 +24,7 @@ export default function ProductExperience() {
                 <div className="smartphone-camera-pill">
                   <span className="camera-lens-dot" />
                 </div>
-                <img src={screenshotTurntable} alt="Dropify v3.1.0 360° HD Dial Screen" loading="lazy" />
+                <img src={screenshotTurntable} alt="Dropify v3.6.0 Artwork Card & 360° HD Dial Screen" loading="lazy" />
               </div>
             </div>
 
@@ -32,7 +32,7 @@ export default function ProductExperience() {
               <div className="experience-pills">
                 <span className="experience-pill liquid-glass">
                   <Disc size={14} />
-                  <span>360° HD Rotary Dial</span>
+                  <span>Artwork Card + 360° Dial</span>
                 </span>
                 <span className="experience-pill liquid-glass">
                   <Video size={14} />
@@ -41,10 +41,10 @@ export default function ProductExperience() {
               </div>
 
               <h3 className="experience-title font-editorial">
-                Tactile 360° rotary dial over blurred artwork ambience.
+                Swipeable Artwork Card default &amp; 360° rotary dial stage.
               </h3>
               <p className="experience-desc">
-                Switch fluidly between Cover Art, precision radial 360° Dial, synced Video, and Lyrics via the floating optical capsule. Every transport button floats as an isolated liquid droplet with luminous inner rim highlights above the dynamic color-matched background.
+                Dropify v3.6.0 opens directly on crisp HD Artwork with a built-in left/right swipe gesture hint to change songs effortlessly—or switch via the top glass pill into precision radial 360° Dial, synced Video, or Lyrics with instant Studio Max audio playback.
               </p>
 
               <ul className="experience-bullet-list">
@@ -71,7 +71,7 @@ export default function ProductExperience() {
                 <div className="smartphone-camera-pill">
                   <span className="camera-lens-dot" />
                 </div>
-                <img src={screenshotHome} alt="Dropify v3.1.0 Home Screen and Liquid Glass Dock" loading="lazy" />
+                <img src={screenshotHome} alt="Dropify v3.6.0 Home Screen and Liquid Glass Dock" loading="lazy" />
               </div>
             </div>
 
@@ -118,7 +118,7 @@ export default function ProductExperience() {
                 <div className="smartphone-camera-pill">
                   <span className="camera-lens-dot" />
                 </div>
-                <img src={screenshotLyrics} alt="Dropify v3.1.0 Box-Free Synced Lyrics Screen" loading="lazy" />
+                <img src={screenshotLyrics} alt="Dropify v3.6.0 Box-Free Synced Lyrics Screen" loading="lazy" />
               </div>
             </div>
 
@@ -138,7 +138,7 @@ export default function ProductExperience() {
                 Box-free lyrics that melt straight into the stage.
               </h3>
               <p className="experience-desc">
-                Dropify v3.1 removes heavy borders around lyrics so verses float directly across the blurred album backdrop with glowing active-line emphasis. Powered by multi-provider matching across LRCLIB, NetEase, and Lyrics.ovh with instant manual Sync adjustment.
+                Heavy borders stay gone so verses, phonetic romanization, and karaoke syllables float directly across blurred artwork—alongside frosted Library dialogs, YouTube playlist imports, and sharp Liquid Glass contrast.
               </p>
 
               <ul className="experience-bullet-list">

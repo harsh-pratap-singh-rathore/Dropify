@@ -4,44 +4,52 @@ import { Sliders, Bell, Disc, Sparkles, Monitor, Radio, LayoutGrid, User, Palett
 export default function FeatureGrid() {
   const features = [
     {
-      title: 'Liquid Glass Optical Refraction',
-      badge: 'v3.1.0 Core',
-      badgeClass: 'badge-both',
-      icon: <Sparkles size={22} />,
-      desc: 'True optical displacement refraction, 33dp curved edge meniscus depth, dual-masked specular rims, and isolated droplet controls across Mini-Player, Dock & Fullscreen views.',
-      specs: ['Optical Lens', '33dp Meniscus', '120Hz Spring']
-    },
-    {
-      title: 'Obsidian-Crimson Identity & Soria Type',
-      badge: 'New v3.1.0',
+      title: 'Instant Echo-Speed Playback',
+      badge: 'New v3.6.0',
       badgeClass: 'badge-android',
-      icon: <Palette size={22} />,
-      desc: 'An all-new glossy chrome Obsidian-Crimson emblem paired with the Soria editorial serif font family and smoked titanium / pure black OLED palettes.',
-      specs: ['New Emblem', 'Soria Serif', 'Obsidian Dark']
+      icon: <Radio size={22} />,
+      desc: 'Pre-warmed InnerTube Studio Max streams with hedged resolution and 256 KB instant-start chunking eliminate buffering delays. Experimental Lossless FLAC stays strictly opt-in inside Settings.',
+      specs: ['Studio Max Default', '256 KB Fast Start', 'Optional FLAC']
     },
     {
-      title: '360° HD Dial & Mode Switcher',
+      title: 'Complete Parallel Music Search',
+      badge: 'v3.6.0 Engine',
+      badgeClass: 'badge-android',
+      icon: <Sparkles size={22} />,
+      desc: 'Runs YouTube Music Detailed, Songs Filter, and YouTube Video searches concurrently—merging studio singles, regional releases, covers & remixes while pre-warming top hits.',
+      specs: ['3x Concurrent Search', 'Top Result Fix', 'Pre-Armed Play']
+    },
+    {
+      title: 'Artwork Card Stage & 360° Dial',
       badge: 'Android & Web',
       badgeClass: 'badge-both',
       icon: <Disc size={22} />,
-      desc: 'Switch instantly between Art, 360° Rotary Dial, Video, and Lyrics inside the top glass capsule while scrubbed audio glows smoothly along the timeline.',
-      specs: ['360° Dial', 'Art/Video/Lyrics', 'Luminous Seekbar']
+      desc: 'Opens directly on crisp HD Artwork with a guided swipe-left/right track gesture—and lets you switch seamlessly to 360° Rotary Dial, Video, or Lyrics inside the floating pill.',
+      specs: ['Art Card Default', 'Swipe Gestures', '360° Dial Mode']
+    },
+    {
+      title: 'YouTube & Spotify Link + Share Import',
+      badge: 'Up to 500 Tracks',
+      badgeClass: 'badge-android',
+      icon: <Palette size={22} />,
+      desc: 'Paste or Android-share any YouTube playlist, single YouTube video/short link, or Spotify playlist/album directly into Liked Songs, an existing playlist, or a new playlist.',
+      specs: ['YT & Spotify Links', 'Android Share Sheet', '500-Track Scale']
+    },
+    {
+      title: 'Liquid Glass Everywhere',
+      badge: 'v3.6.0 Refined',
+      badgeClass: 'badge-both',
+      icon: <LayoutGrid size={22} />,
+      desc: 'Unified smoked glass surfaces, sharper specular rims, and crisp contrast extend across Fullscreen Player, Mini-Player, Dock, Library dialogs, playlist pickers, and audio controls.',
+      specs: ['Frosted Sheets', 'Specular Rims', '120Hz Spring']
     },
     {
       title: 'Box-Free Synced Lyrics Engine',
-      badge: 'v3.1.0 Engine',
-      badgeClass: 'badge-both',
-      icon: <LayoutGrid size={22} />,
-      desc: 'Lyrics float border-free over live blurred artwork, fueled by cascading verified matching across LRCLIB, NetEase Cloud, and Lyrics.ovh.',
-      specs: ['LRCLIB + NetEase', 'Zero Boxes', 'Instant Offset Sync']
-    },
-    {
-      title: 'Spotlight Artists & Heavy Rotation',
-      badge: 'Android & Windows',
+      badge: 'v3.6.0 Verified',
       badgeClass: 'badge-both',
       icon: <User size={22} />,
-      desc: 'Curated circular artist hubs, pull-to-refresh daily mixes, pure artist discographies free of duplicate re-uploads, and live Heavy Rotation Top 5.',
-      specs: ['Artist Hubs', 'Pull-to-Refresh', 'Anti-Reupload']
+      desc: 'Lyrics float border-free over live blurred artwork with romanization and karaoke syllables, fueled by verified matching across SimpMusic, LRCLIB, NetEase Cloud, and YouTube.',
+      specs: ['LRCLIB + NetEase', 'Zero Boxes', 'Instant Offset Sync']
     },
     {
       title: '3-Pane Anodized Studio (Windows PC)',
@@ -52,28 +60,20 @@ export default function FeatureGrid() {
       specs: ['3-Pane Studio', 'Dynamic Island', 'Discord RPC']
     },
     {
-      title: 'Zero-ANR Offline Downloads & Cache',
-      badge: 'v3.1.0 Hardened',
+      title: 'Zero-ANR Offline Downloads & Vault',
+      badge: 'v3.6.0 Hardened',
       badgeClass: 'badge-both',
       icon: <Database size={22} />,
-      desc: 'Background concurrency hardening eliminates freezes while downloading tracks offline, alongside a real-time Stream Cache Manager that keeps saved tracks intact.',
-      specs: ['Zero-ANR', 'Offline Vault', 'Cache Control']
+      desc: 'Probed range-chunked downloading writes verified offline tracks cleanly with matching containers and retryable progress—alongside a live Spotlight Artist discography engine.',
+      specs: ['1 MB Chunking', 'Artist Browse', 'Cache Control']
     },
     {
-      title: 'Same-Vibe Radio & 10-Band DSP EQ',
+      title: 'Same-Vibe Radio & Dolby Atmos',
       badge: 'Android & Windows',
       badgeClass: 'badge-both',
       icon: <Sliders size={22} />,
-      desc: 'Sculpt 32Hz–16kHz frequency response with AutoEq presets and varispeed pitch control, then let Same-Vibe Radio extend your queue effortlessly.',
-      specs: ['10-Band EQ', 'Same-Vibe Radio', '320k Opus']
-    },
-    {
-      title: 'Media3 Lockscreen & System Tray',
-      badge: 'Native OS',
-      badgeClass: 'badge-android',
-      icon: <Bell size={22} />,
-      desc: 'Control playback and Favorite status from Android notification lockscreens or Windows Taskbar Thumbar buttons & global hardware media keys.',
-      specs: ['Media3 ExoPlayer', 'Taskbar Thumbar', 'One-Tap Like']
+      desc: 'Choose Dolby Atmos Spatial, Stereo Direct, or Mono with Hardware Offload and 10-band DSP EQ, while Same-Vibe Radio extends every queue endlessly.',
+      specs: ['Dolby Atmos', 'Same-Vibe Radio', '10-Band EQ']
     }
   ];
 
@@ -84,7 +84,7 @@ export default function FeatureGrid() {
           <div className="section-tag liquid-glass">Engineered Capabilities</div>
           <h2 className="section-title font-editorial">Verified builds. Zero fluff.</h2>
           <p className="section-subtitle">
-            Every feature listed here runs live in the shipped Dropify v3.1.0 Android APK and Windows v3.0.0-beta.1 Anodized Studio builds.
+            Every feature listed here runs live in the shipped Dropify v3.6.0 Android APK and Windows v3.0.0-beta.1 Anodized Studio builds.
           </p>
         </div>
 

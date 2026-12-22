@@ -64,7 +64,7 @@ export default function LandingPage({ onLaunchWebPlayer }) {
       {/* Tier 1: Floating Liquid Glass Sticky Navigation */}
       <Navbar onLaunchWebPlayer={onLaunchWebPlayer} theme={theme} toggleTheme={toggleTheme} />
 
-      {/* Hero Section with Obsidian-Crimson Emblem & Latest v3.1.0 Screenshots */}
+      {/* Hero Section with Obsidian-Crimson Emblem & Latest v3.6.0 Highlights */}
       <HeroSection onLaunchWebPlayer={onLaunchWebPlayer} downloadTracker={downloadTracker} />
 
       {/* Live Interactive 4-Track Liquid Glass Sandbox */}
@@ -73,10 +73,10 @@ export default function LandingPage({ onLaunchWebPlayer }) {
       {/* Brand Philosophy */}
       <BrandPromise />
 
-      {/* Real v3.1.0 Screenshots Showcase (Dial, Home, Box-Free Lyrics) */}
+      {/* Real v3.6.0 Screenshots Showcase (Artwork Card + Dial, Home, Box-Free Lyrics) */}
       <ProductExperience />
 
-      {/* Verified v3.1.0 + Windows v3.0 Features Bento Grid */}
+      {/* Verified v3.6.0 + Windows v3.0 Features Bento Grid */}
       <FeatureGrid />
 
       {/* Native Android & Anodized Studio Windows Showcase */}

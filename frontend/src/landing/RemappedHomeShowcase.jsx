@@ -246,7 +246,7 @@ export default function RemappedHomeShowcase({ onLaunchWebPlayer }) {
           <div className="remapped-header-bar">
             <div className="remapped-badge-row">
               <span className="live-pulse-dot" />
-              <span className="remapped-badge-title">DROPIFY REAL AUDIO TESTBENCH • V3.1.0</span>
+              <span className="remapped-badge-title">DROPIFY REAL AUDIO TESTBENCH • V3.6.0</span>
             </div>
             <div className="remapped-version-pill">
               <span>{isBuffering ? 'Connecting Stream...' : isPlaying ? `Playing • ${activeTrack.title}` : '4 Verified Live Tracks Ready'}</span>

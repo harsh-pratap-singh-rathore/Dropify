@@ -5,7 +5,7 @@ export default function HowToGetStarted() {
     {
       num: '01',
       title: 'Choose Device',
-      desc: 'Pick Android (universal signed v3.5.2 APK) or Windows PC (Anodized Studio Installer or Portable).'
+      desc: 'Pick Android (universal signed v3.6.0 APK) or Windows PC (Anodized Studio Installer or Portable).'
     },
     {
       num: '02',
@@ -20,7 +20,7 @@ export default function HowToGetStarted() {
     {
       num: '04',
       title: 'Pure Listening',
-      desc: 'Spin the 360° HD dial, read box-free LRCLIB lyrics, tune 10-band EQ, and enjoy zero commercials.'
+      desc: 'Swipe Artwork cards to skip tracks, paste/share YouTube & Spotify links, and enjoy instant ad-free audio.'
     }
   ];
 

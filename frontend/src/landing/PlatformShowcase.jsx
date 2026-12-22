@@ -37,7 +37,7 @@ export default function PlatformShowcase() {
             onClick={() => setActivePlatform('android')}
           >
             <Smartphone size={19} />
-            <span>Android APK (v3.1.0)</span>
+            <span>Android APK (v3.6.0)</span>
           </button>
           <button
             type="button"
@@ -49,7 +49,7 @@ export default function PlatformShowcase() {
           </button>
         </div>
 
-        {/* Tab 1: Android v3.1.0 */}
+        {/* Tab 1: Android v3.6.0 */}
         {activePlatform === 'android' && (
           <div className="platform-card-wrapper liquid-glass with-refraction">
             <div className="platform-grid">
@@ -59,39 +59,39 @@ export default function PlatformShowcase() {
                     ANDROID 8.0+ (API 26+)
                   </span>
                   <span className="platform-meta-tag platform-meta-tag-neutral">
-                    UNIVERSAL APK • 4.5 MB
+                    UNIVERSAL APK • 20.5 MB
                   </span>
                 </div>
 
                 <h3 className="platform-title font-editorial">
-                  Native Liquid Glass & 120Hz silky responsiveness.
+                  Echo-speed start, Liquid Glass &amp; 120Hz fluidity.
                 </h3>
                 <p className="platform-desc">
-                  Compiled natively with Jetpack Compose and AndroidX Media3 / ExoPlayer. Dropify v3.1 pairs the new Obsidian-Crimson emblem and Soria editorial typography with optical backdrop lenses and background battery efficiency.
+                  Compiled natively with Jetpack Compose and AndroidX Media3 / ExoPlayer. Dropify v3.6.0 brings instant pre-warmed Studio Max playback (with optional Lossless FLAC in Settings), complete parallel search, Swipeable Artwork Card default, and YouTube + Spotify link import.
                 </p>
 
                 <ul className="platform-checklist">
                   <li className="platform-check-item">
                     <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
-                    <span>Liquid Glass Dock, Mini-Player & 360° HD Dial Player</span>
+                    <span>Liquid Glass Dock, Library Dialogs &amp; Artwork Card / 360° Dial</span>
                   </li>
                   <li className="platform-check-item">
                     <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
-                    <span>Box-Free LRCLIB + NetEase + Lyrics.ovh Verified Sync</span>
+                    <span>YouTube Playlist, Single Video &amp; Android Share Sheet Import</span>
                   </li>
                   <li className="platform-check-item">
                     <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
-                    <span>Zero-ANR Offline Downloads & Media3 Lockscreen Controls</span>
+                    <span>Instant Studio Max Start + Opt-In Lossless &amp; Dolby Atmos</span>
                   </li>
                   <li className="platform-check-item">
                     <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
-                    <span>Pull-to-Refresh Daily Mixes & Spotlight Artist Hubs</span>
+                    <span>Parallel 3-Source Search, Voice Match &amp; Verified Lyrics Sync</span>
                   </li>
                 </ul>
 
                 <a href="#downloads" className="lg-btn lg-btn-crimson">
                   <Download size={18} />
-                  <span>Download Android APK (v3.1.0)</span>
+                  <span>Download Android APK (v3.6.0)</span>
                 </a>
               </div>
 
@@ -100,7 +100,7 @@ export default function PlatformShowcase() {
                   <div className="smartphone-camera-pill">
                     <span className="camera-lens-dot" />
                   </div>
-                  <img src={screenshotTurntable} alt="Dropify v3.1.0 Android Dial Screenshot" loading="lazy" />
+                  <img src={screenshotTurntable} alt="Dropify v3.6.0 Android Player Screenshot" loading="lazy" />
                 </div>
               </div>
             </div>

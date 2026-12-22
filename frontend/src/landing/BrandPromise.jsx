@@ -22,7 +22,7 @@ export default function BrandPromise() {
       icon: <Music size={26} />,
       headline: 'Built for Ritual',
       description:
-        'Designed like fine acoustic hardware layered behind refractive Liquid Glass: tactile 360° dial scrubbing, box-free lyrics, and atmospheric album-art depth.'
+        'Designed like fine acoustic hardware layered behind refractive Liquid Glass: instant Studio Max audio, swipeable Artwork Cards, 360° dial scrubbing, and box-free lyrics.'
     }
   ];
 

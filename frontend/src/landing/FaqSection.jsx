@@ -10,16 +10,20 @@ export default function FaqSection() {
       a: 'Dropify is an ad-free, open-source music player available for Android (Liquid Glass Beta), Windows PC (Anodized Studio), and Web. It brings studio-grade 320k Opus streaming, a 360° HD rotary dial, box-free synced lyrics, and a 10-band graphic equalizer together with zero ads or subscriptions.'
     },
     {
-      q: 'What is new in Dropify v3.5.2?',
-      a: 'Dropify v3.5.2 fixes System Font header overflow so Settings always stays pinned, adds verified YouTube Music Artist Studio discographies & HD portraits, hardens Lossless FLAC + InnerTube audio failover and Bluetooth offload stability for glitch-free playback, alongside 120Hz smoothness, Voice Search, Dolby Atmos channels, and 500-song playlist imports.'
+      q: 'What is new in Dropify v3.6.0?',
+      a: 'Dropify v3.6.0 makes playback Echo-speed instant by default (pre-warmed Studio Max InnerTube with Experimental Lossless FLAC strictly opt-in inside Settings), fixes incomplete search by running 3 concurrent InnerTube searches, opens Now Playing on the Artwork Card with a first-time left/right swipe hint, adds YouTube playlist/video & Android Share Sheet import (to New Playlist, Existing Playlist, or Liked Songs), and upgrades Library sheets & dialogs to full Liquid Glass.'
     },
     {
       q: 'Is Dropify truly 100% free with zero ads?',
-      a: 'Yes. Dropify contains no audio advertisements, video banners, or subscription paywalls. Every audiophile feature—offline storage, 10-band EQ, varispeed, and lossless-feel Opus streams—is completely unlocked.'
+      a: 'Yes. Dropify contains no audio advertisements, video banners, or subscription paywalls. Every audiophile feature—offline storage, 10-band EQ, varispeed, YouTube/Spotify playlist imports, and high-bitrate Opus/AAC streams—is completely unlocked.'
     },
     {
-      q: 'How do I install the Android APK (v3.5.2)?',
-      a: "Download dropify-v3.5.2.apk directly to your Android phone. Tap the downloaded APK in your browser or Files app, allow 'Install unknown apps' for that source if prompted once, and confirm Install."
+      q: 'How do I install the Android APK (v3.6.0)?',
+      a: "Download dropify-v3.6.0.apk directly to your Android phone. Tap the downloaded APK in your browser or Files app, allow 'Install unknown apps' for that source if prompted once, and confirm Install."
+    },
+    {
+      q: 'Where did the Lossless FLAC & 360° Dial options go?',
+      a: 'Both remain fully built-in! Studio Max (Opus/AAC) and Artwork Card mode are now the snappy defaults so every song starts instantly. Open Settings → Audio Engine to opt into Experimental Lossless FLAC routes, or tap Dial in the player capsule / toggle "Default to Rotary Dial Mode" in Settings.'
     },
     {
       q: 'How do I install Dropify on Windows PC (v3.0 Beta)?',
@@ -30,8 +34,8 @@ export default function FaqSection() {
       a: "Yes! Click 'Player' in the top bar (or 'Launch Web Player' in the hero section) anytime to open the Dropify Web Studio directly inside any modern desktop or mobile browser."
     },
     {
-      q: 'Does Dropify support offline music downloads?',
-      a: 'Yes! Dropify v3.5.0 features hardened zero-ANR background downloading with integrity verification and true .flac / .m4a / .webm container extensions.'
+      q: 'Does Dropify support offline music downloads & YouTube link import?',
+      a: 'Yes! Dropify v3.6.0 features verified 1 MB chunked background downloads plus direct YouTube playlist, single video, and Spotify link imports (up to 500 songs) — either by pasting a link in Library or sharing directly from YouTube via the Android Share menu.'
     },
     {
       q: 'How do future updates work?',
@@ -50,7 +54,7 @@ export default function FaqSection() {
           <div className="section-tag liquid-glass">Common Questions</div>
           <h2 className="section-title font-editorial">Frequently Asked Questions</h2>
           <p className="section-subtitle">
-            Everything you need to know about Dropify v3.1, supported platforms, and safe installation.
+            Everything you need to know about Dropify v3.6.0, supported platforms, and safe installation.
           </p>
         </div>
 

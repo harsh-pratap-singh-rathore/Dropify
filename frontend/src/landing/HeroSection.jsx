@@ -16,22 +16,22 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
   const screens = {
     dial: {
       image: screenshotTurntable,
-      title: '360° HD Dial & Atelier Player',
-      alt: 'Dropify v3.1.0 Liquid Glass 360° Dial Player Screen',
-      badge1: '360° Rotary Dial',
-      badge2: 'Atelier Audio • Live'
+      title: 'Artwork Card & 360° Dial Player',
+      alt: 'Dropify v3.6.0 Liquid Glass Artwork Card and 360° Dial Player Screen',
+      badge1: 'Artwork Card + Swipe',
+      badge2: 'Studio Max • Instant'
     },
     home: {
       image: screenshotHome,
       title: 'Quick Bento & Liquid Glass Dock',
-      alt: 'Dropify v3.1.0 Home Screen with Spotlight Artists and Floating Mini-Player',
+      alt: 'Dropify v3.6.0 Home Screen with Spotlight Artists and Floating Mini-Player',
       badge1: 'Spotlight Artists',
-      badge2: 'Floating Mini-Player'
+      badge2: 'YT & Spotify Import'
     },
     lyrics: {
       image: screenshotLyrics,
       title: 'Box-Free Synced Lyrics',
-      alt: 'Dropify v3.1.0 Box-Free LRCLIB Synced Lyrics Screen',
+      alt: 'Dropify v3.6.0 Box-Free LRCLIB Synced Lyrics Screen',
       badge1: 'LRCLIB • NetEase Sync',
       badge2: 'Blurred Art Stage'
     }
@@ -51,7 +51,7 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
               </div>
               <div className="hero-pill-badge liquid-glass">
                 <span className="hero-dot" />
-                <span>DROPIFY V3.5.2 // VOICE, HI-RES &amp; STABILITY</span>
+                <span>DROPIFY V3.6.0 // INSTANT PLAYBACK &amp; LIQUID GLASS</span>
               </div>
             </div>
 
@@ -63,21 +63,21 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
             <div className="hero-quote-card liquid-glass">
               <div className="hero-quote-brand-row">
                 <img src={dropifyLogo} alt="Dropify App Icon" className="hero-mini-icon" />
-                <span className="hero-quote-meta">CLASSIC MONOCHROME EDITION • LIQUID GLASS BETA</span>
+                <span className="hero-quote-meta">DROPIFY V3.6.0 STABLE • ATELIER LIQUID GLASS</span>
               </div>
               <p className="hero-quote-text">
-                “Optical edge refraction, endless taste-aware playback, and tactile 360° dial control—crafted with zero ads, zero paywalls, and pure studio fidelity.”
+                “Instant Studio Max playback, complete 3-source parallel search, swipeable Artwork Card &amp; 360° dial control—plus direct YouTube playlist &amp; Share Sheet import.”
               </p>
             </div>
 
             <p className="hero-description">
-              Dropify v3.5.2 delivers rock-solid Lossless + InnerTube audio failover playback, real YouTube Music Artist Studio profiles &amp; top songs, pinned Settings icon across System &amp; Dropify fonts, native 120Hz smoothness, S24 Ultra scaling, Voice Recognition, and Share Links.
+              Dropify v3.6.0 eliminates playback delays by defaulting to pre-warmed InnerTube Studio Max streams (keeping Experimental Lossless FLAC opt-in under Settings), opens on HD Artwork with a guided swipe gesture, merges all search results immediately, imports YouTube &amp; Spotify links up to 500 tracks, and polishes Library dialogs &amp; sheets in full Liquid Glass.
             </p>
 
             <div className="hero-actions">
               <a href="#downloads" className="lg-btn lg-btn-crimson">
                 <Download size={18} />
-                <span>Download Dropify (v3.5.2)</span>
+                <span>Download Dropify (v3.6.0)</span>
               </a>
 
               {onLaunchWebPlayer && (
@@ -97,7 +97,7 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
             <div className="hero-downloads-badge liquid-glass">
               <span className="live-pulse-dot" />
               <span className="hero-downloads-count">{formatCount(stats.total)} Downloads</span>
-              <span className="hero-downloads-sub">• Android v3.1 & Windows v3.0 listeners</span>
+              <span className="hero-downloads-sub">• Android v3.6.0 & Windows v3.0 listeners</span>
             </div>
 
             {/* Trust Markers */}
@@ -117,7 +117,7 @@ export default function HeroSection({ onLaunchWebPlayer, downloadTracker }) {
             </div>
           </div>
 
-          {/* Right Column: Latest v3.1.0 Live App Screenshots inside Optical Stage */}
+          {/* Right Column: Latest v3.6.0 Live App Screenshots inside Optical Stage */}
           <div className="hero-visual-wrapper">
             <div className="smartphone-stage">
               {/* Tier 4 Floating Liquid Glass Badges */}

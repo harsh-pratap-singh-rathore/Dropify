@@ -13,11 +13,11 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
 
   const [releaseInfo, setReleaseInfo] = useState({
     android: {
-      version: '3.5.2',
-      filename: 'dropify-v3.5.2.apk',
+      version: '3.6.0',
+      filename: 'dropify-v3.6.0.apk',
       sizeFormatted: '20.5 MB',
-      sha256: '3050670EE90B34ABF97FAF44A0FAB9A6D7ECDD61BB78D97C07EC258B6AF9CA9F',
-      downloadUrl: '/downloads/dropify-v3.5.2.apk',
+      sha256: '4CF1D652FD0323E28D32ADC744FBE285AC667C5C3BC00C09E00F5027F4C12A6F',
+      downloadUrl: '/downloads/dropify-v3.6.0.apk',
       minOs: 'Android 8.0 (Oreo) or higher'
     },
     windows: {
@@ -148,7 +148,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
         </div>
 
         <div className="downloads-grid">
-          {/* Card 1: Android v3.1.0 Release */}
+          {/* Card 1: Android v3.6.0 Release */}
           <div className="liquid-glass with-refraction download-portal-card">
             <div className="download-card-header">
               <div className="liquid-btn-droplet download-platform-icon android" aria-hidden="true">
@@ -159,7 +159,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
 
             <h3 className="download-card-title font-editorial">Dropify for Android</h3>
             <p className="download-card-desc">
-              v3.1.0 signed APK with Glossy Obsidian-Crimson emblem, Liquid Glass Beta refraction, 360° HD dial, box-free lyrics, and zero-ANR offline mode.
+              v3.6.0 signed APK featuring Echo-speed Studio Max instant playback (opt-in Lossless FLAC in Settings), complete parallel search, Swipeable Artwork Card default, YouTube/Spotify link &amp; Share Sheet import, and full Liquid Glass UI.
             </p>
 
             <div className="download-specs-table">
@@ -185,7 +185,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
             <div className="download-cta-group">
               <a
                 href={releaseInfo.android.downloadUrl}
-                download={releaseInfo.android.filename || 'dropify-v3.1.0.apk'}
+                download={releaseInfo.android.filename || 'dropify-v3.6.0.apk'}
                 className="lg-btn lg-btn-crimson"
                 onClick={() => trackDownload('android')}
               >

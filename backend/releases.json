@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0.0",
   "project": "Dropify",
-  "lastUpdated": "2026-12-19T07:45:00.000Z",
+  "lastUpdated": "2026-12-22T16:28:00.000Z",
   "channel": "stable",
   "platforms": {
     "android": {
       "platform": "android",
-      "latestVersion": "3.5.2",
-      "version": "3.5.2",
-      "versionCode": 17,
-      "releaseDate": "2026-12-19",
-      "filename": "dropify-v3.5.2.apk",
-      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.5.2.apk",
-      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.5.2/dropify-v3.5.2.apk",
-      "size": 21500586,
-      "fileSize": 21500586,
+      "latestVersion": "3.6.0",
+      "version": "3.6.0",
+      "versionCode": 18,
+      "releaseDate": "2026-12-22",
+      "filename": "dropify-v3.6.0.apk",
+      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.6.0.apk",
+      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.6.0/dropify-v3.6.0.apk",
+      "size": 21517042,
+      "fileSize": 21517042,
       "sizeFormatted": "20.5 MB",
-      "sha256": "3050670ee90b34abf97faf44a0fab9a6d7ecdd61bb78d97c07ec258b6af9ca9f",
+      "sha256": "4cf1d652fd0323e28d32adc744fbe285ac667c5c3bc00c09e00f5027f4c12a6f",
       "minSupportedVersion": "1.0.0",
       "minSdk": 26,
       "minOs": "Android 8.0 (Oreo) or higher",
@@ -24,10 +24,10 @@
       "mandatory": false,
       "channel": "stable",
       "releaseNotes": [
-        "Dropify v3.5.2: Fixed System Font header layout so the Settings icon stays visible across all typography choices & screen sizes",
-        "Fixed song playback & background downloading: proactive Lossless stream verification + 90s server cooldown, instant InnerTube VISIONOS/ANDROID_VR failover, Bluetooth offload guard & 1 MB chunked downloads",
-        "Upgraded Artist Studio: direct YouTube Music Artist Channel browse & Top Songs playlist fetch for authentic artist songs & HD portraits",
-        "120Hz ProMotion smoothness, Galaxy S24 Ultra scaling, Voice & Tune Recognition, Dolby Atmos channels & Shareable Dropify Links"
+        "Dropify v3.6.0: Instant Echo-speed Studio Max playback by default with startup InnerTube warm-up, hedged VISIONOS/ANDROID_VR resolution & 256 KB first-chunk streaming (Experimental Lossless FLAC moved strictly opt-in under Settings)",
+        "Fixed incomplete music search: runs YouTube Music Detailed, Songs Filter & YouTube Video searches in parallel, captures Top Result songs & pre-warms top search/home tracks",
+        "Artwork Card default stage in Fullscreen Player with first-time swipe-left/right track change guide (360° Rotary Dial remains 1 tap away in the capsule or Settings)",
+        "YouTube Playlist, Single Video & Android Share Sheet import (New Playlist, Add to Playlist, or Liked Songs) + Liquid Glass everywhere across Library, dialogs & sheets"
       ]
     },
     "windows": {
