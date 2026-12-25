@@ -37,7 +37,7 @@ export default function PlatformShowcase() {
             onClick={() => setActivePlatform('android')}
           >
             <Smartphone size={19} />
-            <span>Android APK (v3.6.0)</span>
+            <span>Android APK (v3.7.0)</span>
           </button>
           <button
             type="button"
@@ -49,7 +49,7 @@ export default function PlatformShowcase() {
           </button>
         </div>
 
-        {/* Tab 1: Android v3.6.0 */}
+        {/* Tab 1: Android v3.7.0 */}
         {activePlatform === 'android' && (
           <div className="platform-card-wrapper liquid-glass with-refraction">
             <div className="platform-grid">
@@ -59,7 +59,7 @@ export default function PlatformShowcase() {
                     ANDROID 8.0+ (API 26+)
                   </span>
                   <span className="platform-meta-tag platform-meta-tag-neutral">
-                    UNIVERSAL APK • 20.5 MB
+                    UNIVERSAL APK â€¢ 4.7 MB
                   </span>
                 </div>
 
@@ -67,13 +67,13 @@ export default function PlatformShowcase() {
                   Echo-speed start, Liquid Glass &amp; 120Hz fluidity.
                 </h3>
                 <p className="platform-desc">
-                  Compiled natively with Jetpack Compose and AndroidX Media3 / ExoPlayer. Dropify v3.6.0 brings instant pre-warmed Studio Max playback (with optional Lossless FLAC in Settings), complete parallel search, Swipeable Artwork Card default, and YouTube + Spotify link import.
+                  Compiled natively with Jetpack Compose and AndroidX Media3 / ExoPlayer. Dropify v3.7.0 brings instant pre-warmed Studio Max playback (with optional Lossless FLAC in Settings), complete parallel search, Swipeable Artwork Card default, and YouTube + Spotify link import.
                 </p>
 
                 <ul className="platform-checklist">
                   <li className="platform-check-item">
                     <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
-                    <span>Liquid Glass Dock, Library Dialogs &amp; Artwork Card / 360° Dial</span>
+                    <span>Liquid Glass Dock, Library Dialogs &amp; Artwork Card / 360Â° Dial</span>
                   </li>
                   <li className="platform-check-item">
                     <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
@@ -91,7 +91,7 @@ export default function PlatformShowcase() {
 
                 <a href="#downloads" className="lg-btn lg-btn-crimson">
                   <Download size={18} />
-                  <span>Download Android APK (v3.6.0)</span>
+                  <span>Download Android APK (v3.7.0)</span>
                 </a>
               </div>
 
@@ -100,7 +100,7 @@ export default function PlatformShowcase() {
                   <div className="smartphone-camera-pill">
                     <span className="camera-lens-dot" />
                   </div>
-                  <img src={screenshotTurntable} alt="Dropify v3.6.0 Android Player Screenshot" loading="lazy" />
+                  <img src={screenshotTurntable} alt="Dropify v3.7.0 Android Player Screenshot" loading="lazy" />
                 </div>
               </div>
             </div>
@@ -135,7 +135,7 @@ export default function PlatformShowcase() {
                   </li>
                   <li className="platform-check-item">
                     <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
-                    <span>10-Band Parametric DSP EQ & Analog Varispeed (0.25x–2.5x)</span>
+                    <span>10-Band Parametric DSP EQ & Analog Varispeed (0.25xâ€“2.5x)</span>
                   </li>
                   <li className="platform-check-item">
                     <span className="liquid-btn-droplet check-pill"><Check size={13} /></span>
@@ -158,7 +158,7 @@ export default function PlatformShowcase() {
                   <div className="desktop-window-header">
                     <div className="desktop-window-title">
                       <Disc size={14} color="#FF5A5F" />
-                      <span>Dropify Anodized Studio — Windows x64</span>
+                      <span>Dropify Anodized Studio â€” Windows x64</span>
                     </div>
                     <div className="desktop-window-controls">
                       <span className="window-dot min" />
@@ -190,7 +190,7 @@ export default function PlatformShowcase() {
                           End of Beginning
                         </div>
                         <div style={{ fontSize: '0.8rem', opacity: 0.72 }}>
-                          Djo • 320k Opus Stream • Atelier Audio
+                          Djo â€¢ 320k Opus Stream â€¢ Atelier Audio
                         </div>
                       </div>
                       <span className="desktop-rpc-pill">DISCORD RPC</span>

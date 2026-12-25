@@ -5,7 +5,7 @@ export default function FeatureGrid() {
   const features = [
     {
       title: 'Instant Echo-Speed Playback',
-      badge: 'New v3.6.0',
+      badge: 'New v3.7.0',
       badgeClass: 'badge-android',
       icon: <Radio size={22} />,
       desc: 'Pre-warmed InnerTube Studio Max streams with hedged resolution and 256 KB instant-start chunking eliminate buffering delays. Experimental Lossless FLAC stays strictly opt-in inside Settings.',
@@ -13,19 +13,19 @@ export default function FeatureGrid() {
     },
     {
       title: 'Complete Parallel Music Search',
-      badge: 'v3.6.0 Engine',
+      badge: 'v3.7.0 Engine',
       badgeClass: 'badge-android',
       icon: <Sparkles size={22} />,
-      desc: 'Runs YouTube Music Detailed, Songs Filter, and YouTube Video searches concurrently—merging studio singles, regional releases, covers & remixes while pre-warming top hits.',
+      desc: 'Runs YouTube Music Detailed, Songs Filter, and YouTube Video searches concurrentlyâ€”merging studio singles, regional releases, covers & remixes while pre-warming top hits.',
       specs: ['3x Concurrent Search', 'Top Result Fix', 'Pre-Armed Play']
     },
     {
-      title: 'Artwork Card Stage & 360° Dial',
+      title: 'Artwork Card Stage & 360Â° Dial',
       badge: 'Android & Web',
       badgeClass: 'badge-both',
       icon: <Disc size={22} />,
-      desc: 'Opens directly on crisp HD Artwork with a guided swipe-left/right track gesture—and lets you switch seamlessly to 360° Rotary Dial, Video, or Lyrics inside the floating pill.',
-      specs: ['Art Card Default', 'Swipe Gestures', '360° Dial Mode']
+      desc: 'Opens directly on crisp HD Artwork with a guided swipe-left/right track gestureâ€”and lets you switch seamlessly to 360Â° Rotary Dial, Video, or Lyrics inside the floating pill.',
+      specs: ['Art Card Default', 'Swipe Gestures', '360Â° Dial Mode']
     },
     {
       title: 'YouTube & Spotify Link + Share Import',
@@ -37,7 +37,7 @@ export default function FeatureGrid() {
     },
     {
       title: 'Liquid Glass Everywhere',
-      badge: 'v3.6.0 Refined',
+      badge: 'v3.7.0 Refined',
       badgeClass: 'badge-both',
       icon: <LayoutGrid size={22} />,
       desc: 'Unified smoked glass surfaces, sharper specular rims, and crisp contrast extend across Fullscreen Player, Mini-Player, Dock, Library dialogs, playlist pickers, and audio controls.',
@@ -45,7 +45,7 @@ export default function FeatureGrid() {
     },
     {
       title: 'Box-Free Synced Lyrics Engine',
-      badge: 'v3.6.0 Verified',
+      badge: 'v3.7.0 Verified',
       badgeClass: 'badge-both',
       icon: <User size={22} />,
       desc: 'Lyrics float border-free over live blurred artwork with romanization and karaoke syllables, fueled by verified matching across SimpMusic, LRCLIB, NetEase Cloud, and YouTube.',
@@ -61,10 +61,10 @@ export default function FeatureGrid() {
     },
     {
       title: 'Zero-ANR Offline Downloads & Vault',
-      badge: 'v3.6.0 Hardened',
+      badge: 'v3.7.0 Hardened',
       badgeClass: 'badge-both',
       icon: <Database size={22} />,
-      desc: 'Probed range-chunked downloading writes verified offline tracks cleanly with matching containers and retryable progress—alongside a live Spotlight Artist discography engine.',
+      desc: 'Probed range-chunked downloading writes verified offline tracks cleanly with matching containers and retryable progressâ€”alongside a live Spotlight Artist discography engine.',
       specs: ['1 MB Chunking', 'Artist Browse', 'Cache Control']
     },
     {
@@ -84,7 +84,7 @@ export default function FeatureGrid() {
           <div className="section-tag liquid-glass">Engineered Capabilities</div>
           <h2 className="section-title font-editorial">Verified builds. Zero fluff.</h2>
           <p className="section-subtitle">
-            Every feature listed here runs live in the shipped Dropify v3.6.0 Android APK and Windows v3.0.0-beta.1 Anodized Studio builds.
+            Every feature listed here runs live in the shipped Dropify v3.7.0 Android APK and Windows v3.0.0-beta.1 Anodized Studio builds.
           </p>
         </div>
 

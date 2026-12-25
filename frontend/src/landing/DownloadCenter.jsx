@@ -13,11 +13,11 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
 
   const [releaseInfo, setReleaseInfo] = useState({
     android: {
-      version: '3.6.0',
-      filename: 'dropify-v3.6.0.apk',
-      sizeFormatted: '20.5 MB',
-      sha256: '4CF1D652FD0323E28D32ADC744FBE285AC667C5C3BC00C09E00F5027F4C12A6F',
-      downloadUrl: '/downloads/dropify-v3.6.0.apk',
+      version: '3.7.0',
+      filename: 'dropify-v3.7.0.apk',
+      sizeFormatted: '4.7 MB',
+      sha256: 'DE3C5EA185409337222F4F7D9DD3DA554C062CCA1F071D7AAC1E184335E2A358',
+      downloadUrl: '/downloads/dropify-v3.7.0.apk',
       minOs: 'Android 8.0 (Oreo) or higher'
     },
     windows: {
@@ -139,7 +139,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
 
           {recentlyDownloaded && (
             <div className="download-success-toast liquid-glass">
-              <span className="toast-emoji">🎉</span>
+              <span className="toast-emoji">ðŸŽ‰</span>
               <div className="toast-content">
                 <strong>Download Initiated!</strong> Your file is downloading right now. You are listener <strong>#{stats.total}</strong> in the Dropify universe!
               </div>
@@ -148,7 +148,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
         </div>
 
         <div className="downloads-grid">
-          {/* Card 1: Android v3.6.0 Release */}
+          {/* Card 1: Android v3.7.0 Release */}
           <div className="liquid-glass with-refraction download-portal-card">
             <div className="download-card-header">
               <div className="liquid-btn-droplet download-platform-icon android" aria-hidden="true">
@@ -159,7 +159,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
 
             <h3 className="download-card-title font-editorial">Dropify for Android</h3>
             <p className="download-card-desc">
-              v3.6.0 signed APK featuring Echo-speed Studio Max instant playback (opt-in Lossless FLAC in Settings), complete parallel search, Swipeable Artwork Card default, YouTube/Spotify link &amp; Share Sheet import, and full Liquid Glass UI.
+              v3.7.0 signed APK featuring Echo-speed Studio Max instant playback (opt-in Lossless FLAC in Settings), complete parallel search, Swipeable Artwork Card default, YouTube/Spotify link &amp; Share Sheet import, and full Liquid Glass UI.
             </p>
 
             <div className="download-specs-table">
@@ -178,14 +178,14 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
             </div>
 
             <div className="download-live-chip android">
-              <span>🔥</span>
+              <span>ðŸ”¥</span>
               <span><strong>{formatCount(stats.android)}</strong> Android users listening ad-free</span>
             </div>
 
             <div className="download-cta-group">
               <a
                 href={releaseInfo.android.downloadUrl}
-                download={releaseInfo.android.filename || 'dropify-v3.6.0.apk'}
+                download={releaseInfo.android.filename || 'dropify-v3.7.0.apk'}
                 className="lg-btn lg-btn-crimson"
                 onClick={() => trackDownload('android')}
               >
@@ -240,7 +240,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
               <div className="liquid-btn-droplet download-platform-icon windows" aria-hidden="true">
                 <Monitor size={28} />
               </div>
-              <span className="download-version-pill">v{releaseInfo.windows.version} • STUDIO</span>
+              <span className="download-version-pill">v{releaseInfo.windows.version} â€¢ STUDIO</span>
             </div>
 
             <h3 className="download-card-title font-editorial">Dropify for Windows PC</h3>
@@ -264,7 +264,7 @@ export default function DownloadCenter({ onOpenChecksumModal, downloadTracker })
             </div>
 
             <div className="download-live-chip windows">
-              <span>⚡</span>
+              <span>âš¡</span>
               <span><strong>{formatCount(stats.windows)}</strong> Windows PC downloads so far</span>
             </div>
 

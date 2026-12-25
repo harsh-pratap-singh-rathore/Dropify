@@ -51,7 +51,7 @@ const SANDBOX_ARTISTS = [
   { name: 'AUR', trackIdx: 0, accent: '#22C55E', verified: true },
   { name: 'Djo', trackIdx: 1, accent: '#52A9FF', verified: true },
   { name: 'Banjaare & Roni', trackIdx: 2, accent: '#F59E0B', verified: true },
-  { name: 'AUR • Acoustic', trackIdx: 3, accent: '#FF5A5F', verified: true }
+  { name: 'AUR â€¢ Acoustic', trackIdx: 3, accent: '#FF5A5F', verified: true }
 ];
 
 function formatSeconds(sec) {
@@ -114,7 +114,7 @@ export default function RemappedHomeShowcase({ onLaunchWebPlayer }) {
             plain: data.plain || ''
           });
         } else {
-          setLyricsData({ lines: [], synced: false, provider: 'DROPIFY LYRICS', plain: `${activeTrack.title} — ${activeTrack.artist}` });
+          setLyricsData({ lines: [], synced: false, provider: 'DROPIFY LYRICS', plain: `${activeTrack.title} â€” ${activeTrack.artist}` });
         }
       })
       .catch(() => {
@@ -238,7 +238,7 @@ export default function RemappedHomeShowcase({ onLaunchWebPlayer }) {
           <div className="section-tag liquid-glass">Live Interactive Player</div>
           <h2 className="section-title font-editorial">Test the real Dropify engine live.</h2>
           <p className="section-subtitle">
-            Stream 4 real curated tracks right inside this Smoked Titanium & Liquid Glass stage—drag the 360° HD dial, read synced LRCLIB lyrics, or switch tracks below.
+            Stream 4 real curated tracks right inside this Smoked Titanium & Liquid Glass stageâ€”drag the 360Â° HD dial, read synced LRCLIB lyrics, or switch tracks below.
           </p>
         </div>
 
@@ -246,10 +246,10 @@ export default function RemappedHomeShowcase({ onLaunchWebPlayer }) {
           <div className="remapped-header-bar">
             <div className="remapped-badge-row">
               <span className="live-pulse-dot" />
-              <span className="remapped-badge-title">DROPIFY REAL AUDIO TESTBENCH • V3.6.0</span>
+              <span className="remapped-badge-title">DROPIFY REAL AUDIO TESTBENCH â€¢ V3.7.0</span>
             </div>
             <div className="remapped-version-pill">
-              <span>{isBuffering ? 'Connecting Stream...' : isPlaying ? `Playing • ${activeTrack.title}` : '4 Verified Live Tracks Ready'}</span>
+              <span>{isBuffering ? 'Connecting Stream...' : isPlaying ? `Playing â€¢ ${activeTrack.title}` : '4 Verified Live Tracks Ready'}</span>
             </div>
           </div>
 
@@ -260,7 +260,7 @@ export default function RemappedHomeShowcase({ onLaunchWebPlayer }) {
                 <div className="bento-col-tag">ATELIER HOME WORKSPACE</div>
                 <h3 className="bento-col-title font-editorial">Pick a track to stream live</h3>
                 <p className="bento-col-desc">
-                  Press any track below or hit Instant Shuffle to hear Dropify’s live audio & synced lyrics pipeline:
+                  Press any track below or hit Instant Shuffle to hear Dropifyâ€™s live audio & synced lyrics pipeline:
                 </p>
               </div>
 
@@ -389,7 +389,7 @@ export default function RemappedHomeShowcase({ onLaunchWebPlayer }) {
               </div>
             </div>
 
-            {/* Right Column: Genuine Interactive 360° Dial & Synced Lyrics Player */}
+            {/* Right Column: Genuine Interactive 360Â° Dial & Synced Lyrics Player */}
             <div className="remapped-col-right">
               <div className="optical-player-stage">
                 <div
@@ -426,7 +426,7 @@ export default function RemappedHomeShowcase({ onLaunchWebPlayer }) {
                   </div>
                 </div>
 
-                {/* Center Stage: Genuine 360° Rotary Dial OR Live LRCLIB Synced Lyrics */}
+                {/* Center Stage: Genuine 360Â° Rotary Dial OR Live LRCLIB Synced Lyrics */}
                 {previewMode === 'dial' ? (
                   <div className="optical-dial-stage">
                     <RotaryDial
@@ -441,7 +441,7 @@ export default function RemappedHomeShowcase({ onLaunchWebPlayer }) {
                 ) : (
                   <div className="optical-lyrics-stage" ref={lyricsBoxRef}>
                     <div className="optical-lyric-provider">
-                      ● {lyricsData.provider}
+                      â— {lyricsData.provider}
                     </div>
                     {lyricsLoading ? (
                       <p className="optical-lyric-dim">Loading synced lyrics...</p>

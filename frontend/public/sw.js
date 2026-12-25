@@ -4,7 +4,7 @@
  * Maintains background execution priority for MediaSession playback
  */
 
-const CACHE_NAME = 'dropify-cache-v3.6.0';
+const CACHE_NAME = 'dropify-cache-v3.7.0';
 const ASSETS_TO_PRECACHE = [
   '/',
   '/index.html',

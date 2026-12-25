@@ -9,22 +9,22 @@ export default function ProductExperience() {
     <section id="experience" className="landing-section">
       <div className="landing-container">
         <div className="section-header">
-          <div className="section-tag liquid-glass">Dropify v3.6.0 Experience</div>
+          <div className="section-tag liquid-glass">Dropify v3.7.0 Experience</div>
           <h2 className="section-title font-editorial">Instant audio. Refractive glass.</h2>
           <p className="section-subtitle">
-            Explore the actual Dropify v3.6.0 Android build—featuring Artwork Card stage with swipe gestures, 360° HD dial mode, instant Studio Max start (plus optional Lossless FLAC in Settings), and blurred album-art ambience.
+            Explore the actual Dropify v3.7.0 Android buildâ€”featuring Artwork Card stage with swipe gestures, 360Â° HD dial mode, instant Studio Max start (plus optional Lossless FLAC in Settings), and blurred album-art ambience.
           </p>
         </div>
 
         <div className="experience-layout">
-          {/* Row 1: 360° Rotary Dial & Isolated Liquid Droplet Controls */}
+          {/* Row 1: 360Â° Rotary Dial & Isolated Liquid Droplet Controls */}
           <div className="experience-row">
             <div className="experience-visual">
               <div className="experience-phone-chassis">
                 <div className="smartphone-camera-pill">
                   <span className="camera-lens-dot" />
                 </div>
-                <img src={screenshotTurntable} alt="Dropify v3.6.0 Artwork Card & 360° HD Dial Screen" loading="lazy" />
+                <img src={screenshotTurntable} alt="Dropify v3.7.0 Artwork Card & 360Â° HD Dial Screen" loading="lazy" />
               </div>
             </div>
 
@@ -32,19 +32,19 @@ export default function ProductExperience() {
               <div className="experience-pills">
                 <span className="experience-pill liquid-glass">
                   <Disc size={14} />
-                  <span>Artwork Card + 360° Dial</span>
+                  <span>Artwork Card + 360Â° Dial</span>
                 </span>
                 <span className="experience-pill liquid-glass">
                   <Video size={14} />
-                  <span>Art • Dial • Video • Lyrics</span>
+                  <span>Art â€¢ Dial â€¢ Video â€¢ Lyrics</span>
                 </span>
               </div>
 
               <h3 className="experience-title font-editorial">
-                Swipeable Artwork Card default &amp; 360° rotary dial stage.
+                Swipeable Artwork Card default &amp; 360Â° rotary dial stage.
               </h3>
               <p className="experience-desc">
-                Dropify v3.6.0 opens directly on crisp HD Artwork with a built-in left/right swipe gesture hint to change songs effortlessly—or switch via the top glass pill into precision radial 360° Dial, synced Video, or Lyrics with instant Studio Max audio playback.
+                Dropify v3.7.0 opens directly on crisp HD Artwork with a built-in left/right swipe gesture hint to change songs effortlesslyâ€”or switch via the top glass pill into precision radial 360Â° Dial, synced Video, or Lyrics with instant Studio Max audio playback.
               </p>
 
               <ul className="experience-bullet-list">
@@ -54,7 +54,7 @@ export default function ProductExperience() {
                 </li>
                 <li className="bullet-item">
                   <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
-                  <span>Atelier Audio • Live telemetry pill with luminous liquid-glow progress bar</span>
+                  <span>Atelier Audio â€¢ Live telemetry pill with luminous liquid-glow progress bar</span>
                 </li>
                 <li className="bullet-item">
                   <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
@@ -71,7 +71,7 @@ export default function ProductExperience() {
                 <div className="smartphone-camera-pill">
                   <span className="camera-lens-dot" />
                 </div>
-                <img src={screenshotHome} alt="Dropify v3.6.0 Home Screen and Liquid Glass Dock" loading="lazy" />
+                <img src={screenshotHome} alt="Dropify v3.7.0 Home Screen and Liquid Glass Dock" loading="lazy" />
               </div>
             </div>
 
@@ -91,7 +91,7 @@ export default function ProductExperience() {
                 Curated Spotlight Artists & a floating Liquid Glass dock.
               </h3>
               <p className="experience-desc">
-                Your home canvas organizes listening into a calm hierarchy: translucent quick-action bento pills (`Instant Shuffle`, `My Playlists`, recent stations), curated Spotlight Artists with verified badges, and your Heavy Rotation Top 5 inside a curved glass card—all sitting behind a persistent Liquid Glass Mini-Player and 4-tab navigation dock.
+                Your home canvas organizes listening into a calm hierarchy: translucent quick-action bento pills (`Instant Shuffle`, `My Playlists`, recent stations), curated Spotlight Artists with verified badges, and your Heavy Rotation Top 5 inside a curved glass cardâ€”all sitting behind a persistent Liquid Glass Mini-Player and 4-tab navigation dock.
               </p>
 
               <ul className="experience-bullet-list">
@@ -105,7 +105,7 @@ export default function ProductExperience() {
                 </li>
                 <li className="bullet-item">
                   <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
-                  <span>Heavy Rotation 01–05 chart beneath the optical floating Mini-Player capsule</span>
+                  <span>Heavy Rotation 01â€“05 chart beneath the optical floating Mini-Player capsule</span>
                 </li>
               </ul>
             </div>
@@ -118,7 +118,7 @@ export default function ProductExperience() {
                 <div className="smartphone-camera-pill">
                   <span className="camera-lens-dot" />
                 </div>
-                <img src={screenshotLyrics} alt="Dropify v3.6.0 Box-Free Synced Lyrics Screen" loading="lazy" />
+                <img src={screenshotLyrics} alt="Dropify v3.7.0 Box-Free Synced Lyrics Screen" loading="lazy" />
               </div>
             </div>
 
@@ -138,7 +138,7 @@ export default function ProductExperience() {
                 Box-free lyrics that melt straight into the stage.
               </h3>
               <p className="experience-desc">
-                Heavy borders stay gone so verses, phonetic romanization, and karaoke syllables float directly across blurred artwork—alongside frosted Library dialogs, YouTube playlist imports, and sharp Liquid Glass contrast.
+                Heavy borders stay gone so verses, phonetic romanization, and karaoke syllables float directly across blurred artworkâ€”alongside frosted Library dialogs, YouTube playlist imports, and sharp Liquid Glass contrast.
               </p>
 
               <ul className="experience-bullet-list">
@@ -148,7 +148,7 @@ export default function ProductExperience() {
                 </li>
                 <li className="bullet-item">
                   <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
-                  <span>Adaptive 60–120Hz silky scroll animation synced down to millisecond offsets</span>
+                  <span>Adaptive 60â€“120Hz silky scroll animation synced down to millisecond offsets</span>
                 </li>
                 <li className="bullet-item">
                   <span className="liquid-btn-droplet bullet-icon"><Check size={13} /></span>
