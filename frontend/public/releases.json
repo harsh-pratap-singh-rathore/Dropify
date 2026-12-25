@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0.0",
   "project": "Dropify",
-  "lastUpdated": "2026-12-22T16:28:00.000Z",
+  "lastUpdated": "2026-12-25T05:20:00.000Z",
   "channel": "stable",
   "platforms": {
     "android": {
       "platform": "android",
-      "latestVersion": "3.6.0",
-      "version": "3.6.0",
-      "versionCode": 18,
-      "releaseDate": "2026-12-22",
-      "filename": "dropify-v3.6.0.apk",
-      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.6.0.apk",
-      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.6.0/dropify-v3.6.0.apk",
-      "size": 21517042,
-      "fileSize": 21517042,
-      "sizeFormatted": "20.5 MB",
-      "sha256": "4cf1d652fd0323e28d32adc744fbe285ac667c5c3bc00c09e00f5027f4c12a6f",
+      "latestVersion": "3.7.0",
+      "version": "3.7.0",
+      "versionCode": 19,
+      "releaseDate": "2026-12-25",
+      "filename": "dropify-v3.7.0.apk",
+      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.7.0.apk",
+      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.7.0/dropify-v3.7.0.apk",
+      "size": 4898677,
+      "fileSize": 4898677,
+      "sizeFormatted": "4.7 MB",
+      "sha256": "de3c5ea185409337222f4f7d9dd3da554c062cca1f071d7aac1e184335e2a358",
       "minSupportedVersion": "1.0.0",
       "minSdk": 26,
       "minOs": "Android 8.0 (Oreo) or higher",
@@ -24,10 +24,10 @@
       "mandatory": false,
       "channel": "stable",
       "releaseNotes": [
-        "Dropify v3.6.0: Instant Echo-speed Studio Max playback by default with startup InnerTube warm-up, hedged VISIONOS/ANDROID_VR resolution & 256 KB first-chunk streaming (Experimental Lossless FLAC moved strictly opt-in under Settings)",
-        "Fixed incomplete music search: runs YouTube Music Detailed, Songs Filter & YouTube Video searches in parallel, captures Top Result songs & pre-warms top search/home tracks",
-        "Artwork Card default stage in Fullscreen Player with first-time swipe-left/right track change guide (360° Rotary Dial remains 1 tap away in the capsule or Settings)",
-        "YouTube Playlist, Single Video & Android Share Sheet import (New Playlist, Add to Playlist, or Liked Songs) + Liquid Glass everywhere across Library, dialogs & sheets"
+        "Dropify v3.7.0: Echo-inspired engine & UI upgrade — 78% smaller R8-optimized APK (4.7 MB), parallel Home fetches, proper Coil downsampling & 50%–33% Liquid Glass backdrop scaling for smooth online scrolling",
+        "Fixed offline & download crashes: hardened OnDeviceStreamResolver hedged jobs, null-safe OfflineAudioStore loading, vector-safe completion notifications, fast offline startup path, and full R8 keep rules for Gson/TypeToken/Retrofit",
+        "Fixed early ~44s cutoff (crossfade trigger window), improved ChunkedDataSource premature EOF recovery, added Skip Silence & Audio Normalization, and removed forced refresh-rate locking",
+        "New 4-tab Liquid Stretchy Dock (Home, Search, Voice, Library — Taste removed), sleeker Home Screen with swipe dots & grammar fixes, and brand-new 4-tab grouped Settings hub with Troubleshoot & crash log copy"
       ]
     },
     "windows": {
