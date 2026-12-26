@@ -57,14 +57,14 @@ export default function LandingPage({ onLaunchWebPlayer }) {
         <div className="ambient-orb orb-slate" />
         <div className="optical-grid-layer" />
         <div className="optical-watermark-layer">
-          <span>DROPIFY â€¢ LIQUID GLASS BETA</span>
+          <span>DROPIFY • LIQUID GLASS BETA</span>
         </div>
       </div>
 
       {/* Tier 1: Floating Liquid Glass Sticky Navigation */}
       <Navbar onLaunchWebPlayer={onLaunchWebPlayer} theme={theme} toggleTheme={toggleTheme} />
 
-      {/* Hero Section with Obsidian-Crimson Emblem & Latest v3.7.0 Highlights */}
+      {/* Hero Section with Obsidian-Crimson Emblem & Latest v3.8.0 Highlights */}
       <HeroSection onLaunchWebPlayer={onLaunchWebPlayer} downloadTracker={downloadTracker} />
 
       {/* Live Interactive 4-Track Liquid Glass Sandbox */}
@@ -73,10 +73,10 @@ export default function LandingPage({ onLaunchWebPlayer }) {
       {/* Brand Philosophy */}
       <BrandPromise />
 
-      {/* Real v3.7.0 Screenshots Showcase (Artwork Card + Dial, Home, Box-Free Lyrics) */}
+      {/* Real v3.8.0 Screenshots Showcase (Artwork Card + Dial, Home, Box-Free Lyrics) */}
       <ProductExperience />
 
-      {/* Verified v3.7.0 + Windows v3.0 Features Bento Grid */}
+      {/* Verified v3.8.0 + Windows v3.0 Features Bento Grid */}
       <FeatureGrid />
 
       {/* Native Android & Anodized Studio Windows Showcase */}

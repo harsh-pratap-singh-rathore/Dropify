@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0.0",
   "project": "Dropify",
-  "lastUpdated": "2026-12-25T05:20:00.000Z",
+  "lastUpdated": "2026-12-26T05:24:00.000Z",
   "channel": "stable",
   "platforms": {
     "android": {
       "platform": "android",
-      "latestVersion": "3.7.0",
-      "version": "3.7.0",
-      "versionCode": 19,
-      "releaseDate": "2026-12-25",
-      "filename": "dropify-v3.7.0.apk",
-      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.7.0.apk",
-      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.7.0/dropify-v3.7.0.apk",
-      "size": 4898677,
-      "fileSize": 4898677,
+      "latestVersion": "3.8.0",
+      "version": "3.8.0",
+      "versionCode": 20,
+      "releaseDate": "2026-12-26",
+      "filename": "dropify-v3.8.0.apk",
+      "downloadUrl": "https://dropify.vercel.app/downloads/dropify-v3.8.0.apk",
+      "fallbackUrl": "https://github.com/harsh-pratap-singh-rathore/Dropify/releases/download/v3.8.0/dropify-v3.8.0.apk",
+      "size": 4915129,
+      "fileSize": 4915129,
       "sizeFormatted": "4.7 MB",
-      "sha256": "de3c5ea185409337222f4f7d9dd3da554c062cca1f071d7aac1e184335e2a358",
+      "sha256": "8718d70c23b849e72718168764249643522cc7c70ebec52355d76510a6c20468",
       "minSupportedVersion": "1.0.0",
       "minSdk": 26,
       "minOs": "Android 8.0 (Oreo) or higher",
@@ -24,10 +24,10 @@
       "mandatory": false,
       "channel": "stable",
       "releaseNotes": [
-        "Dropify v3.7.0: Echo-inspired engine & UI upgrade — 78% smaller R8-optimized APK (4.7 MB), parallel Home fetches, proper Coil downsampling & 50%–33% Liquid Glass backdrop scaling for smooth online scrolling",
-        "Fixed offline & download crashes: hardened OnDeviceStreamResolver hedged jobs, null-safe OfflineAudioStore loading, vector-safe completion notifications, fast offline startup path, and full R8 keep rules for Gson/TypeToken/Retrofit",
-        "Fixed early ~44s cutoff (crossfade trigger window), improved ChunkedDataSource premature EOF recovery, added Skip Silence & Audio Normalization, and removed forced refresh-rate locking",
-        "New 4-tab Liquid Stretchy Dock (Home, Search, Voice, Library — Taste removed), sleeker Home Screen with swipe dots & grammar fixes, and brand-new 4-tab grouped Settings hub with Troubleshoot & crash log copy"
+        "Dropify v3.8.0: Fixed real song duration display (no more 3:30 override) + fixed seekbar dragging bugs across all 3 seekbar styles with realistic animated fluid glow",
+        "True zero-gap DJ Automix (5s equal-power crossfade ON by default, adjustable 2s-10s in Queue or Settings): pre-resolves next track 18s early and buffers silently on Deck 2 before fading",
+        "New Library layout (Liked, Playlists, Downloads, Local) with always-visible Import button & MediaStore phone MP3/WAV scanner (zero file copy)",
+        "Native Android 5-Band EQ presets, Bass Boost, Loudness Normalization, Sleep Timer (10s fade-out), Network-Drop Auto-Resume, Honest Dolby Atmos/Spatial status card, marquee titles & Mini-Player swipe-to-skip"
       ]
     },
     "windows": {

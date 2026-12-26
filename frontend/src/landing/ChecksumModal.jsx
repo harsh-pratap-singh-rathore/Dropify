@@ -4,10 +4,10 @@ import { X, Copy, Check, ShieldCheck } from 'lucide-react';
 export default function ChecksumModal({ isOpen, onClose }) {
   const [copiedKey, setCopiedKey] = useState(null);
   const [latestHashes, setLatestHashes] = useState({
-    androidVersion: '3.7.0',
-    androidFile: 'dropify-v3.7.0.apk',
-    androidSize: '4.7 MB (4,898,677 bytes)',
-    androidSha256: 'DE3C5EA185409337222F4F7D9DD3DA554C062CCA1F071D7AAC1E184335E2A358',
+    androidVersion: '3.8.0',
+    androidFile: 'dropify-v3.8.0.apk',
+    androidSize: '4.7 MB (4,915,129 bytes)',
+    androidSha256: '8718D70C23B849E72718168764249643522CC7C70EBEC52355D76510A6C20468',
     winVersion: '3.0.0-beta.1',
     winSetupFile: 'Dropify Setup 3.0.0-beta.1.exe',
     winSetupSize: '405.1 MB (424,793,263 bytes)',

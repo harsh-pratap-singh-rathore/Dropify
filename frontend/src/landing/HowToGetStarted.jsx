@@ -5,12 +5,12 @@ export default function HowToGetStarted() {
     {
       num: '01',
       title: 'Choose Device',
-      desc: 'Pick Android (universal signed v3.7.0 APK) or Windows PC (Anodized Studio Installer or Portable).'
+      desc: 'Pick Android (universal signed v3.8.0 APK) or Windows PC (Anodized Studio Installer or Portable).'
     },
     {
       num: '02',
       title: 'Grab the Build',
-      desc: 'Download directly via Vercel high-speed CDN or GitHub Releasesâ€”zero registration required.'
+      desc: 'Download directly via Vercel high-speed CDN or GitHub Releases—zero registration required.'
     },
     {
       num: '03',
